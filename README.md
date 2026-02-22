@@ -49,7 +49,12 @@ An internal tool at `/review` that helps patients post ready-made Google reviews
 - **Firestore backend** stores reviews with a 30-day cooldown system
 - **Smart rotation**: each page load shows 3 random reviews (different categories preferred); once a review is copied, it enters a 30-day cooldown before being shown again
 - **One-tap flow**: patient taps "Copy & Review", text is copied to clipboard, Google review page opens in a new tab
-- **Admin console commands** for seeding, stats, and cooldown reset (run from browser DevTools)
+- **Admin console commands** available on `/review/` (run in browser DevTools Console):
+  - `await _seedDatabase()` → seed/overwrite all 100 reviews
+  - `await _seedMissingReviews()` → add only missing review IDs
+  - `await _reviewStats()` → show total/available/on-cooldown counts
+  - `await _resetReview('rev_005')` → reset one review cooldown
+  - `await _resetAllCooldowns()` → reset all cooldowns
 - Protected by Firestore security rules (read-only in production, timestamp-only updates allowed)
 - See `review/README.md` for full pipeline documentation
 
@@ -92,7 +97,7 @@ An internal tool at `/review` that helps patients post ready-made Google reviews
 │   └── *.html                  # Individual blog posts
 └── review/
     ├── index.html              # Review generator page (internal tool)
-    ├── app.js                  # Review logic + 100 seed reviews + admin helpers
+  ├── app.js                  # Review logic + 100 seed reviews + console helpers
     └── README.md               # Review system documentation
 ```
 
