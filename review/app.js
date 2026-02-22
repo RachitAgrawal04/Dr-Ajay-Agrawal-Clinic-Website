@@ -839,24 +839,28 @@ async function handleCopyClick(e) {
 
   btn.disabled = true;
 
+  let copied = false;
   try {
     await navigator.clipboard.writeText(text);
+    copied = true;
     showCopiedFeedback(label, btn, true);
   } catch {
     // Clipboard API failed — fallback: select text
-    const didCopy = fallbackCopyText(text);
-    showCopiedFeedback(label, btn, didCopy);
+    copied = fallbackCopyText(text);
+    showCopiedFeedback(label, btn, copied);
   }
 
-  showPasteTip();
+  if (copied) {
+    sessionStorage.setItem("last_review_text", text);
+  }
+
+  showCopyOverlay(copied);
 
   // Update Firestore timestamp (fire and forget)
   updateTimestamp(docId);
 
   // Redirect after short delay so user sees feedback
-  setTimeout(() => {
-    window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
-  }, 900);
+  redirectToGoogleReview(3);
 }
 
 function showCopiedFeedback(labelEl, btn, success) {
@@ -872,15 +876,42 @@ function showCopiedFeedback(labelEl, btn, success) {
   }, 3000);
 }
 
-let pasteTipTimer;
-function showPasteTip() {
-  const tip = document.getElementById("paste-tip");
-  if (!tip) return;
-  tip.classList.remove("hidden");
-  if (pasteTipTimer) clearTimeout(pasteTipTimer);
-  pasteTipTimer = setTimeout(() => {
-    tip.classList.add("hidden");
-  }, 6000);
+let overlayTimer;
+let countdownTimer;
+
+function showCopyOverlay(success) {
+  const overlay = document.getElementById("copy-overlay");
+  const countdownEl = document.getElementById("overlay-countdown");
+  if (!overlay || !countdownEl) return;
+
+  overlay.classList.remove("hidden");
+  const baseText = success
+    ? "Google Reviews will open in"
+    : "Copy failed. Google Reviews will open in";
+
+  let seconds = 3;
+  countdownEl.textContent = `${baseText} ${seconds} seconds. Paste your review there.`;
+
+  if (countdownTimer) clearInterval(countdownTimer);
+  countdownTimer = setInterval(() => {
+    seconds -= 1;
+    if (seconds <= 0) {
+      clearInterval(countdownTimer);
+      return;
+    }
+    countdownEl.textContent = `${baseText} ${seconds} seconds. Paste your review there.`;
+  }, 1000);
+
+  if (overlayTimer) clearTimeout(overlayTimer);
+  overlayTimer = setTimeout(() => {
+    overlay.classList.add("hidden");
+  }, 5000);
+}
+
+function redirectToGoogleReview(delaySeconds) {
+  setTimeout(() => {
+    window.location.assign(GOOGLE_REVIEW_URL);
+  }, delaySeconds * 1000);
 }
 
 // Clipboard API fallback using execCommand (deprecated but retained for
@@ -940,4 +971,38 @@ async function init() {
   renderCards(selected);
 }
 
-document.addEventListener("DOMContentLoaded", init);
+function setupCopyAgain() {
+  const wrap = document.getElementById("copy-again-wrap");
+  const btn = document.getElementById("copy-again-btn");
+  if (!wrap || !btn) return;
+
+  const lastText = sessionStorage.getItem("last_review_text");
+  if (!lastText) return;
+
+  wrap.classList.remove("hidden");
+  btn.addEventListener("click", async () => {
+    const original = btn.textContent;
+    btn.disabled = true;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(lastText);
+      copied = true;
+    } catch {
+      copied = fallbackCopyText(lastText);
+    }
+    btn.textContent = copied ? "Copied again" : "Copy failed";
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.disabled = false;
+    }, 2000);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  init();
+  setupCopyAgain();
+});
+
+window.addEventListener("pageshow", () => {
+  setupCopyAgain();
+});
