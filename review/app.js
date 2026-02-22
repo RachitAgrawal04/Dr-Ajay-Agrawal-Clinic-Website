@@ -848,6 +848,8 @@ async function handleCopyClick(e) {
     showCopiedFeedback(label, btn, didCopy);
   }
 
+  showPasteTip();
+
   // Update Firestore timestamp (fire and forget)
   updateTimestamp(docId);
 
@@ -868,6 +870,17 @@ function showCopiedFeedback(labelEl, btn, success) {
     btn.classList.replace("hover:bg-green-700", "hover:bg-blue-700");
     btn.disabled = false;
   }, 3000);
+}
+
+let pasteTipTimer;
+function showPasteTip() {
+  const tip = document.getElementById("paste-tip");
+  if (!tip) return;
+  tip.classList.remove("hidden");
+  if (pasteTipTimer) clearTimeout(pasteTipTimer);
+  pasteTipTimer = setTimeout(() => {
+    tip.classList.add("hidden");
+  }, 6000);
 }
 
 // Clipboard API fallback using execCommand (deprecated but retained for
