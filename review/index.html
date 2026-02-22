@@ -156,7 +156,7 @@
     <p class="text-xs text-slate-400">Powered by <span class="font-medium text-slate-500">Cafe Canvas</span></p>
   </footer>
 
-  <!-- ── FIREBASE SDK (compat v8, CDN) ────────────────────── -->
+  <!-- ── FIREBASE SDK (compat v10, CDN) ───────────────────── -->
   <!-- 
     SETUP INSTRUCTIONS
     ==================
@@ -165,7 +165,7 @@
     3. ✅ FIREBASE_CONFIG already set in app.js.
     4. Open this page in the browser, open DevTools Console, and run:
            _seedDatabase()
-       This will populate your Firestore 'reviews' collection with 10 seed reviews.
+       This will populate your Firestore 'reviews' collection with 20 seed reviews.
        (Only needs to be done ONCE.)
     5. ✅ GOOGLE_REVIEW_URL already set to https://g.page/r/CT-Dv3MJZtBrEAI/review
     6. Apply the Firestore security rules below, then deploy the /review folder.
@@ -177,7 +177,7 @@
       match /databases/{database}/documents {
         match /reviews/{reviewId} {
           // Anyone can read reviews (needed to display them)
-          allow read: true;
+          allow read: if true;
           // Only allow updates to the last_used_timestamp field
           allow update: if request.resource.data.keys().hasOnly(['last_used_timestamp'])
                         && request.resource.data.last_used_timestamp is number;
@@ -187,8 +187,8 @@
       }
     }
   -->
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
 
   <!-- App logic -->
   <script src="app.js"></script>

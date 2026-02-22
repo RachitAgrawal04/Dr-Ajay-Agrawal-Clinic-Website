@@ -21,68 +21,128 @@ const GOOGLE_REVIEW_URL =
 // How many days before a review can be reused (cooldown)
 const COOLDOWN_DAYS = 30;
 
-// ── 2. SEED DATA (10 reviews) ─────────────────────────────────
+// ── 2. SEED DATA (20 reviews) ─────────────────────────────────
 // Run seedDatabase() once from the browser console to populate
-// Firestore: seedDatabase();
+// Firestore: _seedDatabase();
 const SEED_REVIEWS = [
   {
     id: "rev_001",
-    text: "Dr. Ajay Agrawal is the most experienced doctor in Mathura. He diagnoses the problem very quickly. Highly recommended!",
+    text: "Dr. Ajay Agrawal is the most experienced doctor in Mathura. He diagnoses the problem very quickly and the treatment always works. Highly recommended for anyone in Aurangabad or nearby areas!",
     category: "Trust",
     last_used_timestamp: null,
   },
   {
     id: "rev_002",
-    text: "I was suffering from a bad throat infection for weeks. Dr. Ajay's treatment worked in just 3 days. Thank you!",
+    text: "I was suffering from a bad throat infection for weeks. Dr. Ajay's treatment worked in just 3 days. His diagnosis was spot on and the medicines were very affordable. Thank you, Doctor!",
     category: "Quick Recovery",
     last_used_timestamp: null,
   },
   {
     id: "rev_003",
-    text: "Very humble and down-to-earth doctor. The clinic fees are also very reasonable compared to others.",
+    text: "Very humble and down-to-earth doctor. The clinic fees are also very reasonable compared to others in Mathura. Dr. Agrawal never rushes through the consultation — he listens to every detail.",
     category: "Behavior",
     last_used_timestamp: null,
   },
   {
     id: "rev_004",
-    text: "Best general physician in Aurangabad, Mathura. Dr. Agrawal listens patiently and explains everything clearly. Five stars!",
+    text: "Best general physician in Aurangabad, Mathura. Dr. Agrawal listens patiently, explains the diagnosis in simple language, and always gives the right treatment. Five stars without a doubt!",
     category: "Trust",
     last_used_timestamp: null,
   },
   {
     id: "rev_005",
-    text: "My father had high fever for 4 days. After one visit to Dr. Ajay Agrawal, he recovered completely within 2 days. Miracle!",
+    text: "My father had high fever for 4 days. After one visit to Dr. Ajay Agrawal, he recovered completely within 2 days. The doctor's accurate diagnosis and prompt treatment made all the difference!",
     category: "Quick Recovery",
     last_used_timestamp: null,
   },
   {
     id: "rev_006",
-    text: "Dr. Ajay Agrawal has been our family doctor for over 10 years. Trustworthy, knowledgeable, and always available in emergencies.",
+    text: "Dr. Ajay Agrawal has been our family doctor for over 10 years. Trustworthy, knowledgeable, and always available in emergencies. Best internal medicine specialist in Mathura, no doubt.",
     category: "Trust",
     last_used_timestamp: null,
   },
   {
     id: "rev_007",
-    text: "Very professional clinic. Clean environment, punctual appointments, and the staff is extremely courteous. Highly recommend!",
+    text: "Very professional clinic. Clean environment, punctual appointments, and the staff is extremely courteous. Dr. Agrawal is a gem of a doctor — thorough, caring, and genuinely invested in his patients.",
     category: "Behavior",
     last_used_timestamp: null,
   },
   {
     id: "rev_008",
-    text: "I had a severe allergic reaction and Dr. Ajay diagnosed it accurately in minutes. His treatment was spot on. Very grateful!",
+    text: "I had a severe allergic reaction and Dr. Ajay diagnosed it accurately within minutes. His treatment was spot on and I felt relief the very next day. Very grateful for his expertise!",
     category: "Quick Recovery",
     last_used_timestamp: null,
   },
   {
     id: "rev_009",
-    text: "Genuine doctor who prioritises patient health over everything else. Never over-prescribes. Truly a rare find in today's world.",
+    text: "Genuine doctor who prioritizes patient health over everything else. He never over-prescribes and always chooses the simplest, safest treatment. Truly a rare find in today's world of medical practice.",
     category: "Trust",
     last_used_timestamp: null,
   },
   {
     id: "rev_010",
-    text: "Dr. Agrawal treated my diabetes with great care and patience. His dietary advice alongside the medication made a huge difference.",
+    text: "Dr. Agrawal treated my diabetes with great care and patience. His dietary advice alongside the medication made a huge difference in my HbA1c levels. Best diabetes doctor in Mathura!",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_011",
+    text: "I visited Dr. Ajay Agrawal for uncontrolled hypertension. Within 2 months of his treatment plan, my blood pressure is now perfectly normal. His expertise in managing chronic conditions is outstanding.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_012",
+    text: "After struggling with thyroid issues for years, Dr. Agrawal's precise medication adjustment finally brought my TSH levels to normal. No other doctor in Mathura could manage it this well!",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_013",
+    text: "My whole family had typhoid last monsoon. Dr. Ajay Agrawal treated all of us simultaneously, monitored our recovery closely, and we all recovered within 10 days. Exceptional doctor!",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_014",
+    text: "I was anxious about my chest pain and Dr. Agrawal did a thorough evaluation, ruled out serious causes, and reassured me completely. He is calm, empathetic, and extremely knowledgeable.",
     category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_015",
+    text: "Dr. Ajay Agrawal is the go-to MD physician in Aurangabad, Mathura for general medicine. His 20+ years of experience shows in every consultation. I have been his patient for 5 years and fully trust him.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_016",
+    text: "Very affordable and effective treatment. Dr. Agrawal prescribed the correct medicines without ordering unnecessary tests. In a world of over-treatment, his restrained and evidence-based approach is refreshing.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_017",
+    text: "Got a full preventive health check-up done at Dr. Agrawal's clinic. He reviewed all my reports in detail, explained the risk areas, and gave me a clear lifestyle plan. Best preventive care in Mathura!",
+    category: "Preventive Care",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_018",
+    text: "Dr. Ajay Agrawal correctly diagnosed my Vitamin D deficiency when four other doctors had missed it. His attention to detail and comprehensive approach to general medicine is truly commendable.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_019",
+    text: "Visited Dr. Agrawal for a recurring stomach infection. He identified the root cause, gave a targeted treatment, and advised dietary changes. No more recurrence in 6 months — absolutely brilliant!",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_020",
+    text: "If you are looking for the best general physician near Aurangabad, Mathura, look no further. Dr. Ajay Agrawal is experienced, accessible, affordable, and genuinely cares about his patients' well-being.",
+    category: "Trust",
     last_used_timestamp: null,
   },
 ];
@@ -148,7 +208,6 @@ function pickThreeReviews(pool) {
 
   const categories = Object.keys(byCategory);
   const picked = [];
-  const usedCategories = new Set();
 
   // First pass: one from each category (shuffled)
   const shuffledCats = categories.sort(() => Math.random() - 0.5);
@@ -157,12 +216,12 @@ function pickThreeReviews(pool) {
     const catPool = byCategory[cat];
     const item = catPool[Math.floor(Math.random() * catPool.length)];
     picked.push(item);
-    usedCategories.add(cat);
   }
 
   // Second pass: fill remaining slots from any category
   if (picked.length < 3) {
-    const remaining = pool.filter((r) => !picked.includes(r));
+    const pickedIds = new Set(picked.map((p) => p.id));
+    const remaining = pool.filter((r) => !pickedIds.has(r.id));
     const shuffled = remaining.sort(() => Math.random() - 0.5);
     for (const r of shuffled) {
       if (picked.length >= 3) break;
