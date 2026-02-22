@@ -20,6 +20,9 @@ const GOOGLE_REVIEW_URL =
 
 // How many days before a review can be reused (cooldown)
 const COOLDOWN_DAYS = 30;
+const SELECTION_CACHE_KEY = "cached_reviews_v1";
+const SELECTION_CACHE_TTL_MS = 2 * 60 * 60 * 1000;
+const USED_REVIEW_IDS_KEY = "used_review_ids_v1";
 
 // ── 2. SEED DATA (100 reviews) ────────────────────────────────
 // Run seedDatabase() once from the browser console to populate
@@ -856,8 +859,10 @@ async function handleCopyClick(e) {
 
   showCopyOverlay(copied);
 
-  // Update Firestore timestamp (fire and forget)
-  updateTimestamp(docId);
+  // Update Firestore timestamp (fire and forget, once per session)
+  if (markReviewUsed(docId)) {
+    updateTimestamp(docId);
+  }
 
   // Redirect after short delay so user sees feedback
   redirectToGoogleReview(3);
@@ -889,7 +894,7 @@ function showCopyOverlay(success) {
     ? "Google Reviews will open in"
     : "Copy failed. Google Reviews will open in";
 
-  let seconds = 3;
+  let seconds = 6;
   countdownEl.textContent = `${baseText} ${seconds} seconds. Paste your review there.`;
 
   if (countdownTimer) clearInterval(countdownTimer);
@@ -905,7 +910,7 @@ function showCopyOverlay(success) {
   if (overlayTimer) clearTimeout(overlayTimer);
   overlayTimer = setTimeout(() => {
     overlay.classList.add("hidden");
-  }, 5000);
+  }, 6000);
 }
 
 function redirectToGoogleReview(delaySeconds) {
@@ -958,6 +963,12 @@ function escapeHtml(str) {
 
 // ── 11. MAIN ENTRY POINT ─────────────────────────────────────
 async function init() {
+  const cached = getCachedSelection();
+  if (cached) {
+    renderCards(cached);
+    return;
+  }
+
   let pool = await fetchAvailableReviews();
 
   if (pool.length < 3) {
@@ -968,6 +979,7 @@ async function init() {
   }
 
   const selected = pickThreeReviews(pool);
+  cacheSelection(selected);
   renderCards(selected);
 }
 
@@ -1006,3 +1018,47 @@ document.addEventListener("DOMContentLoaded", () => {
 window.addEventListener("pageshow", () => {
   setupCopyAgain();
 });
+
+function getCachedSelection() {
+  try {
+    const raw = sessionStorage.getItem(SELECTION_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.timestamp || !Array.isArray(parsed.reviews)) return null;
+    if (Date.now() - parsed.timestamp > SELECTION_CACHE_TTL_MS) return null;
+    return parsed.reviews;
+  } catch {
+    return null;
+  }
+}
+
+function cacheSelection(reviews) {
+  try {
+    const payload = {
+      timestamp: Date.now(),
+      reviews: reviews.map((r) => ({
+        docId: r.docId || r.id,
+        id: r.id,
+        text: r.text,
+        category: r.category,
+      })),
+    };
+    sessionStorage.setItem(SELECTION_CACHE_KEY, JSON.stringify(payload));
+  } catch {
+    // Best-effort cache only
+  }
+}
+
+function markReviewUsed(docId) {
+  if (!docId || docId.startsWith("fallback_")) return false;
+  try {
+    const raw = sessionStorage.getItem(USED_REVIEW_IDS_KEY);
+    const ids = raw ? JSON.parse(raw) : [];
+    if (ids.includes(docId)) return false;
+    ids.push(docId);
+    sessionStorage.setItem(USED_REVIEW_IDS_KEY, JSON.stringify(ids));
+    return true;
+  } catch {
+    return true;
+  }
+}
