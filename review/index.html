@@ -160,14 +160,15 @@
   <!-- 
     SETUP INSTRUCTIONS
     ==================
-    1. Go to https://console.firebase.google.com and create a project.
-    2. Add a Firestore database (start in production mode).
-    3. Copy your Firebase config values into app.js (FIREBASE_CONFIG).
+    1. ✅ Firebase project: dr-ajay-clinic-site (config already in app.js)
+    2. Enable Firestore in the Firebase Console (start in production mode).
+    3. ✅ FIREBASE_CONFIG already set in app.js.
     4. Open this page in the browser, open DevTools Console, and run:
            _seedDatabase()
        This will populate your Firestore 'reviews' collection with 10 seed reviews.
-    5. Update GOOGLE_REVIEW_URL in app.js with your clinic's actual Google review link.
-    6. Done! Deploy the /review folder to your static host.
+       (Only needs to be done ONCE.)
+    5. ✅ GOOGLE_REVIEW_URL already set to https://g.page/r/CT-Dv3MJZtBrEAI/review
+    6. Apply the Firestore security rules below, then deploy the /review folder.
 
     FIRESTORE SECURITY RULES (paste in Firebase Console → Firestore → Rules)
     =========================================================================

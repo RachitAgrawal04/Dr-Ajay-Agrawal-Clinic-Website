@@ -4,19 +4,19 @@
 // ============================================================
 
 // ── 1. CONFIGURATION ─────────────────────────────────────────
-// Replace with your actual Firebase project config
 const FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyDa88eHqHAX1VEUU2eGZ8aq2Z46sV7eKs0",
+  authDomain: "dr-ajay-clinic-site.firebaseapp.com",
+  projectId: "dr-ajay-clinic-site",
+  storageBucket: "dr-ajay-clinic-site.firebasestorage.app",
+  messagingSenderId: "1098720581810",
+  appId: "1:1098720581810:web:1f871ff125aa1467aa91ab",
+  measurementId: "G-3CJBFJ5YY9",
 };
 
-// Replace with your clinic's actual Google review link
+// Clinic's Google My Business review link
 const GOOGLE_REVIEW_URL =
-  "https://g.page/r/YOUR_CLINIC_ID/review";
+  "https://g.page/r/CT-Dv3MJZtBrEAI/review";
 
 // How many days before a review can be reused (cooldown)
 const COOLDOWN_DAYS = 30;
