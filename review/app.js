@@ -21,9 +21,10 @@ const GOOGLE_REVIEW_URL =
 // How many days before a review can be reused (cooldown)
 const COOLDOWN_DAYS = 30;
 
-// ── 2. SEED DATA (20 reviews) ─────────────────────────────────
+// ── 2. SEED DATA (100 reviews) ────────────────────────────────
 // Run seedDatabase() once from the browser console to populate
 // Firestore: _seedDatabase();
+// To add only new reviews without overwriting: _seedMissingReviews();
 const SEED_REVIEWS = [
   {
     id: "rev_001",
@@ -145,6 +146,486 @@ const SEED_REVIEWS = [
     category: "Trust",
     last_used_timestamp: null,
   },
+  {
+    id: "rev_021",
+    text: "I had persistent body ache and weakness for weeks. Dr. Ajay Agrawal identified the issue quickly and treated it effectively. Feeling fully energetic again. Thank you for the right guidance.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_022",
+    text: "One of the few doctors who explains every medicine and test clearly. Dr. Agrawal listens patiently and never makes patients feel rushed. Very reassuring consultation experience.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_023",
+    text: "I took my mother for recurring cough and breathing discomfort. Dr. Ajay's diagnosis was precise and her condition improved significantly within days. Truly dependable physician.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_024",
+    text: "Excellent doctor for seasonal infections in Mathura. We visited with high fever and got immediate relief from day one. Treatment was simple, effective, and affordable.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_025",
+    text: "Dr. Ajay Agrawal handled my father's long-standing BP fluctuations with a very practical plan. After regular follow-up, readings are stable now. Highly experienced and systematic.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_026",
+    text: "Very clean clinic and polite staff. Dr. Agrawal is calm, respectful, and gives enough time to every patient. It is rare to find such genuine care today.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_027",
+    text: "I consulted for repeated acidity and stomach discomfort. Dr. Ajay found the root cause and treated it properly. No recurrence since then. Excellent diagnostic skills.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_028",
+    text: "Our family trusts Dr. Ajay Agrawal completely for general health issues. His diagnosis is accurate and medicines are always minimal yet very effective.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_029",
+    text: "Visited for migraine-related headaches. Dr. Agrawal's treatment and lifestyle advice reduced the frequency drastically. Very knowledgeable and practical approach.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_030",
+    text: "Best part is that Dr. Ajay explains reports in very simple language. I finally understood my health issues clearly and followed the treatment confidently.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_031",
+    text: "I had severe viral fever with weakness. Dr. Agrawal treated me promptly and I recovered faster than expected. Very reliable doctor in Aurangabad area.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_032",
+    text: "Consulted for thyroid follow-up. Dr. Ajay adjusted medication carefully and monitored progress in detail. Reports improved steadily. Highly recommended for endocrine issues.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_033",
+    text: "Dr. Ajay Agrawal is humble and never suggests unnecessary tests. Honest treatment, fair fees, and excellent results. A doctor you can trust without hesitation.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_034",
+    text: "I went for persistent fatigue and low appetite. Dr. Agrawal identified nutritional deficiencies and gave a practical recovery plan. I feel much better now.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_035",
+    text: "Very patient and empathetic doctor. He listens fully before prescribing anything, which builds a lot of confidence. Great experience every visit.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_036",
+    text: "Dr. Ajay's preventive guidance helped me improve my sugar control and daily routine. His focus on long-term health is truly commendable.",
+    category: "Preventive Care",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_037",
+    text: "Took my child for recurrent cold and fever episodes. Dr. Agrawal gave the right treatment and clear precautions. Episodes reduced significantly.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_038",
+    text: "Dr. Ajay Agrawal combines clinical experience with a very human approach. He treats patients with dignity and explains all concerns with patience.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_039",
+    text: "For elderly care, Dr. Agrawal is the best choice in Mathura. He carefully balances medicines and avoids over-treatment. My parents trust him completely.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_040",
+    text: "I had prolonged cough after infection and was worried. Dr. Ajay diagnosed the post-viral issue correctly and managed it effectively within a week.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_041",
+    text: "Excellent follow-up system. Dr. Agrawal tracks progress carefully and modifies treatment only when needed. Very scientific and patient-centered care.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_042",
+    text: "Affordable consultation and genuinely useful advice. Dr. Ajay focuses on root cause rather than temporary fixes. One of the most trustworthy doctors around.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_043",
+    text: "Got my annual health check-up reviewed here. Dr. Agrawal explained risk factors, diet, sleep, and exercise in a practical way. Very helpful preventive consultation.",
+    category: "Preventive Care",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_044",
+    text: "I appreciate how clearly Dr. Ajay communicates diagnosis and treatment duration. No confusion, no panic, just clear medical guidance and confidence.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_045",
+    text: "Consulted for persistent sinus and throat problems. Dr. Agrawal's treatment worked quickly and recurrence has reduced a lot. Very effective clinical judgment.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_046",
+    text: "Best physician near Aurangabad for day-to-day and chronic health issues. Dr. Ajay is experienced, practical, and always gives confidence to patients.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_047",
+    text: "I recovered from severe gastritis under Dr. Agrawal's care. He suggested simple diet changes and precise medicines. Relief was quick and sustained.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_048",
+    text: "My routine reports showed early warning signs and Dr. Ajay advised timely lifestyle corrections. His preventive approach likely saved me from bigger problems.",
+    category: "Preventive Care",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_049",
+    text: "Very professional, kind, and highly competent doctor. Dr. Agrawal's diagnosis has been accurate for every family member we consulted for.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_050",
+    text: "If you want honest advice and effective treatment in Mathura, visit Dr. Ajay Agrawal. Great doctor, great results, and excellent patient care.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_051",
+    text: "Best general physician in Aurangabad, Mathura. Dr. Ajay Agrawal gives accurate diagnosis, practical treatment, and excellent follow-up for fever, cough, and infection cases.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_052",
+    text: "If you are searching for a diabetes doctor in Mathura, Dr. Ajay Agrawal is highly recommended. My sugar readings improved steadily with his medicine and diet plan.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_053",
+    text: "Top physician near me in Aurangabad Mathura. Dr. Agrawal treated my severe throat infection quickly and I returned to work within days. Very effective treatment.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_054",
+    text: "Dr. Ajay Agrawal is a trusted internal medicine specialist in Mathura. He explains reports clearly and gives affordable medicines without unnecessary tests.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_055",
+    text: "For high blood pressure treatment in Mathura, I suggest Dr. Ajay Agrawal Clinic. His hypertension management plan stabilized my BP in a short time.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_056",
+    text: "Best doctor for viral fever in Aurangabad. Dr. Ajay diagnosed correctly on first visit and recovery started from the same day. Very reliable physician.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_057",
+    text: "I visited Dr. Ajay Agrawal for thyroid imbalance and got excellent guidance. One of the most experienced thyroid doctors in Mathura for long-term care.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_058",
+    text: "Highly recommended family doctor in Mathura. Dr. Agrawal is patient, kind, and accurate in diagnosis for both acute illness and chronic disease management.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_059",
+    text: "Best clinic near Aurangabad Mathura for general medicine consultation. Clean setup, polite staff, and Dr. Ajay Agrawal gives complete attention to each patient.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_060",
+    text: "For stomach infection and acidity treatment in Mathura, Dr. Ajay Agrawal is excellent. He identified the root cause and prevented recurrence.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_061",
+    text: "Best preventive health checkup doctor in Mathura. Dr. Agrawal reviewed all my blood reports and gave a clear lifestyle roadmap for better long-term health.",
+    category: "Preventive Care",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_062",
+    text: "I searched for the best MD physician in Aurangabad and found Dr. Ajay Agrawal. His consultation quality and treatment outcomes are truly outstanding.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_063",
+    text: "Great doctor for chronic disease management in Mathura. Dr. Ajay helped me control both diabetes and BP with a safe, sustainable treatment strategy.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_064",
+    text: "Dr. Ajay Agrawal Clinic offers affordable and effective medical treatment in Aurangabad. Genuine doctor who prioritizes patient well-being over everything.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_065",
+    text: "Best physician for cough and cold treatment in Mathura. My recurring chest congestion improved quickly under Dr. Agrawal's care.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_066",
+    text: "If you need a doctor who explains diagnosis in simple Hindi and English, visit Dr. Ajay Agrawal. Very patient-friendly and professional approach.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_067",
+    text: "Best doctor in Mathura for general weakness and vitamin deficiency cases. Dr. Ajay diagnosed my issue correctly and recovery was fast and complete.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_068",
+    text: "Trusted internal medicine clinic near me in Aurangabad. Dr. Agrawal gives evidence-based treatment and avoids unnecessary antibiotic use.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_069",
+    text: "For senior citizen medical care in Mathura, Dr. Ajay Agrawal is the best choice. He carefully adjusts medicines and monitors progress regularly.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_070",
+    text: "Excellent doctor for seasonal flu and viral infection in Aurangabad, Mathura. Quick diagnosis, effective medicines, and very reassuring consultation.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_071",
+    text: "Dr. Ajay Agrawal is among the most trusted physicians in Mathura for thyroid, diabetes, and hypertension. His clinical judgement is superb.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_072",
+    text: "Best clinic in Aurangabad Mathura for preventive consultation. Dr. Agrawal gave practical diet, sleep, and exercise guidance based on my reports.",
+    category: "Preventive Care",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_073",
+    text: "I looked for a good general physician near me and found Dr. Ajay Agrawal Clinic. Very experienced doctor, calm behavior, and excellent outcomes.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_074",
+    text: "For recurring migraine and stress-related headaches, Dr. Ajay's treatment worked really well. Best doctor in Mathura for practical long-term relief.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_075",
+    text: "Highly recommended doctor in Aurangabad for family health needs. Dr. Agrawal gives honest advice, proper diagnosis, and affordable medicine plans.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_076",
+    text: "Best physician for post-illness weakness recovery in Mathura. Dr. Ajay identified deficiencies correctly and helped me regain strength quickly.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_077",
+    text: "Professional, ethical, and compassionate doctor. Dr. Ajay Agrawal listens to every symptom and customizes treatment instead of giving generic prescriptions.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_078",
+    text: "One of the best MBBS MD medicine doctors in Mathura. Dr. Agrawal's expertise in chronic illness care has helped my family immensely.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_079",
+    text: "Dr. Ajay Agrawal Clinic is my first choice for general physician consultation in Aurangabad. Fast relief, clear explanation, and trustworthy treatment.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_080",
+    text: "If you need the best doctor in Mathura for fever, BP, sugar, thyroid, and preventive care, visit Dr. Ajay Agrawal. Excellent care every time.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_081",
+    text: "Best doctor for joint pain and body aches in Mathura. Dr. Ajay Agrawal diagnosed my vitamin D and calcium deficiency quickly and the treatment worked wonders.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_082",
+    text: "Dr. Ajay Agrawal is a highly skilled MD physician in Aurangabad, Mathura. His deep knowledge of internal medicine helped me recover from a complicated UTI fast.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_083",
+    text: "Looking for a doctor who doesn't over-prescribe? Dr. Agrawal gives minimal, targeted medicines. Honest, affordable, and effective general physician in Mathura.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_084",
+    text: "Best clinic in Aurangabad for complete health checkup and blood test review. Dr. Ajay explains every parameter clearly and suggests only necessary follow-ups.",
+    category: "Preventive Care",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_085",
+    text: "I suffered from chronic acidity for months. Dr. Agrawal's root-cause approach cured it permanently. No other gastro doctor in Mathura gave such lasting results.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_086",
+    text: "Dr. Ajay Agrawal is an exceptional physician for elderly patients. He handles multi-medicine cases carefully and always keeps side effects in check.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_087",
+    text: "Top-rated general physician near Aurangabad, Mathura for monsoon-related illnesses — dengue, malaria, typhoid screening. Dr. Agrawal is thorough and quick.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_088",
+    text: "Consulted Dr. Ajay Agrawal for sleep problems and anxiety symptoms. His balanced approach of medication plus lifestyle advice improved my condition remarkably.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_089",
+    text: "I recommend Dr. Agrawal Clinic for annual preventive health checkups in Mathura. He identifies risks early and gives a clear, actionable wellness plan.",
+    category: "Preventive Care",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_090",
+    text: "Dr. Ajay treated my child's persistent fever when two other doctors couldn't. Accurate blood work analysis and precise medication — recovered in 3 days.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_091",
+    text: "The best internal medicine doctor in Mathura for managing diabetes and cholesterol together. Dr. Agrawal's coordinated treatment plan is scientific and effective.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_092",
+    text: "Warm, respectful, and incredibly knowledgeable. Dr. Ajay Agrawal treats every patient like family. Best bedside manner of any doctor in Aurangabad.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_093",
+    text: "Excellent doctor for post-COVID weakness and long COVID symptoms in Mathura. Dr. Agrawal's step-by-step recovery plan restored my energy completely.",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_094",
+    text: "I searched Google for 'best general physician near me in Mathura' and found Dr. Ajay Agrawal. After one visit, I knew I'd found the right doctor for life.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_095",
+    text: "Dr. Agrawal's clinic in Aurangabad is clean, organized, and the staff is helpful. Waiting time is minimal and consultation is thorough every single time.",
+    category: "Behavior",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_096",
+    text: "Best doctor in Mathura for kidney function monitoring and uric acid management. Dr. Ajay tracks reports meticulously and adjusts treatment precisely.",
+    category: "Expertise",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_097",
+    text: "If you want a doctor who gives you a full preventive health roadmap — diet, exercise, sleep, and stress management — Dr. Ajay Agrawal is the one to visit.",
+    category: "Preventive Care",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_098",
+    text: "Dr. Ajay Agrawal Clinic is the most reliable medical practice in Aurangabad, Mathura. Accurate diagnosis, effective treatment, and genuine patient care since years.",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_099",
+    text: "Had severe food poisoning while visiting Mathura. Dr. Agrawal's emergency treatment and rehydration plan got me back on my feet within 24 hours. Lifesaver!",
+    category: "Quick Recovery",
+    last_used_timestamp: null,
+  },
+  {
+    id: "rev_100",
+    text: "Five stars for Dr. Ajay Agrawal — the most trusted, experienced, and affordable general physician and MD medicine specialist in Mathura. Highly recommended!",
+    category: "Trust",
+    last_used_timestamp: null,
+  },
 ];
 
 // Fallback reviews used when all Firestore reviews are on cooldown
@@ -159,7 +640,7 @@ const app = firebase.initializeApp(FIREBASE_CONFIG);
 const db = firebase.firestore();
 const COLLECTION = "reviews";
 
-// ── 4. SEED HELPER (run once from console) ────────────────────
+// ── 4. SEED & ADMIN HELPERS (run from console) ───────────────
 async function seedDatabase() {
   const batch = db.batch();
   SEED_REVIEWS.forEach((review) => {
@@ -169,8 +650,74 @@ async function seedDatabase() {
   await batch.commit();
   console.log("✅ Database seeded with", SEED_REVIEWS.length, "reviews.");
 }
-// Expose for one-time console use only
+
+async function seedMissingReviews() {
+  const snapshot = await db.collection(COLLECTION).get();
+  const existingIds = new Set();
+  snapshot.forEach((doc) => existingIds.add(doc.id));
+
+  const missing = SEED_REVIEWS.filter((review) => !existingIds.has(review.id));
+
+  if (missing.length === 0) {
+    console.log("ℹ️ No missing reviews found. Database is already up to date.");
+    return 0;
+  }
+
+  const batch = db.batch();
+  missing.forEach((review) => {
+    const ref = db.collection(COLLECTION).doc(review.id);
+    batch.set(ref, review);
+  });
+
+  await batch.commit();
+  console.log("✅ Added", missing.length, "missing reviews.");
+  return missing.length;
+}
+// ── 4b. ADMIN HELPERS (run from console) ──────────────────────
+// View review stats: _reviewStats()
+async function reviewStats() {
+  const snapshot = await db.collection(COLLECTION).get();
+  let total = 0, used = 0, available = 0;
+  const cutoff = Date.now() - COOLDOWN_DAYS * 24 * 60 * 60 * 1000;
+  const usedList = [];
+  snapshot.forEach((doc) => {
+    total++;
+    const ts = doc.data().last_used_timestamp;
+    if (ts && ts >= cutoff) {
+      used++;
+      usedList.push({ id: doc.id, usedOn: new Date(ts).toLocaleString() });
+    } else {
+      available++;
+    }
+  });
+  console.table(usedList);
+  console.log(`📊 Total: ${total} | Available: ${available} | On cooldown: ${used}`);
+  return { total, available, used, usedList };
+}
+
+// Reset a specific review's cooldown: _resetReview('rev_005')
+async function resetReview(docId) {
+  await db.collection(COLLECTION).doc(docId).update({ last_used_timestamp: null });
+  console.log(`🔄 Review ${docId} cooldown reset.`);
+}
+
+// Reset ALL cooldowns (makes every review available again)
+async function resetAllCooldowns() {
+  const snapshot = await db.collection(COLLECTION).get();
+  const batch = db.batch();
+  snapshot.forEach((doc) => {
+    batch.update(doc.ref, { last_used_timestamp: null });
+  });
+  await batch.commit();
+  console.log(`🔄 All ${snapshot.size} review cooldowns reset.`);
+}
+
+// Expose all helpers for console use
 window._seedDatabase = seedDatabase;
+window._seedMissingReviews = seedMissingReviews;
+window._reviewStats = reviewStats;
+window._resetReview = resetReview;
+window._resetAllCooldowns = resetAllCooldowns;
 
 // ── 5. FETCH & FILTER ────────────────────────────────────────
 async function fetchAvailableReviews() {

@@ -41,6 +41,18 @@ Blog posts include:
 - A Hindi summary block (`lang="hi"`)
 - Local WebP images hosted in `assets/img/blog/`
 
+### Smart Google Review Generator (`/review`)
+
+An internal tool at `/review` that helps patients post ready-made Google reviews:
+
+- **100 SEO-rich seed reviews** across 6 categories (Trust, Quick Recovery, Behavior, Expertise, Preventive Care, General)
+- **Firestore backend** stores reviews with a 30-day cooldown system
+- **Smart rotation**: each page load shows 3 random reviews (different categories preferred); once a review is copied, it enters a 30-day cooldown before being shown again
+- **One-tap flow**: patient taps "Copy & Review", text is copied to clipboard, Google review page opens in a new tab
+- **Admin console commands** for seeding, stats, and cooldown reset (run from browser DevTools)
+- Protected by Firestore security rules (read-only in production, timestamp-only updates allowed)
+- See `review/README.md` for full pipeline documentation
+
 ---
 
 ## Tech stack
@@ -71,36 +83,17 @@ Blog posts include:
 ├── assets/
 │   └── img/
 │       ├── logo/               # Branding assets
-│       │   ├── Dr-Ajay-Agrawal-Clinic-logo.png
-│       │   ├── Dr-Ajay-Agrawal-Clinic-logo.webp
-│       │   ├── favicon.png
-│       │   └── favicon.webp
 │       ├── reviews/            # Patient review screenshots
-│       │   ├── jitendra-singh-review.webp/.png
-│       │   ├── manoj-kumar-review.webp/.png
-│       │   ├── tripti-chaturvedi-review.webp/.png
-│       │   ├── amitk-noriya-review.webp/.png
-│       │   └── uday-kumar-chaudhary-review.webp/.png
 │       └── blog/               # Blog post images
-│           ├── adolescent-mental-health.webp
-│           ├── awkward-medical-questions.webp
-│           ├── preventive-health-checkup.webp
-│           ├── stress-management-professional.webp
-│           ├── blood-test-results.png
-│           ├── blood-test-results.webp
-│           ├── health-tech-devices.webp
-│           └── normal-tests-feel-unwell.png
-└── blog/
-    ├── index.html              # Blog listing page
-    ├── TEMPLATE.html           # Template for new blog posts
-    ├── README.md               # Blog publishing workflow
-    ├── adolescent-mental-health-early-warning-signs.html
-    ├── awkward-medical-questions-to-ask-doctor.html
-    ├── health-tech-tools-for-patients-2026.html
-    ├── how-to-read-blood-test-results.html
-    ├── preventive-health-checkups-annual.html
-    ├── stress-management-working-professionals.html
-    └── why-you-still-feel-unwell-normal-tests.html
+├── blog/
+│   ├── index.html              # Blog listing page
+│   ├── TEMPLATE.html           # Template for new blog posts
+│   ├── README.md               # Blog publishing workflow
+│   └── *.html                  # Individual blog posts
+└── review/
+    ├── index.html              # Review generator page (internal tool)
+    ├── app.js                  # Review logic + 100 seed reviews + admin helpers
+    └── README.md               # Review system documentation
 ```
 
 ---

@@ -164,28 +164,49 @@
     2. Enable Firestore in the Firebase Console (start in production mode).
     3. ✅ FIREBASE_CONFIG already set in app.js.
     4. Open this page in the browser, open DevTools Console, and run:
-           _seedDatabase()
-       This will populate your Firestore 'reviews' collection with 20 seed reviews.
-       (Only needs to be done ONCE.)
+           await _seedDatabase()       // seeds ALL 100 reviews (overwrites)
+           await _seedMissingReviews() // adds only new reviews (safe re-run)
+       This populates the Firestore 'reviews' collection.
+       (Requires temporary seed rules — see below.)
     5. ✅ GOOGLE_REVIEW_URL already set to https://g.page/r/CT-Dv3MJZtBrEAI/review
     6. Apply the Firestore security rules below, then deploy the /review folder.
 
     FIRESTORE SECURITY RULES (paste in Firebase Console → Firestore → Rules)
     =========================================================================
+
+    TEMPORARY SEED RULES (use only during seeding operations):
+
     rules_version = '2';
     service cloud.firestore {
       match /databases/{database}/documents {
         match /reviews/{reviewId} {
-          // Anyone can read reviews (needed to display them)
+          allow read, create, update: if true;
+        }
+      }
+    }
+
+    PRODUCTION RULES (use after seeding is done):
+
+    rules_version = '2';
+    service cloud.firestore {
+      match /databases/{database}/documents {
+        match /reviews/{reviewId} {
           allow read: if true;
-          // Only allow updates to the last_used_timestamp field
-          allow update: if request.resource.data.keys().hasOnly(['last_used_timestamp'])
-                        && request.resource.data.last_used_timestamp is number;
-          // Disallow create/delete from the client
+          allow update: if
+            request.resource.data.diff(resource.data).changedKeys().hasOnly(['last_used_timestamp'])
+            && request.resource.data.last_used_timestamp is number;
           allow create, delete: if false;
         }
       }
     }
+
+    ADMIN CONSOLE COMMANDS (available in browser DevTools):
+    =======================================================
+    await _seedDatabase()        // Seed/overwrite all 100 reviews
+    await _seedMissingReviews()  // Add only new reviews
+    await _reviewStats()         // View total/available/cooldown counts
+    await _resetReview('rev_005')// Reset one review's cooldown
+    await _resetAllCooldowns()   // Make all reviews available again
   -->
   <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
