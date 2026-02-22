@@ -47,7 +47,6 @@ Blog posts include:
 
 - **HTML**: static pages (no build step)
 - **Tailwind CSS (CDN)**: [https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css](https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css)
-- **Animate.css (CDN)**: subtle animations
 - **Google Fonts**: Inter
 - **Vanilla JavaScript**:
   - open/close appointment modal
@@ -84,17 +83,24 @@ Blog posts include:
 │       │   └── uday-kumar-chaudhary-review.webp/.png
 │       └── blog/               # Blog post images
 │           ├── adolescent-mental-health.webp
+│           ├── awkward-medical-questions.webp
 │           ├── preventive-health-checkup.webp
 │           ├── stress-management-professional.webp
-│           └── blood-test-results.png
+│           ├── blood-test-results.png
+│           ├── blood-test-results.webp
+│           ├── health-tech-devices.webp
+│           └── normal-tests-feel-unwell.png
 └── blog/
     ├── index.html              # Blog listing page
     ├── TEMPLATE.html           # Template for new blog posts
     ├── README.md               # Blog publishing workflow
     ├── adolescent-mental-health-early-warning-signs.html
+    ├── awkward-medical-questions-to-ask-doctor.html
+    ├── health-tech-tools-for-patients-2026.html
     ├── how-to-read-blood-test-results.html
     ├── preventive-health-checkups-annual.html
-    └── stress-management-working-professionals.html
+    ├── stress-management-working-professionals.html
+    └── why-you-still-feel-unwell-normal-tests.html
 ```
 
 ---
@@ -230,23 +236,18 @@ Impact:
 - Users can fill the form, but requests are **not delivered anywhere**.
 - No success/error state, no confirmation message, no spam protection.
 
-### 2) Netlify headers file is incomplete / invalid
+### 2) Manual content sync can drift
 
-`_headers.txt` currently contains an unterminated comment and doesn’t define actual header rules.
+Because this is a static repo, each new article needs manual updates in multiple places:
 
-Impact:
-
-- Cache headers / security headers may not be applied
-- You miss easy wins like HSTS, content security policy, and long-term caching for static assets
-
-### 3) JSON-LD image URLs mismatch the real images on blog posts
-
-Blog posts render local WebP images from `assets/img/blog/`, but the JSON-LD `image` field uses `source.unsplash.com`.
+- `blog/index.html` (new card + blog schema)
+- `sitemap.xml`
+- `README.md` / docs when structure or content inventory changes
 
 Impact:
 
-- Structured data becomes less consistent
-- Potentially weaker rich-result quality and unnecessary reliance on external hotlinks
+- Pages can exist in the repo but be missing in index docs/metadata if one update is skipped
+- Search and content discoverability can lag behind published files
 
 ### 4) Tailwind via CDN (no build pipeline)
 
@@ -310,4 +311,3 @@ This project is intended for educational use only.
 
 - Website code: can be reused for this clinic/site.
 - Clinic name, logos, and review screenshots: belong to Dr. Ajay Agrawal and should not be reused without permission.
-

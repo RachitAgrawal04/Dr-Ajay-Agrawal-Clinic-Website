@@ -58,6 +58,8 @@ Add a card to `blog/index.html`:
 </article>
 ```
 
+Also add a matching `BlogPosting` item in the JSON-LD `blogPost` array inside `blog/index.html`.
+
 ### Step 6: Update Sitemap
 
 Add to `/sitemap.xml`:
