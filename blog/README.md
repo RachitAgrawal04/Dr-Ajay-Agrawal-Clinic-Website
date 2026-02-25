@@ -27,17 +27,18 @@ Replace all `[PLACEHOLDER]` values in the template:
 ### Step 3: Add Featured Image
 
 1. Create/get image (1200x630 recommended)
-2. Convert to WebP format
-3. Save to `/assets/img/blog/[IMAGE_NAME].webp`
+2. Prefer WebP; SVG is also supported for lightweight infographic-style covers
+3. Save to `/assets/img/blog/[IMAGE_NAME].webp` or `/assets/img/blog/[IMAGE_NAME].svg`
 4. Keep file size under 100KB for performance
 
 ### Step 4: Write Content
 
 - **Intro**: 2-3 sentences hook
-- **TL;DR box**: 3-5 key points
+- **Quick Summary box**: 4-6 key points (practical + action-oriented)
 - **Hindi summary**: ~50 words (use Google Translate + review)
 - **Main sections**: Use H2 for each section
-- **CTA section**: Customize for the topic
+- **CTA section**: Customize for the topic (Call + Message + Directions)
+- **One trust/safety block**: warning signs, checklist, or myth-vs-fact
 
 ### Step 5: Update Blog Index
 
@@ -117,3 +118,4 @@ Each blog post should have:
 - **Hindi summary**: Always include
 - **CTAs**: Call button + Message button
 - **Related posts**: Link 2-3 other articles
+- **Local SEO terms**: Include natural Mathura + Hindi query variations where relevant

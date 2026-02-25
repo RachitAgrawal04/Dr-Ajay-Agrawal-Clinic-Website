@@ -17,12 +17,15 @@ The homepage is a single-page layout in `index.html`:
 
 - Hero + primary CTA (“Schedule an Appointment”)
 - Services grid
+- Conditions Treated section (condition-specific SEO)
+- “Why patients choose Dr Ajay Agrawal” trust section
+- Dedicated Hindi local SEO block (`lang="hi"`)
 - About section
 - Patient reviews (embedded screenshots)
-- FAQ section (visible accordion + FAQ schema)
+- Expanded FAQ section (real patient questions + FAQ schema)
 - Contact section with:
   - address, phone, email
-  - opening hours
+  - seasonal opening hours (Summer/Winter)
   - Google Map embed
   - Google “View / Directions / Reviews” links
 - Appointment modal (UI only)
@@ -39,7 +42,8 @@ Blog posts include:
 
 - Strong on-page structure (H1, sections)
 - A Hindi summary block (`lang="hi"`)
-- Local WebP images hosted in `assets/img/blog/`
+- Quick Summary block + practical CTA section
+- Local assets in `assets/img/blog/` (`.webp` and lightweight `.svg` featured images)
 
 ### Smart Google Review Generator (`/review`)
 
@@ -131,6 +135,18 @@ Site-wide SEO files:
 
 - `robots.txt` referencing `sitemap.xml`
 - `sitemap.xml` listing main page + blog pages with `lastmod`, `changefreq`, `priority`
+
+### Recent SEO/content upgrades (2026-02-25)
+
+- Homepage upgraded with condition-targeted sections and bilingual (English + Hindi) local intent content
+- FAQ schema expanded to real clinic questions (walk-in, what to bring, payments, consultation time, etc.)
+- Two trending blog posts added:
+  - `blog/diabetes-sugar-control-tips-home.html`
+  - `blog/monsoon-diseases-prevention-mathura.html`
+- Older blog posts refreshed for consistency:
+  - updated social image metadata (post image instead of logo on older templates)
+  - upgraded Hindi summary styling
+  - normalized footer year and shared structure cues
 
 ### Structured data (Schema.org)
 
