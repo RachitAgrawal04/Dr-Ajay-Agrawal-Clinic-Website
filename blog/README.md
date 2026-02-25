@@ -15,21 +15,20 @@ Quick guide for adding blog posts to Dr. Ajay Agrawal Clinic website.
 
 Replace all `[PLACEHOLDER]` values in the template:
 
-| Placeholder | Example |
-|-------------|---------|
-| `[ARTICLE_TITLE]` | Diabetes Management Tips for Daily Life |
-| `[SLUG]` | diabetes-management-tips |
-| `[META_DESCRIPTION]` | Practical tips for managing diabetes... (150-160 chars) |
-| `[IMAGE_NAME]` | diabetes-management (without .webp) |
-| `[YYYY-MM-DD]` | 2025-01-12 |
-| `[CATEGORY]` | Diabetes Care |
+- `[ARTICLE_TITLE]`: Diabetes Management Tips for Daily Life
+- `[SLUG]`: diabetes-management-tips
+- `[META_DESCRIPTION]`: Practical tips for managing diabetes... (150-160 chars)
+- `[IMAGE_NAME]`: diabetes-management (without .webp)
+- `[YYYY-MM-DD]`: 2025-01-12
+- `[CATEGORY]`: Diabetes Care
 
 ### Step 3: Add Featured Image
 
 1. Create/get image (1200x630 recommended)
-2. Prefer WebP; SVG is also supported for lightweight infographic-style covers
-3. Save to `/assets/img/blog/[IMAGE_NAME].webp` or `/assets/img/blog/[IMAGE_NAME].svg`
-4. Keep file size under 100KB for performance
+2. Prefer realistic medical-style thumbnails in WebP (or high-quality PNG)
+3. Save to `/assets/img/blog/[IMAGE_NAME].webp` (preferred) or `/assets/img/blog/[IMAGE_NAME].png`
+4. Keep a consistent visual style across all blog cards
+5. Keep file size under 150KB for performance
 
 ### Step 4: Write Content
 
@@ -102,12 +101,10 @@ Each blog post should have:
 
 ## Image Guidelines
 
-| Requirement | Value |
-|-------------|-------|
-| Format | WebP preferred |
-| Dimensions | 1200×630 (16:9) |
-| Max size | 100KB |
-| Alt text | Descriptive, keyword-rich |
+- Format: WebP preferred (PNG acceptable)
+- Dimensions: 1200×630 (16:9)
+- Max size: 100KB
+- Alt text: descriptive, keyword-rich
 
 ---
 
