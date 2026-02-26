@@ -256,34 +256,34 @@
           checkups to chronic disease management.</p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
-          <div class="service-icon bg-blue-100 text-blue-600 mb-4">🩺</div>
+        <div class="service-card service-card-general bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
+          <div class="service-icon service-icon-circle mb-4">🩺</div>
           <h4 class="font-bold text-lg mb-2">General Check-ups</h4>
           <p class="text-gray-600 text-sm">Routine physical exams, full body checkups, chest pain evaluation, and preventive health consultations for all age groups.</p>
         </div>
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
-          <div class="service-icon bg-red-100 text-red-600 mb-4">❤️</div>
+        <div class="service-card service-card-chronic bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
+          <div class="service-icon service-icon-circle mb-4">❤️</div>
           <h4 class="font-bold text-lg mb-2">Chronic Disease Management</h4>
           <p class="text-gray-600 text-sm">Long-term care for diabetes (sugar), high BP, thyroid disorders, asthma, weakness, anemia, and related complications.</p>
         </div>
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
-          <div class="service-icon bg-orange-100 text-orange-600 mb-4">🌡️</div>
+        <div class="service-card service-card-infection bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
+          <div class="service-icon service-icon-circle mb-4">🌡️</div>
           <h4 class="font-bold text-lg mb-2">Infection & Fever Treatment</h4>
           <p class="text-gray-600 text-sm">Diagnosis and treatment for fever, viral infections, typhoid, dengue, malaria, cough, cold, UTI, and skin infections.</p>
         </div>
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
-          <div class="service-icon bg-green-100 text-green-600 mb-4">🥗</div>
+        <div class="service-card service-card-lifestyle bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
+          <div class="service-icon service-icon-circle mb-4">🥗</div>
           <h4 class="font-bold text-lg mb-2">Lifestyle & Preventive Care</h4>
           <p class="text-gray-600 text-sm">Guidance for healthy living, weight management, migraine/headache prevention, and regular preventive screenings.
           </p>
         </div>
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
-          <div class="service-icon bg-purple-100 text-purple-600 mb-4">🍂</div>
+        <div class="service-card service-card-seasonal bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
+          <div class="service-icon service-icon-circle mb-4">🍂</div>
           <h4 class="font-bold text-lg mb-2">Seasonal Disease Treatment</h4>
           <p class="text-gray-600 text-sm">Care for allergies, flu, seasonal fevers, breathing issues, and monsoon illnesses like dengue and malaria.</p>
         </div>
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
-          <div class="service-icon bg-cyan-100 text-cyan-600 mb-4">💊</div>
+        <div class="service-card service-card-other bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-hover">
+          <div class="service-icon service-icon-circle mb-4">💊</div>
           <h4 class="font-bold text-lg mb-2">Other Medical Services</h4>
           <p class="text-gray-600 text-sm">Treatment for arthritis, joint pain, gastric/acidity issues, kidney/liver concerns, and other acute or chronic conditions.</p>
         </div>
@@ -343,20 +343,25 @@
             <div class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg">💙 Patient-First Approach</div>
           </div>
         </div>
-        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
-          <h4 class="text-xl font-bold mb-4">📍 Clinic Location</h4>
-          <p class="text-teal-100 mb-6">Main Market, in front of Kela Devi Temple, Aurangabad, Mathura, Uttar Pradesh
-            281006</p>
-          <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener"
-            class="btn-primary inline-flex items-center gap-2 text-white px-5 py-3 rounded-lg font-semibold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            Get Directions
-          </a>
+        <div class="space-y-6">
+          <figure class="rounded-2xl overflow-hidden border border-white/20 shadow-xl bg-white/10">
+            <img src="/assets/img/home/hero-clinic.png" alt="Dr. Ajay Agrawal with clinic setup" class="w-full h-64 sm:h-72 object-cover object-center" loading="lazy" />
+          </figure>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+            <h4 class="text-xl font-bold mb-4">📍 Clinic Location</h4>
+            <p class="text-teal-100 mb-6">Main Market, in front of Kela Devi Temple, Aurangabad, Mathura, Uttar Pradesh
+              281006</p>
+            <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener"
+              class="btn-accent inline-flex items-center gap-2 text-white px-5 py-3 rounded-lg font-semibold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              Get Directions
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -518,7 +523,7 @@
             <li class="flex items-start gap-2"><span class="text-teal-300 mt-0.5">✔</span> हिंदी और इंग्लिश दोनों में बात करें</li>
             <li class="flex items-start gap-2"><span class="text-teal-300 mt-0.5">✔</span> बच्चों से लेकर बुज़ुर्गों तक — सबका इलाज</li>
           </ul>
-          <a href="tel:+919634274830" class="inline-flex items-center gap-2 mt-6 bg-white text-primary-800 px-6 py-3 rounded-xl font-bold hover:shadow-lg transition-all">
+          <a href="tel:+919634274830" class="btn-accent inline-flex items-center gap-2 mt-6 text-white px-6 py-3 rounded-xl font-bold">
             📞 अभी कॉल करें: 9634274830
           </a>
         </div>
@@ -691,7 +696,7 @@
               class="btn-primary text-white px-5 py-3 rounded-lg font-semibold">Get Directions</a>
             <a href="https://search.google.com/local/writereview?placeid=ChIJ09YTLztxczkRP4O_cwlm0Gs" target="_blank"
               rel="noopener"
-              class="bg-yellow-500 text-white px-5 py-3 rounded-lg font-semibold hover:bg-yellow-600 transition-colors">⭐
+              class="btn-accent text-white px-5 py-3 rounded-lg font-semibold">⭐
               Leave Review</a>
           </div>
         </div>

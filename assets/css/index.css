@@ -73,6 +73,68 @@
   font-size: 24px;
 }
 
+.service-card {
+  border-top-width: 4px;
+}
+
+.service-icon-circle {
+  border-radius: 9999px;
+}
+
+.service-card-general {
+  border-top-color: #0d9488;
+}
+
+.service-card-general .service-icon-circle {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.service-card-chronic {
+  border-top-color: #dc2626;
+}
+
+.service-card-chronic .service-icon-circle {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.service-card-infection {
+  border-top-color: #ea580c;
+}
+
+.service-card-infection .service-icon-circle {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.service-card-lifestyle {
+  border-top-color: #16a34a;
+}
+
+.service-card-lifestyle .service-icon-circle {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.service-card-seasonal {
+  border-top-color: #7c3aed;
+}
+
+.service-card-seasonal .service-icon-circle {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.service-card-other {
+  border-top-color: #0891b2;
+}
+
+.service-card-other .service-icon-circle {
+  background: #cffafe;
+  color: #0e7490;
+}
+
 .whatsapp-float {
   box-shadow: 0 16px 30px -12px rgba(34, 197, 94, 0.55);
 }
