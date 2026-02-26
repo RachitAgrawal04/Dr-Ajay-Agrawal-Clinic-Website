@@ -1,0 +1,221 @@
+{
+  "generatedAt": "2026-02-26T06:53:15.909Z",
+  "items": [
+    {
+      "browser": "chromium",
+      "device": "mobile-390x844",
+      "page": "/",
+      "file": "chromium__mobile-390x844__home.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "mobile-390x844",
+      "page": "/blog/index.html",
+      "file": "chromium__mobile-390x844__blog-index.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "mobile-390x844",
+      "page": "/blog/how-to-read-blood-test-results.html",
+      "file": "chromium__mobile-390x844__blog-blood-test.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "mobile-390x844",
+      "page": "/review/index.html",
+      "file": "chromium__mobile-390x844__review.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "tablet-768x1024",
+      "page": "/",
+      "file": "chromium__tablet-768x1024__home.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "tablet-768x1024",
+      "page": "/blog/index.html",
+      "file": "chromium__tablet-768x1024__blog-index.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "tablet-768x1024",
+      "page": "/blog/how-to-read-blood-test-results.html",
+      "file": "chromium__tablet-768x1024__blog-blood-test.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "tablet-768x1024",
+      "page": "/review/index.html",
+      "file": "chromium__tablet-768x1024__review.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "desktop-1366x900",
+      "page": "/",
+      "file": "chromium__desktop-1366x900__home.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "desktop-1366x900",
+      "page": "/blog/index.html",
+      "file": "chromium__desktop-1366x900__blog-index.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "desktop-1366x900",
+      "page": "/blog/how-to-read-blood-test-results.html",
+      "file": "chromium__desktop-1366x900__blog-blood-test.png"
+    },
+    {
+      "browser": "chromium",
+      "device": "desktop-1366x900",
+      "page": "/review/index.html",
+      "file": "chromium__desktop-1366x900__review.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "mobile-390x844",
+      "page": "/",
+      "file": "firefox__mobile-390x844__home.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "mobile-390x844",
+      "page": "/blog/index.html",
+      "file": "firefox__mobile-390x844__blog-index.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "mobile-390x844",
+      "page": "/blog/how-to-read-blood-test-results.html",
+      "file": "firefox__mobile-390x844__blog-blood-test.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "mobile-390x844",
+      "page": "/review/index.html",
+      "file": "firefox__mobile-390x844__review.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "tablet-768x1024",
+      "page": "/",
+      "file": "firefox__tablet-768x1024__home.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "tablet-768x1024",
+      "page": "/blog/index.html",
+      "file": "firefox__tablet-768x1024__blog-index.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "tablet-768x1024",
+      "page": "/blog/how-to-read-blood-test-results.html",
+      "file": "firefox__tablet-768x1024__blog-blood-test.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "tablet-768x1024",
+      "page": "/review/index.html",
+      "file": "firefox__tablet-768x1024__review.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "desktop-1366x900",
+      "page": "/",
+      "file": "firefox__desktop-1366x900__home.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "desktop-1366x900",
+      "page": "/blog/index.html",
+      "file": "firefox__desktop-1366x900__blog-index.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "desktop-1366x900",
+      "page": "/blog/how-to-read-blood-test-results.html",
+      "file": "firefox__desktop-1366x900__blog-blood-test.png"
+    },
+    {
+      "browser": "firefox",
+      "device": "desktop-1366x900",
+      "page": "/review/index.html",
+      "file": "firefox__desktop-1366x900__review.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "mobile-390x844",
+      "page": "/",
+      "file": "webkit__mobile-390x844__home.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "mobile-390x844",
+      "page": "/blog/index.html",
+      "file": "webkit__mobile-390x844__blog-index.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "mobile-390x844",
+      "page": "/blog/how-to-read-blood-test-results.html",
+      "file": "webkit__mobile-390x844__blog-blood-test.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "mobile-390x844",
+      "page": "/review/index.html",
+      "file": "webkit__mobile-390x844__review.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "tablet-768x1024",
+      "page": "/",
+      "file": "webkit__tablet-768x1024__home.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "tablet-768x1024",
+      "page": "/blog/index.html",
+      "file": "webkit__tablet-768x1024__blog-index.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "tablet-768x1024",
+      "page": "/blog/how-to-read-blood-test-results.html",
+      "file": "webkit__tablet-768x1024__blog-blood-test.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "tablet-768x1024",
+      "page": "/review/index.html",
+      "file": "webkit__tablet-768x1024__review.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "desktop-1366x900",
+      "page": "/",
+      "file": "webkit__desktop-1366x900__home.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "desktop-1366x900",
+      "page": "/blog/index.html",
+      "file": "webkit__desktop-1366x900__blog-index.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "desktop-1366x900",
+      "page": "/blog/how-to-read-blood-test-results.html",
+      "file": "webkit__desktop-1366x900__blog-blood-test.png"
+    },
+    {
+      "browser": "webkit",
+      "device": "desktop-1366x900",
+      "page": "/review/index.html",
+      "file": "webkit__desktop-1366x900__review.png"
+    }
+  ]
+}
