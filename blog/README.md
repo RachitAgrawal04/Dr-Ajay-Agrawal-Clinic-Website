@@ -29,6 +29,7 @@ Replace all `[PLACEHOLDER]` values in the template:
 3. Save to `/assets/img/blog/[IMAGE_NAME].webp` (preferred) or `/assets/img/blog/[IMAGE_NAME].png`
 4. Keep a consistent visual style across all blog cards
 5. Keep file size under 150KB for performance
+6. **Include Dr. Ajay Agrawal Clinic branding** on featured images and infographics
 
 ### Step 4: Write Content
 
@@ -93,6 +94,7 @@ Each blog post should have:
 
 - [x] `BlogPosting` schema with correct image URL
 - [x] `BreadcrumbList` schema for SERP breadcrumbs
+- [x] `FAQPage` schema (for posts with FAQs — enables rich results)
 - [x] Canonical URL
 - [x] Open Graph meta tags
 - [x] Twitter Card meta tags
@@ -105,6 +107,7 @@ Each blog post should have:
 - Dimensions: 1200×630 (16:9)
 - Max size: 100KB
 - Alt text: descriptive, keyword-rich
+- **Branding: Include "Dr. Ajay Agrawal Clinic" on featured images and infographics**
 
 ---
 
@@ -116,3 +119,110 @@ Each blog post should have:
 - **CTAs**: Call button + Message button
 - **Related posts**: Link 2-3 other articles
 - **Local SEO terms**: Include natural Mathura + Hindi query variations where relevant
+
+---
+
+## Blog Content Quality Framework
+
+Every blog post must achieve these quality pillars:
+
+### 1. Practical Value
+- Include **actionable steps** the reader can do today (action boxes with ✅)
+- Provide cost estimates, dosages, timelines — real numbers, not vague advice
+- Include checklists, meal plans, or self-assessment tools
+
+### 2. Relatable Framing
+- Open with a **scenario the reader recognizes** ("You're brushing your hair and counting strands...")
+- Use second-person ("you") to speak directly to the reader
+- Reference Indian-specific context (chai, dal, Mathura, typical Indian diet)
+
+### 3. Searchability (SEO)
+- Use **symptom-based titles** that match real Google queries ("Why is my hair falling out?" not "Hair loss overview")
+- Include primary keywords in: title, H1, meta description, first paragraph, and H2s
+- Use long-tail keywords naturally in body text
+- Add **FAQPage schema** for FAQ-rich posts (enables Google rich results)
+
+### 4. Engagement Hooks
+- **Strong headline**: Specific, benefit-oriented, curiosity-driven
+- **Relatable anecdotes**: Real patient stories (anonymized) in case-box format
+- **Clear subheadings**: Every H2 should be scannable and meaningful
+- **Myth-busting sections**: Call out common misconceptions with ❌/✅ formatting
+
+### 5. Strong Storytelling
+- Include at least one **case study** per blog (real patient scenario, anonymized)
+- Use the doctor's **personal voice** in a dedicated "Note from the doctor" section
+- Build narrative arc: Problem → Understanding → Solution → Action
+
+### 6. Value-Driven Content
+- Every section must answer: "What should I do with this information?"
+- Include **doctor's verdict** on popular remedies, supplements, and treatments
+- Provide **comparison tables** (Normal vs. Abnormal, Myth vs. Fact, Treatment A vs. B)
+
+### 7. Easy-to-Scan Structure
+- **Visual hierarchy**: H1 → H2 → H3, no jumps
+- **Styled callout boxes**: insight-box (💡), action-box (✅), redflag-box (🚨), myth-box (❌/✅)
+- **Tables** for data-dense content (nutrient tables, test panels, treatment comparisons)
+- **Interactive checklists** for self-assessment
+- **Infographics/images** to break up text
+
+### 8. Consistency & SEO Optimization
+- Use the **same design system** across all posts (Merriweather serif for H2/H3, Inter for body)
+- Consistent **brand colors**: brand-600 (#2563eb), brand-700 (#1d4ed8), brand-800 (#1e40af)
+- Every post has: Quick Summary → Hindi Summary → Main Content → FAQs → CTA → Author → Social Share → Related Posts
+- Cross-link within blog cluster (e.g., hairfall posts link to each other + stress/nutrition posts)
+
+---
+
+## Content Cluster Strategy
+
+### Hair Health Cluster (Added: March 2026)
+
+A **topic cluster** of 3 interlinked blogs targeting the high-volume "hair fall" search space:
+
+| # | Blog | Slug | Search Intent | Key Assets |
+|---|------|------|---------------|------------|
+| 1 | Why Is My Hair Falling Out? 8 Causes | `hairfall-causes-young-adults-india` | Informational (WHY) | Hair cycle diagram, nutrient table, self-check |
+| 2 | The Hair Fall Diet: What to Eat & Avoid | `hairfall-diet-home-remedies-india` | Actionable (HOW) | Meal plan, nutrient infographic, remedy fact-check |
+| 3 | When Should You See a Doctor? | `hairfall-when-to-see-doctor-treatment` | Navigational (WHAT NEXT) | Test panel table, treatment comparison, consultation timeline |
+
+**Cluster strategy:**
+- Each blog links to the other two hairfall blogs + 2 existing relevant blogs
+- Targets different stages of the patient journey: Awareness → Action → Decision
+- Combined keyword coverage: 50+ primary and long-tail keywords
+- All images branded with "Dr. Ajay Agrawal Clinic"
+
+**Generated assets for this cluster:**
+- `hairfall-causes-symptoms.png` — Featured image: Young man examining hair
+- `hairfall-diet-remedies.png` — Featured image: Hair-healthy Indian foods
+- `hairfall-when-to-see-doctor.png` — Featured image: Doctor consultation
+- `hair-growth-cycle-diagram.png` — Infographic: Hair growth cycle phases
+- `hairfall-warning-signs.png` — Infographic: Warning signs of abnormal hair fall
+- `hairfall-nutrients-foods.png` — Infographic: Essential nutrients with food sources
+
+### Existing Clusters
+
+| Cluster | Posts |
+|---------|-------|
+| Patient Education | Normal Tests, Blood Test Results, Awkward Questions |
+| Preventive Care | Annual Checkups, Health Tech Tools |
+| Lifestyle | Stress Management, Adolescent Mental Health |
+| Seasonal | Monsoon Diseases, Diabetes Control |
+
+---
+
+## Blog Inventory
+
+| # | Title | Slug | Published | Category |
+|---|-------|------|-----------|----------|
+| 1 | Why Is My Hair Falling Out? 8 Causes | `hairfall-causes-young-adults-india` | 2026-03-01 | Hair Health |
+| 2 | The Hair Fall Diet: What to Eat & Avoid | `hairfall-diet-home-remedies-india` | 2026-03-01 | Hair Health |
+| 3 | Hair Fall: When to See a Doctor? | `hairfall-when-to-see-doctor-treatment` | 2026-03-01 | Hair Health |
+| 4 | 10 Tips to Control Sugar (Diabetes) | `diabetes-sugar-control-tips-home` | 2026-02-25 | Diabetes Care |
+| 5 | Monsoon Diseases Prevention | `monsoon-diseases-prevention-mathura` | 2026-02-25 | Seasonal |
+| 6 | Why You Still Feel Unwell After Normal Tests | `why-you-still-feel-unwell-normal-tests` | 2026-01-12 | Patient Education |
+| 7 | 7 Awkward Medical Questions | `awkward-medical-questions-to-ask-doctor` | 2026-01-12 | Patient Education |
+| 8 | Health Tech Tools for Patients 2026 | `health-tech-tools-for-patients-2026` | 2026-01-12 | Health Tech |
+| 9 | How to Read Blood Test Results | `how-to-read-blood-test-results` | 2026-01-12 | Patient Education |
+| 10 | Preventive Health Checkups | `preventive-health-checkups-annual` | 2025-09-27 | Preventive Care |
+| 11 | Stress Management for Professionals | `stress-management-working-professionals` | 2025-09-27 | Lifestyle |
+| 12 | Adolescent Mental Health | `adolescent-mental-health-early-warning-signs` | 2025-09-27 | Mental Health |
