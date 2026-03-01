@@ -42,33 +42,28 @@
   <meta name="twitter:image:alt" content="Dr. Ajay Agrawal Clinic Logo">
 
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-  <link rel="icon" type="image/webp" href="/assets/img/logo/favicon.webp" />
+  <link rel="icon" type="image/webp" href="/assets/img/logo/favicon-48.webp" />
 
   <!-- Preconnect to third-party origins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
 
   <!-- Preload LCP image -->
   <link rel="preload" as="image" type="image/webp" fetchpriority="high"
     imagesrcset="/assets/img/home/hero-clinic-480w.webp 480w, /assets/img/home/hero-clinic-768w.webp 768w, /assets/img/home/hero-clinic.webp 1536w"
     imagesizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 700px">
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { inter: ['Inter', 'sans-serif'] },
-          colors: {
-            primary: { 50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59', 900: '#134e4a' },
-            accent: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Preload Google Fonts CSS (non-render-blocking) -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </noscript>
+
+  <!-- Self-hosted utilities (replaces 124 KiB Tailwind CDN) -->
+  <link rel="stylesheet" href="/assets/css/tailwind-all.css" />
   <link rel="stylesheet" href="/assets/css/index.css" />
 
   <!-- Structured Data: MedicalClinic + GBP sameAs -->
@@ -135,9 +130,32 @@
   }
   </script>
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GCW1S18B87"></script>
-  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-GCW1S18B87');</script>
+  <!-- Google Analytics (deferred to reduce unused JS) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(function () {
+        var s = document.createElement('script');
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-GCW1S18B87';
+        s.async = true;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-GCW1S18B87');
+      });
+    } else {
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var s = document.createElement('script');
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-GCW1S18B87';
+          s.async = true;
+          document.head.appendChild(s);
+          gtag('js', new Date());
+          gtag('config', 'G-GCW1S18B87');
+        }, 2000);
+      });
+    }
+  </script>
 </head>
 
 <body class="font-inter bg-slate-50 text-gray-800 antialiased">
@@ -145,7 +163,8 @@
   <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
       <a href="/" class="flex items-center gap-2 group" aria-label="Go to homepage">
-        <img src="/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp" alt="Dr Ajay Agrawal Clinic logo"
+        <img src="/assets/img/logo/logo-80.webp" alt="Dr Ajay Agrawal Clinic logo"
+          srcset="/assets/img/logo/logo-80.webp 1x, /assets/img/logo/logo-160.webp 2x"
           class="h-10 w-10 rounded-lg shadow-sm group-hover:scale-105 transition-transform" width="40" height="40" />
         <div class="hidden sm:block">
           <h1 class="text-lg font-bold text-primary-800 leading-tight">Dr. Ajay Agrawal</h1>
@@ -855,8 +874,9 @@
       <div class="grid md:grid-cols-3 gap-8 mb-8">
         <div>
           <div class="flex items-center gap-2 mb-3">
-            <img src="/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp" alt="Clinic logo" class="h-10 w-10 rounded-lg"
-              width="40" height="40" />
+            <img src="/assets/img/logo/logo-80.webp" alt="Clinic logo" class="h-10 w-10 rounded-lg"
+              srcset="/assets/img/logo/logo-80.webp 1x, /assets/img/logo/logo-160.webp 2x" width="40" height="40"
+              loading="lazy" />
             <span class="font-bold">Dr. Ajay Agrawal</span>
           </div>
           <p class="text-gray-400 text-sm">Trusted family physician care in Aurangabad, Mathura.</p>
