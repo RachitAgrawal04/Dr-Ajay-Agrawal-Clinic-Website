@@ -162,3 +162,32 @@
 .faq-item[open] .faq-content {
   grid-template-rows: 1fr;
 }
+
+/* Chrome / Extension Overrides Reset */
+/* Forces Chrome (or user-agent styles/accessibility themes) to respect Tailwind button design */
+button, input[type="button"], input[type="submit"], .btn-primary, .btn-accent {
+  outline: none !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
+}
+
+/* Force links to have no underline unless explicitly defined, overcoming forced Chrome underlines */
+a:not(.hover\:underline) {
+  text-decoration: none !important;
+}
+
+/* Rescue classes hidden accidentally by injected '.hidden { display: none !important }' scripts */
+@media (min-width: 640px) {
+  .sm\:block { display: block !important; }
+  .sm\:inline { display: inline !important; }
+  .sm\:flex { display: flex !important; }
+}
+
+@media (min-width: 768px) {
+  .md\:flex { display: flex !important; }
+  .md\:block { display: block !important; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:flex { display: flex !important; }
+}
