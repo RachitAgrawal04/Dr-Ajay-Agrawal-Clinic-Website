@@ -37,7 +37,11 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { inter: ['Inter', 'sans-serif'] }
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+          colors: {
+            primary: { 50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59', 900: '#134e4a' },
+            accent: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+          }
         }
       }
     }
@@ -72,14 +76,14 @@
 <body class="font-inter bg-gray-50 text-gray-900">
   <header class="bg-white border-b">
     <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2 text-blue-900 font-semibold">
+      <a href="/" class="flex items-center gap-2 text-primary-800 font-semibold">
         <img src="/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp" alt="Clinic logo" class="h-8 w-8" />
         <span>Dr. Ajay Agrawal Clinic</span>
       </a>
       <nav class="text-sm text-gray-700 space-x-4">
-        <a href="/" class="hover:text-blue-700">Home</a>
-        <a href="/blog/" class="text-blue-700 font-semibold">Blog</a>
-        <a href="/#contact" class="hover:text-blue-700">Contact</a>
+        <a href="/" class="hover:text-primary-600 transition-colors">Home</a>
+        <a href="/blog/" class="text-primary-600 font-semibold transition-colors">Blog</a>
+        <a href="/#contact" class="hover:text-primary-600 transition-colors">Contact</a>
       </nav>
     </div>
   </header>
@@ -94,9 +98,9 @@
       <article class="bg-white rounded-lg shadow border overflow-hidden">
         <a href="/blog/hairfall-causes-young-adults-india.html">
           <picture>
-            <source type="image/png" srcset="/assets/img/blog/hairfall-causes-symptoms.png 1200w"
+            <source type="image/webp" srcset="/assets/img/blog/hairfall-causes-symptoms.webp 1200w"
               sizes="(max-width: 640px) 100vw, 800px">
-            <img src="/assets/img/blog/hairfall-causes-symptoms.png"
+            <img src="/assets/img/blog/hairfall-causes-symptoms.webp"
               alt="Why is my hair falling out — 8 causes explained" width="1200" height="630"
               class="w-full rounded border" loading="eager" decoding="async">
           </picture>
@@ -115,9 +119,9 @@
       <article class="bg-white rounded-lg shadow border overflow-hidden">
         <a href="/blog/hairfall-diet-home-remedies-india.html">
           <picture>
-            <source type="image/png" srcset="/assets/img/blog/hairfall-diet-remedies.png 1200w"
+            <source type="image/webp" srcset="/assets/img/blog/hairfall-diet-remedies.webp 1200w"
               sizes="(max-width: 640px) 100vw, 800px">
-            <img src="/assets/img/blog/hairfall-diet-remedies.png"
+            <img src="/assets/img/blog/hairfall-diet-remedies.webp"
               alt="Best Indian foods for hair growth and hair fall control" width="1200" height="630"
               class="w-full rounded border" loading="eager" decoding="async">
           </picture>
@@ -136,9 +140,9 @@
       <article class="bg-white rounded-lg shadow border overflow-hidden">
         <a href="/blog/hairfall-when-to-see-doctor-treatment.html">
           <picture>
-            <source type="image/png" srcset="/assets/img/blog/hairfall-when-to-see-doctor.png 1200w"
+            <source type="image/webp" srcset="/assets/img/blog/hairfall-when-to-see-doctor.webp 1200w"
               sizes="(max-width: 640px) 100vw, 800px">
-            <img src="/assets/img/blog/hairfall-when-to-see-doctor.png"
+            <img src="/assets/img/blog/hairfall-when-to-see-doctor.webp"
               alt="When to see a doctor for hair fall — tests and treatments" width="1200" height="630"
               class="w-full rounded border" loading="eager" decoding="async">
           </picture>
@@ -196,9 +200,9 @@
       <article class="bg-white rounded-lg shadow border overflow-hidden">
         <a href="/blog/why-you-still-feel-unwell-normal-tests.html">
           <picture>
-            <source type="image/png" srcset="/assets/img/blog/normal-tests-feel-unwell.png 1200w"
+            <source type="image/webp" srcset="/assets/img/blog/normal-tests-feel-unwell.webp 1200w"
               sizes="(max-width: 640px) 100vw, 800px">
-            <img src="/assets/img/blog/normal-tests-feel-unwell.png" alt="Why you still feel unwell after normal tests"
+            <img src="/assets/img/blog/normal-tests-feel-unwell.webp" alt="Why you still feel unwell after normal tests"
               width="1200" height="630" class="w-full rounded border" loading="eager" decoding="async">
           </picture>
         </a>
@@ -349,8 +353,10 @@
 
   <footer class="bg-white border-t">
     <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-gray-600">
-      © 2026 Dr. Ajay Agrawal Clinic • <a href="/" class="text-blue-700">Home</a> • <a href="/blog/"
-        class="text-blue-700">Blog</a> • <a href="/#contact" class="text-blue-700">Contact</a>
+      © 2026 Dr. Ajay Agrawal Clinic • <a href="/"
+        class="text-primary-600 hover:text-primary-800 transition-colors">Home</a> • <a href="/blog/"
+        class="text-primary-600 hover:text-primary-800 transition-colors">Blog</a> • <a href="/#contact"
+        class="text-primary-600 hover:text-primary-800 transition-colors">Contact</a>
     </div>
   </footer>
 </body>

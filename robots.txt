@@ -3,6 +3,3 @@ Allow: /
 
 # Primary sitemap (includes blog and main site)
 Sitemap: https://dr-ajay-agrawal.netlify.app/sitemap.xml
-
-
-
