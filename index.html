@@ -29,7 +29,7 @@
     content="Compassionate MD Physician care in Aurangabad, Mathura. General Medicine, diabetes, hypertension, thyroid, infections and preventive care. Call 9634274830." />
   <meta property="og:url" content="https://dr-ajay-agrawal.netlify.app/" />
   <meta property="og:image"
-    content="https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.png" />
+    content="https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp" />
   <meta property="og:image:alt" content="Dr. Ajay Agrawal Clinic Logo" />
 
   <!-- Twitter -->
@@ -38,7 +38,7 @@
   <meta name="twitter:description"
     content="Compassionate MD Physician care in Aurangabad, Mathura. Book appointment or call 9634274830.">
   <meta name="twitter:image"
-    content="https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.png">
+    content="https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp">
   <meta name="twitter:image:alt" content="Dr. Ajay Agrawal Clinic Logo">
 
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -265,8 +265,14 @@
         <div class="relative">
           <div class="absolute -inset-3 bg-white/20 rounded-3xl blur-xl"></div>
           <figure class="relative rounded-3xl overflow-hidden border border-white/30 shadow-2xl">
-            <img src="/assets/img/home/hero-clinic.png" alt="Dr. Ajay Agrawal Clinic interior and consultation setting"
-              class="w-full h-full object-cover" loading="eager" />
+            <picture>
+              <source type="image/webp"
+                srcset="/assets/img/home/hero-clinic-480w.webp 480w, /assets/img/home/hero-clinic-768w.webp 768w, /assets/img/home/hero-clinic.webp 1536w"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 700px">
+              <img src="/assets/img/home/hero-clinic.webp"
+                alt="Dr. Ajay Agrawal Clinic interior and consultation setting" class="w-full h-full object-cover"
+                width="1536" height="1024" fetchpriority="high" loading="eager" />
+            </picture>
           </figure>
         </div>
       </div>
@@ -421,8 +427,14 @@
         </div>
         <div>
           <figure class="rounded-2xl overflow-hidden border border-white/20 shadow-xl bg-white/10">
-            <img src="/assets/img/home/about%20ajay%20-%20clinic%20.png" alt="Dr. Ajay Agrawal at clinic"
-              class="w-full h-72 sm:h-80 lg:h-96 object-cover object-center" loading="lazy" />
+            <picture>
+              <source type="image/webp"
+                srcset="/assets/img/home/about-ajay-clinic-600w.webp 600w, /assets/img/home/about-ajay-clinic.webp 1024w"
+                sizes="(max-width: 1024px) 100vw, 50vw">
+              <img src="/assets/img/home/about-ajay-clinic.webp" alt="Dr. Ajay Agrawal at clinic"
+                class="w-full h-72 sm:h-80 lg:h-96 object-cover object-center" width="1024" height="666"
+                loading="lazy" />
+            </picture>
           </figure>
         </div>
       </div>
