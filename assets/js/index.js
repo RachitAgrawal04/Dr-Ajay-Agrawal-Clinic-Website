@@ -9,7 +9,10 @@ function closeModal() {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Escape') {
+    closeModal();
+    closeMobileMenu();
+  }
 });
 
 document.getElementById('appointment-modal').addEventListener('click', (e) => {
@@ -36,6 +39,50 @@ function submitAppointment(e) {
   closeModal();
 }
 
+// Mobile menu toggle
+function toggleMobileMenu() {
+  var menu = document.getElementById('mobile-menu');
+  var btn = document.getElementById('mobile-menu-btn');
+  var hamburger = document.getElementById('hamburger-icon');
+  var closeIc = document.getElementById('close-icon');
+  var isOpen = !menu.classList.contains('hidden');
+
+  if (isOpen) {
+    menu.classList.add('hidden');
+    hamburger.classList.remove('hidden');
+    closeIc.classList.add('hidden');
+    btn.setAttribute('aria-expanded', 'false');
+  } else {
+    menu.classList.remove('hidden');
+    hamburger.classList.add('hidden');
+    closeIc.classList.remove('hidden');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function closeMobileMenu() {
+  var menu = document.getElementById('mobile-menu');
+  var btn = document.getElementById('mobile-menu-btn');
+  var hamburger = document.getElementById('hamburger-icon');
+  var closeIc = document.getElementById('close-icon');
+  if (menu) menu.classList.add('hidden');
+  if (hamburger) hamburger.classList.remove('hidden');
+  if (closeIc) closeIc.classList.add('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function (e) {
+  var menu = document.getElementById('mobile-menu');
+  var btn = document.getElementById('mobile-menu-btn');
+  if (menu && btn && !menu.classList.contains('hidden')) {
+    if (!menu.contains(e.target) && !btn.contains(e.target)) {
+      closeMobileMenu();
+    }
+  }
+});
+
+// Track call clicks in Google Analytics
 document.addEventListener('click', function (e) {
   try {
     var link = e.target.closest && e.target.closest('a[href^="tel:"]');
