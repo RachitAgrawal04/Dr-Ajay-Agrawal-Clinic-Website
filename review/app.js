@@ -929,7 +929,6 @@ function fallbackCopyText(text) {
     document.body.appendChild(ta);
     ta.focus();
     ta.select();
-    // eslint-disable-next-line no-restricted-syntax -- intentional legacy fallback
     const ok = document.execCommand("copy");
     document.body.removeChild(ta);
     return ok;
