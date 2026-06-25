@@ -95,3 +95,9 @@ document.addEventListener('click', function (e) {
   } catch (err) {
   }
 });
+
+document.querySelectorAll('.email-link[data-user][data-domain]').forEach(function (link) {
+  var address = link.dataset.user + '@' + link.dataset.domain;
+  link.href = 'mailto:' + address;
+  link.textContent = address;
+});
