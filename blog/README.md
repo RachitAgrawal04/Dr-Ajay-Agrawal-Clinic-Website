@@ -74,17 +74,25 @@ Add to `/sitemap.xml`:
 </url>
 ```
 
-### Step 7: Deploy
+### Step 7: Update Redirects
+
+Add an extensionless redirect to `/_redirects` so shared or mistyped URLs consolidate to the canonical `.html` page:
+
+```text
+/blog/[SLUG] /blog/[SLUG].html 301
+```
+
+### Step 8: Deploy
 
 1. Commit changes
 2. Push to main branch
 3. Netlify auto-deploys
 
-### Step 8: Post-Deploy
+### Step 9: Post-Deploy
 
 - [ ] Verify page loads correctly
 - [ ] Test schema with [Rich Results Test](https://search.google.com/test/rich-results)
-- [ ] Submit sitemap in Search Console (optional - auto-crawl works too)
+- [ ] Confirm `https://dr-ajay-agrawal.netlify.app/sitemap.xml` is the only submitted sitemap in Search Console
 
 ---
 
@@ -192,12 +200,12 @@ A **topic cluster** of 3 interlinked blogs targeting the high-volume "hair fall"
 - All images branded with "Dr. Ajay Agrawal Clinic"
 
 **Generated assets for this cluster:**
-- `hairfall-causes-symptoms.png` — Featured image: Young man examining hair
-- `hairfall-diet-remedies.png` — Featured image: Hair-healthy Indian foods
-- `hairfall-when-to-see-doctor.png` — Featured image: Doctor consultation
-- `hair-growth-cycle-diagram.png` — Infographic: Hair growth cycle phases
-- `hairfall-warning-signs.png` — Infographic: Warning signs of abnormal hair fall
-- `hairfall-nutrients-foods.png` — Infographic: Essential nutrients with food sources
+- `hairfall-causes-symptoms.webp` - Featured image: Young man examining hair
+- `hairfall-diet-remedies.webp` - Featured image: Hair-healthy Indian foods
+- `hairfall-when-to-see-doctor.webp` - Featured image: Doctor consultation
+- `hair-growth-cycle-diagram.webp` - Infographic: Hair growth cycle phases
+- `hairfall-warning-signs.webp` - Infographic: Warning signs of abnormal hair fall
+- `hairfall-nutrients-foods.webp` - Infographic: Essential nutrients with food sources
 
 ### Existing Clusters
 
