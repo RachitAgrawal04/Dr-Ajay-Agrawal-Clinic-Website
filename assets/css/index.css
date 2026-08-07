@@ -191,3 +191,16 @@ a:not(.hover\:underline) {
 @media (min-width: 1024px) {
   .lg\:flex { display: flex !important; }
 }
+
+/* Fix blog images squishing due to HTML width/height attributes */
+.grid article picture img {
+  height: auto !important; 
+  width: 100% !important;
+  object-fit: contain !important;
+}
+
+article > figure img, .prose img, .prose picture img {
+  height: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
