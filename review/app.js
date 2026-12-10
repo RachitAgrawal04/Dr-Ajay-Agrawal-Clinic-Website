@@ -20,6 +20,7 @@ const GOOGLE_REVIEW_URL =
 
 // How many days before a review can be reused (cooldown)
 const COOLDOWN_DAYS = 30;
+const REDIRECT_DELAY_SECONDS = 3;
 const SELECTION_CACHE_KEY = "cached_reviews_v1";
 const SELECTION_CACHE_TTL_MS = 2 * 60 * 60 * 1000;
 const USED_REVIEW_IDS_KEY = "used_review_ids_v1";
@@ -857,7 +858,7 @@ async function handleCopyClick(e) {
     sessionStorage.setItem("last_review_text", text);
   }
 
-  showCopyOverlay(copied);
+  showCopyOverlay(copied, REDIRECT_DELAY_SECONDS);
 
   // Update Firestore timestamp (fire and forget, once per session)
   if (markReviewUsed(docId)) {
@@ -865,7 +866,7 @@ async function handleCopyClick(e) {
   }
 
   // Redirect after short delay so user sees feedback
-  redirectToGoogleReview(3);
+  redirectToGoogleReview(REDIRECT_DELAY_SECONDS);
 }
 
 function showCopiedFeedback(labelEl, btn, success) {
@@ -878,13 +879,14 @@ function showCopiedFeedback(labelEl, btn, success) {
     btn.classList.replace("bg-green-600", "bg-blue-600");
     btn.classList.replace("hover:bg-green-700", "hover:bg-blue-700");
     btn.disabled = false;
-  }, 3000);
+  }, REDIRECT_DELAY_SECONDS * 1000);
 }
 
 let overlayTimer;
 let countdownTimer;
+let redirectTimer;
 
-function showCopyOverlay(success) {
+function showCopyOverlay(success, delaySeconds = REDIRECT_DELAY_SECONDS) {
   const overlay = document.getElementById("copy-overlay");
   const countdownEl = document.getElementById("overlay-countdown");
   if (!overlay || !countdownEl) return;
@@ -894,27 +896,33 @@ function showCopyOverlay(success) {
     ? "Google Reviews will open in"
     : "Copy failed. Google Reviews will open in";
 
-  let seconds = 6;
-  countdownEl.textContent = `${baseText} ${seconds} seconds. Paste your review there.`;
+  let seconds = delaySeconds;
+  const formatMessage = (s) =>
+    `${baseText} ${s} ${s === 1 ? "second" : "seconds"}. Paste your review there.`;
+
+  countdownEl.textContent = formatMessage(seconds);
 
   if (countdownTimer) clearInterval(countdownTimer);
   countdownTimer = setInterval(() => {
     seconds -= 1;
     if (seconds <= 0) {
       clearInterval(countdownTimer);
+      countdownEl.textContent = "Opening Google Reviews…";
       return;
     }
-    countdownEl.textContent = `${baseText} ${seconds} seconds. Paste your review there.`;
+    countdownEl.textContent = formatMessage(seconds);
   }, 1000);
 
+  // Fallback hide in case navigation is blocked/cancelled (overlay also hides on pageshow)
   if (overlayTimer) clearTimeout(overlayTimer);
   overlayTimer = setTimeout(() => {
     overlay.classList.add("hidden");
-  }, 6000);
+  }, (delaySeconds + 2) * 1000);
 }
 
-function redirectToGoogleReview(delaySeconds) {
-  setTimeout(() => {
+function redirectToGoogleReview(delaySeconds = REDIRECT_DELAY_SECONDS) {
+  if (redirectTimer) clearTimeout(redirectTimer);
+  redirectTimer = setTimeout(() => {
     window.location.assign(GOOGLE_REVIEW_URL);
   }, delaySeconds * 1000);
 }
