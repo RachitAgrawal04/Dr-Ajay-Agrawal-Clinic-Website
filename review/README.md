@@ -28,7 +28,7 @@ Page Load
 fetchAvailableReviews()
   │  Reads ALL docs from Firestore 'reviews' collection
   │  Filters: only reviews where last_used_timestamp is null
-  │           OR older than COOLDOWN_DAYS (30 days)
+  │           OR older than COOLDOWN_DAYS (100 days)
   │
   ▼
 pickThreeReviews(pool)
@@ -46,14 +46,14 @@ Patient clicks "Copy & Review"
   ├─► navigator.clipboard.writeText(text)  [or fallback]
   ├─► updateTimestamp(docId)               [Firestore write]
   │     Sets last_used_timestamp = Date.now()
-  │     This review enters 30-day cooldown
+  │     This review enters 100-day cooldown
   └─► window.open(GOOGLE_REVIEW_URL)       [opens Google]
 ```
 
 ### Key behavior: cooldown, NOT deletion
 
-- **Reviews are NOT deleted when clicked.** They enter a 30-day cooldown.
-- After 30 days, the review becomes available again for the next patient.
+- **Reviews are NOT deleted when clicked.** They enter a 100-day cooldown.
+- After 100 days, the review becomes available again for the next patient.
 - This ensures the 100-review pool is recycled indefinitely.
 - With 100 reviews and 3 shown per visit, the pool lasts ~33 unique patient visits before cooldowns start overlapping.
 - If fewer than 3 reviews are available, generic fallback reviews fill the gap.
@@ -182,7 +182,7 @@ await _resetAllCooldowns()
 
 ### Are reviews removed after being clicked?
 
-**No.** Clicking a review does NOT delete it. It only sets `last_used_timestamp` to the current time, putting it on a 30-day cooldown. After 30 days, it re-enters the available pool automatically.
+**No.** Clicking a review does NOT delete it. It only sets `last_used_timestamp` to the current time, putting it on a 100-day cooldown. After 100 days, it re-enters the available pool automatically.
 
 ### Can I permanently delete a used review?
 
