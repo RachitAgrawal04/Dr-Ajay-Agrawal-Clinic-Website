@@ -19,7 +19,7 @@ const GOOGLE_REVIEW_URL =
   "https://g.page/r/CT-Dv3MJZtBrEAI/review";
 
 // How many days before a review can be reused (cooldown)
-const COOLDOWN_DAYS = 30;
+const COOLDOWN_DAYS = 100;
 const REDIRECT_DELAY_SECONDS = 3;
 const SELECTION_CACHE_KEY = "cached_reviews_v1";
 const SELECTION_CACHE_TTL_MS = 2 * 60 * 60 * 1000;
@@ -30,7 +30,7 @@ const USED_REVIEW_IDS_KEY = "used_review_ids_v1";
 // Firestore: _seedDatabase();
 // To add only new reviews without overwriting: _seedMissingReviews();
 const SEED_REVIEWS = [
-  // ── KEPT & CLEANED UNUSED REVIEWS (83) ───────────────────────
+
   { id: "rev_001", category: "Trust", last_used_timestamp: null, text: "Dr. Ajay Agrawal is one of the most experienced doctors in Mathura. He catches the issue quickly and the treatment actually works. Highly recommended for anyone across the city." },
   { id: "rev_002", category: "Quick Recovery", last_used_timestamp: null, text: "I was suffering from a bad throat infection for weeks. Dr. Ajay's treatment worked in just 3 days. His diagnosis was right on point and the medicines were very affordable. Thank you, Doctor!" },
   { id: "rev_003", category: "Behavior", last_used_timestamp: null, text: "Very humble and down-to-earth doctor. The clinic fees are also very reasonable compared to others in Mathura. Dr. Agrawal never rushes through the consultation and listens to every detail." },
@@ -279,6 +279,52 @@ async function seedMissingReviews() {
   await batch.commit();
   console.log("✅ Added", missing.length, "missing reviews.");
   return missing.length;
+}
+
+async function syncReviewsDatabase() {
+  const snapshot = await db.collection(COLLECTION).get();
+  const existingMap = new Map();
+  snapshot.forEach((doc) => existingMap.set(doc.id, doc.data()));
+
+  const seedIds = new Set(SEED_REVIEWS.map((r) => r.id));
+  const ops = [];
+
+  // 1. Delete the 17 reviews already pasted on Google
+  snapshot.forEach((doc) => {
+    if (!seedIds.has(doc.id)) {
+      ops.push({ type: "delete", ref: doc.ref });
+    }
+  });
+
+  // 2. Update text on kept reviews (preserving active cooldowns) & add new ones
+  SEED_REVIEWS.forEach((review) => {
+    const ref = db.collection(COLLECTION).doc(review.id);
+    if (existingMap.has(review.id)) {
+      ops.push({
+        type: "merge",
+        ref,
+        data: { id: review.id, text: review.text, category: review.category },
+      });
+    } else {
+      ops.push({ type: "set", ref, data: review });
+    }
+  });
+
+  // Commit in chunks of 400 (safely below Firebase's 500-write limit)
+  for (let i = 0; i < ops.length; i += 400) {
+    const batch = db.batch();
+    ops.slice(i, i + 400).forEach((op) => {
+      if (op.type === "delete") batch.delete(op.ref);
+      else if (op.type === "merge") batch.set(op.ref, op.data, { merge: true });
+      else batch.set(op.ref, op.data);
+    });
+    await batch.commit();
+  }
+
+  const deleted = ops.filter((o) => o.type === "delete").length;
+  const updated = ops.filter((o) => o.type === "merge").length;
+  const added = ops.filter((o) => o.type === "set").length;
+  console.log(`✅ Sync complete | Deleted: ${deleted} | Updated: ${updated} | Added: ${added} | Total live: ${SEED_REVIEWS.length}`);
 }
 // ── 4b. ADMIN HELPERS (run from console) ──────────────────────
 // View review stats: _reviewStats()
