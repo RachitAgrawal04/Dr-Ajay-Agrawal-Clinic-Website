@@ -996,18 +996,28 @@ function setupCopyAgain() {
   if (!wrap || !btn) return;
 
   const lastText = sessionStorage.getItem("last_review_text");
-  if (!lastText) return;
+  if (!lastText) {
+    wrap.classList.add("hidden");
+    return;
+  }
 
   wrap.classList.remove("hidden");
+
+  if (btn.dataset.bound === "true") return;
+  btn.dataset.bound = "true";
+
   btn.addEventListener("click", async () => {
-    const original = btn.textContent;
+    const textToCopy = sessionStorage.getItem("last_review_text");
+    if (!textToCopy) return;
+
+    const original = "Copy again";
     btn.disabled = true;
     let copied = false;
     try {
-      await navigator.clipboard.writeText(lastText);
+      await navigator.clipboard.writeText(textToCopy);
       copied = true;
     } catch {
-      copied = fallbackCopyText(lastText);
+      copied = fallbackCopyText(textToCopy);
     }
     btn.textContent = copied ? "Copied again" : "Copy failed";
     setTimeout(() => {
@@ -1023,6 +1033,13 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 window.addEventListener("pageshow", () => {
+  // Clean up any leftover overlay/timers when returning via browser Back button (bfcache)
+  if (countdownTimer) clearInterval(countdownTimer);
+  if (overlayTimer) clearTimeout(overlayTimer);
+  if (redirectTimer) clearTimeout(redirectTimer);
+  const overlay = document.getElementById("copy-overlay");
+  if (overlay) overlay.classList.add("hidden");
+
   setupCopyAgain();
 });
 
