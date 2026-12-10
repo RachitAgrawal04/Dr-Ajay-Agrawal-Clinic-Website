@@ -1,8 +1,10 @@
 # Smart Google Review Generator
 
-Internal tool for Dr. Ajay Agrawal Clinic that helps patients post ready-made Google reviews.
+Conceived and engineered by **[Rachit Agrawal](https://www.linkedin.com/in/rachit-agrawal-261062251/)** for Dr. Ajay Agrawal Clinic, this tool solves a practical UX bottleneck in local healthcare: satisfied patients, especially older or less tech-savvy visitors, often want to leave a Google review but drop off when faced with a blank text box and multi-step navigation.
 
-**URL**: [https://dr-ajay-agrawal.netlify.app/review/](https://dr-ajay-agrawal.netlify.app/review/)
+Built as a zero-backend, serverless web app (Vanilla JS + Firebase Firestore on Netlify), it compresses the review flow into a single tap. The engine dynamically samples three category-diverse, natural templates from a 200-review pool, copies the chosen review via the Clipboard API (with legacy mobile fallbacks), enforces a 100-day Firestore cooldown to prevent repetition, and redirects seamlessly to Google Reviews. Combined with session caching and back-navigation recovery, it bridges the digital literacy gap while driving consistent, organic local SEO across Mathura.
+
+**Live URL**: [https://dr-ajay-agrawal.netlify.app/review/](https://dr-ajay-agrawal.netlify.app/review/)
 
 ---
 
