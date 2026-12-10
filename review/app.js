@@ -371,6 +371,7 @@ window._seedMissingReviews = seedMissingReviews;
 window._reviewStats = reviewStats;
 window._resetReview = resetReview;
 window._resetAllCooldowns = resetAllCooldowns;
+window._syncReviewsDatabase = syncReviewsDatabase;
 
 // ── 5. FETCH & FILTER ────────────────────────────────────────
 async function fetchAvailableReviews() {
