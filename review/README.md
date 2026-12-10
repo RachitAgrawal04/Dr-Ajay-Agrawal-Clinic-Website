@@ -13,10 +13,10 @@ Built as a zero-backend, serverless web app (Vanilla JS + Firebase Firestore on 
 ### What the patient sees
 
 1. Patient opens `/review/` (shared via QR code, WhatsApp link, etc.)
-2. Page loads → fetches all reviews from Firestore → filters out reviews on cooldown (used in last 30 days)
+2. Page loads → fetches all reviews from Firestore → filters out reviews on cooldown (used in last 100 days)
 3. From the available pool, 3 random reviews are picked (preferring different categories for variety)
 4. Patient taps **"Copy & Review ⭐️"** on any card
-5. Review text is copied to clipboard → Google review page opens in a new tab
+5. Review text is copied to clipboard → redirects to Google Reviews page of the business
 6. Patient pastes the text and submits a 5-star Google review
 
 ### What happens behind the scenes
@@ -47,7 +47,7 @@ Patient clicks "Copy & Review"
   ├─► updateTimestamp(docId)               [Firestore write]
   │     Sets last_used_timestamp = Date.now()
   │     This review enters 100-day cooldown
-  └─► window.open(GOOGLE_REVIEW_URL)       [opens Google]
+  └─► window.location.assign(GOOGLE_REVIEW_URL)       [opens Google]
 ```
 
 ### Key behavior: cooldown, NOT deletion

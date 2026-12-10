@@ -350,7 +350,7 @@ async function reviewStats() {
 
 // Reset a specific review's cooldown: _resetReview('rev_005')
 async function resetReview(docId) {
-  await db.collection(COLLECTION).doc(docId).update({ last_used_timestamp: null });
+  await db.collection(COLLECTION).doc(docId).update({ last_used_timestamp: 0 });
   console.log(`🔄 Review ${docId} cooldown reset.`);
 }
 
@@ -359,7 +359,7 @@ async function resetAllCooldowns() {
   const snapshot = await db.collection(COLLECTION).get();
   const batch = db.batch();
   snapshot.forEach((doc) => {
-    batch.update(doc.ref, { last_used_timestamp: null });
+    batch.update(doc.ref, { last_used_timestamp: 0 });
   });
   await batch.commit();
   console.log(`🔄 All ${snapshot.size} review cooldowns reset.`);
