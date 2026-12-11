@@ -243,8 +243,19 @@ const FALLBACK_REVIEWS = [
 ];
 
 // ── 3. FIREBASE INITIALISATION ───────────────────────────────
-const app = firebase.initializeApp(FIREBASE_CONFIG);
-const db = firebase.firestore();
+let app = null;
+let db = null;
+if (typeof firebase !== "undefined") {
+  try {
+    app =
+      firebase.apps && firebase.apps.length
+        ? firebase.app()
+        : firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.firestore();
+  } catch (err) {
+    console.warn("Firebase init skipped:", err);
+  }
+}
 const COLLECTION = "reviews";
 
 // ── 4. SEED & ADMIN HELPERS (run from console) ───────────────
@@ -365,16 +376,17 @@ async function resetAllCooldowns() {
   console.log(`🔄 All ${snapshot.size} review cooldowns reset.`);
 }
 
-// Expose all helpers for console use
+// Expose helpers only when manually enabled during local maintenance
 // window._seedDatabase = seedDatabase;
 // window._seedMissingReviews = seedMissingReviews;
-window._reviewStats = reviewStats;
-window._resetReview = resetReview;
-window._resetAllCooldowns = resetAllCooldowns;
+// window._reviewStats = reviewStats;
+// window._resetReview = resetReview;
+// window._resetAllCooldowns = resetAllCooldowns;
 // window._syncReviewsDatabase = syncReviewsDatabase;
 
 // ── 5. FETCH & FILTER ────────────────────────────────────────
 async function fetchAvailableReviews() {
+  if (!db) return [];
   const cutoff = Date.now() - COOLDOWN_DAYS * 24 * 60 * 60 * 1000;
 
   try {
@@ -396,9 +408,18 @@ async function fetchAvailableReviews() {
 }
 
 // ── 6. RANDOMISE (prefer different categories) ───────────────
+function shuffleArray(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 function pickThreeReviews(pool) {
   if (pool.length === 0) return [];
-  if (pool.length <= 3) return [...pool];
+  if (pool.length <= 3) return shuffleArray(pool);
 
   // Group by category
   const byCategory = {};
@@ -411,8 +432,7 @@ function pickThreeReviews(pool) {
   const picked = [];
 
   // First pass: one from each category (shuffled)
-  const shuffledCats = categories.sort(() => Math.random() - 0.5);
-  for (const cat of shuffledCats) {
+  for (const cat of shuffleArray(categories)) {
     if (picked.length >= 3) break;
     const catPool = byCategory[cat];
     const item = catPool[Math.floor(Math.random() * catPool.length)];
@@ -422,9 +442,8 @@ function pickThreeReviews(pool) {
   // Second pass: fill remaining slots from any category
   if (picked.length < 3) {
     const pickedIds = new Set(picked.map((p) => p.id));
-    const remaining = pool.filter((r) => !pickedIds.has(r.id));
-    const shuffled = remaining.sort(() => Math.random() - 0.5);
-    for (const r of shuffled) {
+    const remaining = shuffleArray(pool.filter((r) => !pickedIds.has(r.id)));
+    for (const r of remaining) {
       if (picked.length >= 3) break;
       picked.push(r);
     }
@@ -510,13 +529,14 @@ async function handleCopyClick(e) {
 
   showCopyOverlay(copied, REDIRECT_DELAY_SECONDS);
 
-  // Update Firestore timestamp (fire and forget, once per session)
+  // Update Firestore timestamp (once per session) & keep promise for redirect guard
+  let updatePromise = Promise.resolve();
   if (markReviewUsed(docId)) {
-    updateTimestamp(docId);
+    updatePromise = updateTimestamp(docId);
   }
 
-  // Redirect after short delay so user sees feedback
-  redirectToGoogleReview(REDIRECT_DELAY_SECONDS);
+  // Redirect after short delay so user sees feedback and write finishes
+  redirectToGoogleReview(REDIRECT_DELAY_SECONDS, updatePromise);
 }
 
 function showCopiedFeedback(labelEl, btn, success) {
@@ -570,9 +590,13 @@ function showCopyOverlay(success, delaySeconds = REDIRECT_DELAY_SECONDS) {
   }, (delaySeconds + 2) * 1000);
 }
 
-function redirectToGoogleReview(delaySeconds = REDIRECT_DELAY_SECONDS) {
+function redirectToGoogleReview(delaySeconds = REDIRECT_DELAY_SECONDS, pendingWrite = Promise.resolve()) {
   if (redirectTimer) clearTimeout(redirectTimer);
-  redirectTimer = setTimeout(() => {
+  redirectTimer = setTimeout(async () => {
+    await Promise.race([
+      pendingWrite,
+      new Promise((resolve) => setTimeout(resolve, 800)),
+    ]);
     window.location.assign(GOOGLE_REVIEW_URL);
   }, delaySeconds * 1000);
 }
@@ -597,8 +621,8 @@ function fallbackCopyText(text) {
 
 // ── 9. UPDATE TIMESTAMP IN FIRESTORE ────────────────────────
 async function updateTimestamp(docId) {
-  // Skip update for fallback reviews (they have no Firestore document)
-  if (!docId || docId.startsWith("fallback_")) return;
+  // Skip update when offline or for fallback reviews (no Firestore document)
+  if (!db || !docId || docId.startsWith("fallback_")) return;
   try {
     await db.collection(COLLECTION).doc(docId).update({
       last_used_timestamp: Date.now(),
@@ -680,6 +704,16 @@ function setupCopyAgain() {
 document.addEventListener("DOMContentLoaded", () => {
   init();
   setupCopyAgain();
+  const cancelBtn = document.getElementById("cancel-redirect-btn");
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", () => {
+      if (countdownTimer) clearInterval(countdownTimer);
+      if (overlayTimer) clearTimeout(overlayTimer);
+      if (redirectTimer) clearTimeout(redirectTimer);
+      const overlay = document.getElementById("copy-overlay");
+      if (overlay) overlay.classList.add("hidden");
+    });
+  }
 });
 
 window.addEventListener("pageshow", () => {

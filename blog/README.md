@@ -104,8 +104,9 @@ Each blog post should have:
 - [x] `BreadcrumbList` schema for SERP breadcrumbs
 - [x] `FAQPage` schema (for posts with FAQs — enables rich results)
 - [x] Canonical URL
-- [x] Open Graph meta tags
-- [x] Twitter Card meta tags
+- [x] Open Graph & Twitter Card meta tags (`og:image` and `twitter:image` should be `.webp`, not `.svg`/`.png`)
+- [x] GA4 tracking (`G-GCW1S18B87`) + `/assets/js/index.js` (`defer`)
+- [x] Favicon pointing to `/assets/img/logo/favicon-48.webp`
 
 ---
 
@@ -222,15 +223,18 @@ A **topic cluster** of 3 interlinked blogs targeting the high-volume "hair fall"
 
 | # | Title | Slug | Published | Category |
 |---|-------|------|-----------|----------|
-| 1 | Why Is My Hair Falling Out? 8 Causes | `hairfall-causes-young-adults-india` | 2026-03-01 | Hair Health |
-| 2 | The Hair Fall Diet: What to Eat & Avoid | `hairfall-diet-home-remedies-india` | 2026-03-01 | Hair Health |
-| 3 | Hair Fall: When to See a Doctor? | `hairfall-when-to-see-doctor-treatment` | 2026-03-01 | Hair Health |
-| 4 | 10 Tips to Control Sugar (Diabetes) | `diabetes-sugar-control-tips-home` | 2026-02-25 | Diabetes Care |
-| 5 | Monsoon Diseases Prevention | `monsoon-diseases-prevention-mathura` | 2026-02-25 | Seasonal |
-| 6 | Why You Still Feel Unwell After Normal Tests | `why-you-still-feel-unwell-normal-tests` | 2026-01-12 | Patient Education |
-| 7 | 7 Awkward Medical Questions | `awkward-medical-questions-to-ask-doctor` | 2026-01-12 | Patient Education |
-| 8 | Health Tech Tools for Patients 2026 | `health-tech-tools-for-patients-2026` | 2026-01-12 | Health Tech |
-| 9 | How to Read Blood Test Results | `how-to-read-blood-test-results` | 2026-01-12 | Patient Education |
-| 10 | Preventive Health Checkups | `preventive-health-checkups-annual` | 2025-09-27 | Preventive Care |
-| 11 | Stress Management for Professionals | `stress-management-working-professionals` | 2025-09-27 | Lifestyle |
-| 12 | Adolescent Mental Health | `adolescent-mental-health-early-warning-signs` | 2025-09-27 | Mental Health |
+| 1 | Winter Cough in Mathura | `winter-cough-smog-infection-mathura` | 2026-12-11 | Winter Health |
+| 2 | Monsoon Fever Self-Medication Risk | `monsoon-self-medication-danger` | 2026-08-07 | Monsoon Health |
+| 3 | Typhoid Is Back in Mathura | `typhoid-monsoon-mathura-families` | 2026-08-07 | Monsoon Health |
+| 4 | Why Is My Hair Falling Out? 8 Causes | `hairfall-causes-young-adults-india` | 2026-03-01 | Hair Health |
+| 5 | The Hair Fall Diet: What to Eat & Avoid | `hairfall-diet-home-remedies-india` | 2026-03-01 | Hair Health |
+| 6 | Hair Fall: When to See a Doctor? | `hairfall-when-to-see-doctor-treatment` | 2026-03-01 | Hair Health |
+| 7 | 10 Tips to Control Sugar (Diabetes) | `diabetes-sugar-control-tips-home` | 2026-02-25 | Diabetes Care |
+| 8 | Monsoon Diseases Prevention | `monsoon-diseases-prevention-mathura` | 2026-02-25 | Seasonal |
+| 9 | Why You Still Feel Unwell After Normal Tests | `why-you-still-feel-unwell-normal-tests` | 2026-01-12 | Patient Education |
+| 10 | 7 Awkward Medical Questions | `awkward-medical-questions-to-ask-doctor` | 2026-01-12 | Patient Education |
+| 11 | Health Tech Tools for Patients 2026 | `health-tech-tools-for-patients-2026` | 2026-01-12 | Health Tech |
+| 12 | How to Read Blood Test Results | `how-to-read-blood-test-results` | 2026-01-12 | Patient Education |
+| 13 | Preventive Health Checkups | `preventive-health-checkups-annual` | 2025-09-27 | Preventive Care |
+| 14 | Stress Management for Professionals | `stress-management-working-professionals` | 2025-09-27 | Lifestyle |
+| 15 | Adolescent Mental Health | `adolescent-mental-health-early-warning-signs` | 2025-09-27 | Mental Health |

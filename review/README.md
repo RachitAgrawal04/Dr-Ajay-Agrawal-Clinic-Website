@@ -54,15 +54,15 @@ Patient clicks "Copy & Review"
 
 - **Reviews are NOT deleted when clicked.** They enter a 100-day cooldown.
 - After 100 days, the review becomes available again for the next patient.
-- This ensures the 100-review pool is recycled indefinitely.
-- With 100 reviews and 3 shown per visit, the pool lasts ~33 unique patient visits before cooldowns start overlapping.
+- This ensures the 200-review pool is recycled indefinitely.
+- With 200 reviews and 3 shown per visit, the pool lasts ~66 unique patient visits before cooldowns start overlapping.
 - If fewer than 3 reviews are available, generic fallback reviews fill the gap.
 
 ---
 
 ## Seed Reviews
 
-The app includes **100 SEO-rich seed reviews** in `app.js` (rev_001 to rev_100), spread across 6 categories:
+The app includes **200 SEO-rich seed reviews** in `app.js` (`rev_001` to `rev_217`), spread across 5 active categories (plus 3 `General` fallback templates):
 
 | Category | Description |
 |----------|-------------|
@@ -153,7 +153,9 @@ service cloud.firestore {
 
 ## Admin Console Commands
 
-All commands are available in the browser DevTools console at `/review/`:
+> **Production safety:** `window._*` console admin bindings in `app.js` are commented out by default so public visitors cannot trigger admin helpers from DevTools; uncomment temporarily during local maintenance if needed.
+
+All commands are available in the browser DevTools console at `/review/` (when enabled):
 
 | Command | Purpose | Needs temp rules? |
 |---------|---------|-------------------|

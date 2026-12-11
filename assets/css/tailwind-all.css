@@ -219,8 +219,6 @@ input, button, textarea, select { font: inherit; }
 .bg-accent-500 { background-color: #f59e0b; }
 
 /* --- Gradients --- */
-.bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-from), var(--tw-gradient-to)); }
-.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-from), var(--tw-gradient-to)); }
 .from-white { --tw-gradient-from: #fff; --tw-gradient-to: rgba(255,255,255,0); }
 .from-primary-600 { --tw-gradient-from: #0d9488; --tw-gradient-to: rgba(13,148,136,0); }
 .from-primary-800 { --tw-gradient-from: #115e59; --tw-gradient-to: rgba(17,94,89,0); }
@@ -408,14 +406,6 @@ input, button, textarea, select { font: inherit; }
 
 .w-9 {
     width: 2.25rem;
-}
-
-.w-16 {
-    width: 4rem;
-}
-
-.h-16 {
-    height: 4rem;
 }
 
 .w-2\/3 {
@@ -675,10 +665,6 @@ input, button, textarea, select { font: inherit; }
 
 .bg-green-200 {
     background-color: #bbf7d0;
-}
-
-.bg-green-500 {
-    background-color: #22c55e;
 }
 
 .bg-indigo-50 {
@@ -1014,6 +1000,77 @@ input, button, textarea, select { font: inherit; }
     color: rgba(255, 255, 255, 0.7);
 }
 
-.text-white\/80 {
-    color: rgba(255, 255, 255, 0.8);
+/* --- Complete missing utilities across site, blog, 404, and review --- */
+.inline-block { display: inline-block; }
+.font-\[\'Inter\'\] { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif; }
+.gap-1 { gap: 0.25rem; }
+.w-6 { width: 1.5rem; }
+.h-6 { height: 1.5rem; }
+.h-auto { height: auto; }
+.p-2 { padding: 0.5rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pb-1 { padding-bottom: 0.25rem; }
+
+.bg-red-50 { background-color: #fef2f2; }
+.bg-orange-50 { background-color: #fff7ed; }
+.bg-amber-50 { background-color: #fffbeb; }
+.bg-yellow-50 { background-color: #fefce8; }
+.bg-green-50 { background-color: #f0fdf4; }
+.bg-green-600 { background-color: #16a34a; }
+.bg-emerald-50 { background-color: #ecfdf5; }
+.bg-purple-50 { background-color: #faf5ff; }
+.bg-purple-600 { background-color: #9333ea; }
+.bg-primary-700 { background-color: #0f766e; }
+.bg-slate-200 { background-color: #e2e8f0; }
+.bg-slate-900\/70 { background-color: rgba(15, 23, 42, 0.7); }
+
+.from-purple-50 { --tw-gradient-from: #faf5ff; --tw-gradient-to: rgba(250, 245, 255, 0); }
+
+.text-red-600 { color: #dc2626; }
+.text-yellow-800 { color: #854d0e; }
+.text-slate-700 { color: #334155; }
+
+.border-2 { border-width: 2px; border-style: solid; }
+.border-red-100 { border-color: #fee2e2; }
+.border-red-200 { border-color: #fecaca; }
+.border-red-300 { border-color: #fca5a5; }
+.border-orange-200 { border-color: #fed7aa; }
+.border-amber-200 { border-color: #fde68a; }
+.border-green-100 { border-color: #dcfce7; }
+.border-green-200 { border-color: #bbf7d0; }
+.border-green-500 { border-color: #22c55e; }
+.border-emerald-100 { border-color: #d1fae5; }
+.border-emerald-200 { border-color: #a7f3d0; }
+.border-teal-200 { border-color: #99f6e4; }
+.border-blue-500 { border-color: #3b82f6; }
+.border-blue-600 { border-color: #2563eb; }
+.border-purple-100 { border-color: #f3e8ff; }
+.border-purple-200 { border-color: #e9d5ff; }
+.border-slate-200 { border-color: #e2e8f0; }
+
+.shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); }
+.duration-150 { transition-duration: 150ms; }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.focus\:ring-blue-400:focus { --tw-ring-color: rgba(96, 165, 250, 0.6); }
+.active\:scale-95:active { transform: scale(0.95); }
+
+.hover\:bg-gray-100:hover { background-color: #f3f4f6; }
+.hover\:bg-green-700:hover { background-color: #15803d; }
+.hover\:bg-primary-50:hover { background-color: #f0fdfa; }
+.hover\:bg-primary-800:hover { background-color: #115e59; }
+.hover\:text-primary-800:hover { color: #115e59; }
+
+@media (min-width: 640px) {
+    .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
 }
+
+@media (min-width: 768px) {
+    .md\:hidden { display: none; }
+    .md\:flex-row { flex-direction: row; }
+    .md\:items-center { align-items: center; }
+    .md\:p-8 { padding: 2rem; }
+}
+
+

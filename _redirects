@@ -1,5 +1,6 @@
 https://www.dr-ajay-agrawal.netlify.app/* https://dr-ajay-agrawal.netlify.app/:splat 301!
 
+# Extensionless blog URLs -> canonical .html
 /blog/hairfall-causes-young-adults-india /blog/hairfall-causes-young-adults-india.html 301
 /blog/hairfall-diet-home-remedies-india /blog/hairfall-diet-home-remedies-india.html 301
 /blog/hairfall-when-to-see-doctor-treatment /blog/hairfall-when-to-see-doctor-treatment.html 301
@@ -12,4 +13,18 @@ https://www.dr-ajay-agrawal.netlify.app/* https://dr-ajay-agrawal.netlify.app/:s
 /blog/preventive-health-checkups-annual /blog/preventive-health-checkups-annual.html 301
 /blog/stress-management-working-professionals /blog/stress-management-working-professionals.html 301
 /blog/adolescent-mental-health-early-warning-signs /blog/adolescent-mental-health-early-warning-signs.html 301
+/blog/monsoon-self-medication-danger /blog/monsoon-self-medication-danger.html 301
+/blog/typhoid-monsoon-mathura-families /blog/typhoid-monsoon-mathura-families.html 301
 /blog/winter-cough-smog-infection-mathura /blog/winter-cough-smog-infection-mathura.html 301
+
+# Legacy favicon consolidation
+/assets/img/logo/favicon.webp /assets/img/logo/favicon-48.webp 301
+
+# Block non-public docs, templates, scripts, and internal archives
+/blog/TEMPLATE.html /404.html 404!
+/docs/* /404.html 404!
+/README.md /404.html 404!
+/blog/README.md /404.html 404!
+/review/README.md /404.html 404!
+/*.py /404.html 404!
+/assets/img/reviews/* /404.html 404!

@@ -166,9 +166,14 @@
 /* Chrome / Extension Overrides Reset */
 /* Forces Chrome (or user-agent styles/accessibility themes) to respect Tailwind button design */
 button, input[type="button"], input[type="submit"], .btn-primary, .btn-accent {
-  outline: none !important;
+  outline: none;
   border-width: 0 !important;
   border-color: transparent !important;
+}
+
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #0d9488 !important;
+  outline-offset: 2px;
 }
 
 /* Force links to have no underline unless explicitly defined, overcoming forced Chrome underlines */

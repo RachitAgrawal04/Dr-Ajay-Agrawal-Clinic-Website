@@ -3,7 +3,7 @@
 Static, SEO-focused website for Dr. Ajay Agrawal Clinic (Aurangabad, Mathura).
 
 - Live: [https://dr-ajay-agrawal.netlify.app/](https://dr-ajay-agrawal.netlify.app/)
-- Stack: static HTML + Tailwind CDN + modular CSS/JS
+- Stack: static HTML + local compiled Tailwind CSS (`/assets/css/tailwind-all.css`) + modular CSS/JS
 
 ## What changed (repo organization)
 
@@ -25,6 +25,7 @@ This reduces `index.html` complexity and makes future UI/behavior edits safer.
 ├── _redirects
 ├── robots.txt
 ├── sitemap.xml
+├── 404.html
 ├── google5c5b252759a6a7f1.html
 ├── index.html
 ├── README.md
@@ -34,6 +35,7 @@ This reduces `index.html` complexity and makes future UI/behavior edits safer.
 │   └── LOCAL-SEO-BRAND-STRATEGY.md
 ├── assets/
 │   ├── css/
+│   │   ├── tailwind-all.css
 │   │   └── index.css
 │   ├── js/
 │   │   └── index.js
@@ -43,6 +45,7 @@ This reduces `index.html` complexity and makes future UI/behavior edits safer.
 │   │   ├── logo/
 │   │   └── reviews/
 │   └── downloads/
+│       └── normal-tests-checklist.pdf
 ├── blog/
 │   ├── index.html
 │   ├── TEMPLATE.html

@@ -121,37 +121,9 @@
   <link rel="stylesheet" href="/assets/css/tailwind-all.css" />
  <link rel="stylesheet" href="/assets/css/index.css" />
 
- <style>
-  /* Chrome / Extension Overrides Reset */
-  button, input[type="button"], input[type="submit"], .btn-primary, .btn-accent {
-   outline: none !important;
-   border-width: 0 !important;
-   border-color: transparent !important;
-  }
-  a:not(.hover\:underline) {
-   text-decoration: none !important;
-  }
- </style>
-
- <!-- FORCE CHROME / EXTENSION OVERRIDES -->
- <style>
-  /* Absolutely destroy any injected underlines on links and borders on buttons */
-  a, a:hover, a:focus, a:active {
-   text-decoration: none !important;
-  }
-  button, input[type="button"], input[type="submit"], .btn-primary, .btn-accent, .whatsapp-float {
-   outline: none !important;
-   border: none !important;
-   box-shadow: none;
-  }
-  button:focus, a:focus {
-   outline: none !important;
-  }
-  /* Add basic shadows back if needed but no borders */
-  .shadow-xl {
-   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
-  }
- </style>
+ <!-- Google Analytics -->
+ <script async src="https://www.googletagmanager.com/gtag/js?id=G-GCW1S18B87"></script>
+ <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-GCW1S18B87');</script>
 </head>
 
 
@@ -186,13 +158,9 @@
 
       <!-- Featured Image -->
       <figure class="mt-4">
-        <picture>
-          <source type="image/webp" srcset="/assets/img/blog/blood-test-results.webp 1200w"
-            sizes="(max-width: 640px) 100vw, 800px">
-          <img src="/assets/img/blog/blood-test-results.webp"
-            alt="A person holding a blood test report looking relieved, with a digital overlay of simple health icons like a heart and water drop."
-            width="1200" height="630" class="w-full h-auto rounded-lg" loading="eager" />
-        </picture>
+        <img src="/assets/img/blog/blood-test-results.webp"
+          alt="A person holding a blood test report looking relieved, with a digital overlay of simple health icons like a heart and water drop."
+          width="914" height="871" class="w-full h-auto rounded-lg" loading="eager" />
       </figure>
 
       <!-- Intro paragraph -->
@@ -551,8 +519,8 @@
         <div class="mt-4 flex flex-wrap gap-3">
           <a href="tel:+919634274830" class="bg-white text-blue-700 px-5 py-2 rounded-lg font-semibold">Call
             9634274830</a>
-          <a href="/#contact" class="bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold">Message Us</a>
-          <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener"
+          <a href="https://wa.me/919634274830?text=Hello%20Dr.%20Ajay%20Agrawal,%20I%20would%20like%20help%20understanding%20my%20blood%20test%20report." target="_blank" rel="noopener noreferrer" class="bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold">WhatsApp Clinic</a>
+          <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener noreferrer"
             class="bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold">Get Directions</a>
         </div>
       </section>
@@ -597,6 +565,7 @@
       <a href="/blog/" class="text-blue-400">Blog</a>
     </div>
   </footer>
+  <script src="/assets/js/index.js" defer></script>
 </body>
 
 </html>

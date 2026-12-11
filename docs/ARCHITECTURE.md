@@ -13,9 +13,10 @@ This repository is a static website with modular front-end assets and section-ba
 ```text
 .
 ├── _headers                         # Netlify response headers and cache rules
-├── _redirects                       # Netlify canonical redirects
+├── _redirects                       # Netlify canonical redirects and private-doc blocks
 ├── robots.txt                       # Crawl allow rules and sitemap pointer
 ├── sitemap.xml                      # Main XML sitemap for homepage and blog posts
+├── 404.html                         # Custom static 404 page
 ├── google5c5b252759a6a7f1.html      # Google Search Console verification
 ├── index.html
 ├── README.md
@@ -25,15 +26,17 @@ This repository is a static website with modular front-end assets and section-ba
 │   └── LOCAL-SEO-BRAND-STRATEGY.md
 ├── assets/
 │   ├── css/
-│   │   └── index.css               # Homepage custom styles
+│   │   ├── tailwind-all.css        # Local Tailwind utilities for all pages
+│   │   └── index.css               # Shared custom styles and focus rules
 │   ├── js/
-│   │   └── index.js                # Homepage interactions and analytics hooks
+│   │   └── index.js                # Homepage interactions and GA4 conversion tracking
 │   ├── img/
 │   │   ├── home/                   # Homepage-specific images
 │   │   ├── blog/                   # Blog thumbnails and post images
-│   │   ├── logo/                   # Brand assets
+│   │   ├── logo/                   # Brand assets & favicon-48.webp
 │   │   └── reviews/                # Raw review screenshots (archive/reference)
 │   └── downloads/
+│       └── normal-tests-checklist.pdf
 ├── blog/
 │   ├── index.html
 │   ├── TEMPLATE.html
@@ -48,7 +51,7 @@ This repository is a static website with modular front-end assets and section-ba
 
 - `index.html`
   - page sections, semantic markup, SEO metadata, schema
-  - Tailwind CDN + Tailwind theme config
+  - references `/assets/css/tailwind-all.css`, `/assets/css/index.css`, and `/assets/js/index.js`
 - `assets/css/index.css`
   - reusable utility classes (`.btn-primary`, `.gradient-bg`, FAQ animation classes)
 - `assets/js/index.js`
