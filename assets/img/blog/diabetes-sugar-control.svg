@@ -39,5 +39,5 @@
   <text x="970" y="375" font-family="Inter,sans-serif" font-size="12" fill="#22c55e">✓</text><text x="990" y="375" font-family="Inter,sans-serif" font-size="12" fill="#475569">Sleep 7-8 hrs</text>
   <!-- Footer branding -->
   <text x="600" y="580" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#1e40af">Dr. Ajay Agrawal Clinic</text>
-  <text x="600" y="605" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#64748b">Aurangabad, Mathura · 9634274830</text>
+  <text x="600" y="605" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#64748b">Mathura · +91 9634274830 · dr-ajay-agrawal.netlify.app</text>
 </svg>

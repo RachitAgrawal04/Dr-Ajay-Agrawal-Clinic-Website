@@ -66,5 +66,5 @@
   <text x="750" y="495" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#475569">✓ See a doctor early</text>
   <!-- Footer branding -->
   <text x="600" y="575" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#1e40af">Dr. Ajay Agrawal Clinic</text>
-  <text x="600" y="600" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#64748b">Aurangabad, Mathura · 9634274830</text>
+  <text x="600" y="600" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#64748b">Mathura · +91 9634274830 · dr-ajay-agrawal.netlify.app</text>
 </svg>

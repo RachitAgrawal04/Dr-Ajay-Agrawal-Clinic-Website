@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">A simple winter cough decision guide</title>
+  <desc id="desc">A three-step visual guide explaining when to support recovery at home, call a doctor, or seek urgent care for winter cough.</desc>
+  <defs>
+    <filter id="s" x="-10%" y="-12%" width="120%" height="130%"><feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#0f172a" flood-opacity=".11"/></filter>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff6ff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
+  </defs>
+  <rect width="1200" height="660" rx="28" fill="url(#b)"/>
+  <text x="600" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">A winter cough: what should I do next?</text>
+  <text x="600" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#475569">A simple guide to the next step — not a diagnosis.</text>
+  <path d="M600 146v46" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="600" cy="143" r="10" fill="#2563eb"/>
+  <g filter="url(#s)">
+    <rect x="72" y="205" width="330" height="312" rx="23" fill="#fff"/>
+    <rect x="435" y="205" width="330" height="312" rx="23" fill="#fff"/>
+    <rect x="798" y="205" width="330" height="312" rx="23" fill="#fff"/>
+  </g>
+  <path d="M402 361h33M765 361h33" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M420 348l15 13-15 13M783 348l15 13-15 13" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(104 234)">
+    <circle cx="40" cy="40" r="40" fill="#dbeafe"/><path d="M27 44c11-24 22 8 34-20" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+    <text x="94" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1e3a8a">1. Support recovery</text>
+    <text x="0" y="116" font-family="Arial, sans-serif" font-size="18" fill="#334155">Mild symptoms, no red flags,</text><text x="0" y="143" font-family="Arial, sans-serif" font-size="18" fill="#334155">and you are gradually improving.</text>
+    <rect y="177" width="265" height="72" rx="14" fill="#eff6ff"/><text x="20" y="206" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1e3a8a">Rest • fluids • less smoke</text><text x="20" y="231" font-family="Arial, sans-serif" font-size="16" fill="#1e3a8a">Track the direction, not every cough.</text>
+  </g>
+  <g transform="translate(467 234)">
+    <circle cx="40" cy="40" r="40" fill="#fef3c7"/><path d="M25 43h30M40 28v30" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+    <text x="94" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#92400e">2. Call a doctor</text>
+    <text x="0" y="116" font-family="Arial, sans-serif" font-size="18" fill="#334155">Not improving, fever lasting,</text><text x="0" y="143" font-family="Arial, sans-serif" font-size="18" fill="#334155">or you are in a higher-risk group.</text>
+    <rect y="177" width="265" height="72" rx="14" fill="#fffbeb"/><text x="20" y="206" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#92400e">Ask before taking antibiotics.</text><text x="20" y="231" font-family="Arial, sans-serif" font-size="16" fill="#92400e">A timely assessment brings clarity.</text>
+  </g>
+  <g transform="translate(830 234)">
+    <circle cx="40" cy="40" r="40" fill="#fee2e2"/><path d="M40 20v29M40 62v1" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+    <text x="94" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#991b1b">3. Seek urgent care</text>
+    <text x="0" y="116" font-family="Arial, sans-serif" font-size="18" fill="#334155">Breathing difficulty, chest pain,</text><text x="0" y="143" font-family="Arial, sans-serif" font-size="18" fill="#334155">confusion, dehydration or blue lips.</text>
+    <rect y="177" width="265" height="72" rx="14" fill="#fef2f2"/><text x="20" y="206" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#991b1b">Do not wait to “see tomorrow.”</text><text x="20" y="231" font-family="Arial, sans-serif" font-size="16" fill="#991b1b">Get medical help now.</text>
+  </g>
+  <rect x="157" y="562" width="886" height="50" rx="25" fill="#1e3a8a"/>
+  <text x="600" y="594" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#fff">Dr. Ajay Agrawal Clinic • Aurangabad, Mathura • 9634274830</text>
+</svg>

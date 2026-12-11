@@ -60,7 +60,7 @@ Reviews are a major local prominence signal. Ask genuine patients after successf
 Preferred review prompts:
 
 - "Please mention what you visited for, such as diabetes, BP, fever, thyroid, or general physician consultation."
-- "Please mention Aurangabad or Mathura if it is natural."
+- "Please mention Mathura or Aurangabad if it is natural."
 - "Please mention whether the location near Kela Devi Temple was easy to find."
 
 Good review language often includes:

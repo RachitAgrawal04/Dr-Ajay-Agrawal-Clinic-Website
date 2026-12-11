@@ -3,103 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leave a Google Review — Dr. Ajay Agrawal Clinic</title>
+  <title>Leave a Google Review | Dr. Ajay Agrawal Clinic, Mathura</title>
 
-  <!-- SEO: noindex (internal tool, not meant for search engines) -->
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/webp" href="/assets/img/logo/favicon-48.webp" />
 
-  <!-- Inter font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
-      <link rel="stylesheet" href="/assets/css/tailwind-all.css" />
-    <style>
-    /* Smooth card entrance animation */
+  <link rel="stylesheet" href="/assets/css/tailwind-all.css" />
+  <link rel="stylesheet" href="/assets/css/index.css" />
+
+  <style>
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .review-card {
-      animation: fadeUp 0.35s ease both;
-    }
+    .review-card { animation: fadeUp 0.35s ease both; }
     .review-card:nth-child(2) { animation-delay: 0.08s; }
     .review-card:nth-child(3) { animation-delay: 0.16s; }
-
-    /* Skeleton pulse */
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.4; }
-    }
-    .skeleton { animation: pulse 1.4s ease-in-out infinite; }
   </style>
 
-  <!-- FORCE CHROME / EXTENSION OVERRIDES -->
-  <style>
-    /* Absolutely destroy any injected underlines on links and borders on buttons */
-    a, a:hover, a:focus, a:active {
-      text-decoration: none !important;
-    }
-    button, input[type="button"], input[type="submit"], .btn-primary, .btn-accent, .whatsapp-float {
-      outline: none !important;
-      border: none !important;
-      box-shadow: none;
-    }
-    button:focus, a:focus {
-      outline: none !important;
-    }
-    /* Add basic shadows back if needed but no borders */
-    .shadow-xl {
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
-    }
-  </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GCW1S18B87"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-GCW1S18B87');</script>
 </head>
 
+<body class="min-h-screen bg-slate-50 font-sans text-gray-800 antialiased flex flex-col">
 
-<body class="min-h-screen bg-slate-50 font-sans">
-
-  <!-- ── HEADER ─────────────────────────────────────────────── -->
-  <header class="bg-white shadow-sm sticky top-0 z-10">
-    <div class="max-w-lg mx-auto px-4 py-4 flex items-center gap-3">
-      <!-- Clinic Icon -->
-      <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center shrink-0" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-        </svg>
-      </div>
-      <div>
-        <p class="text-blue-700 font-bold text-base leading-tight">Dr. Ajay Agrawal Clinic</p>
-        <p class="text-slate-400 text-xs">Mathura</p>
-      </div>
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3 text-primary-800">
+        <img src="/assets/img/logo/logo-80.webp" alt="Dr. Ajay Agrawal Clinic logo" class="w-10 h-10 rounded-lg shadow-sm" width="40" height="40" />
+        <div>
+          <p class="font-bold text-base leading-tight">Dr. Ajay Agrawal Clinic</p>
+          <p class="text-slate-500 text-xs">MD Physician · Mathura</p>
+        </div>
+      </a>
+      <nav class="text-sm text-gray-600 space-x-3" aria-label="Page navigation">
+        <a href="/" class="hover:text-primary-600 transition-colors">Home</a>
+        <a href="/blog/" class="hover:text-primary-600 transition-colors">Blog</a>
+      </nav>
     </div>
   </header>
 
-  <!-- ── HERO MESSAGE ──────────────────────────────────────── -->
+  <!-- Hero Message -->
   <section class="max-w-lg mx-auto px-4 pt-6 pb-2 text-center">
-    <h1 class="text-xl font-bold text-slate-800 leading-snug">
+    <h1 class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
       Thank you for choosing<br />
-      <span class="text-blue-700">Dr. Ajay Agrawal Clinic</span> 🙏
+      <span class="text-primary-700">Dr. Ajay Agrawal Clinic</span>
     </h1>
-    <p class="mt-2 text-sm text-slate-500 leading-relaxed">
-      Tap a review below to copy it and post it on Google.
-      Your feedback helps other patients find quality care!
+    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+      Tap a draft below to copy it, personalize it if you wish, and post your experience on Google. Your feedback helps families in Mathura find reliable medical care.
     </p>
-    <!-- Google Stars decoration -->
-    <div class="mt-3 flex items-center justify-center gap-1 text-yellow-400 text-2xl" aria-label="5 star rating">
+    <div class="mt-3 flex items-center justify-center gap-1 text-amber-400 text-2xl" aria-label="5 star rating">
       ★★★★★
     </div>
   </section>
 
-  <!-- ── REVIEW CARDS ──────────────────────────────────────── -->
-  <main class="max-w-lg mx-auto px-4 py-4 flex flex-col gap-4" id="reviews-container" aria-live="polite">
-
-    <!-- Skeleton Loader (shown while Firestore loads) -->
+  <!-- Review Cards -->
+  <main class="max-w-lg mx-auto w-full px-4 py-4 flex flex-col gap-4 flex-1" id="reviews-container" aria-live="polite">
     <div id="skeleton-loader" class="flex flex-col gap-4" aria-hidden="true">
-      <!-- Skeleton Card 1 -->
       <div class="skeleton bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-3 border border-slate-100">
         <div class="flex justify-between items-center">
           <div class="h-5 w-20 bg-slate-200 rounded-full"></div>
@@ -112,8 +81,7 @@
         </div>
         <div class="h-12 bg-slate-200 rounded-xl"></div>
       </div>
-      <!-- Skeleton Card 2 -->
-      <div class="skeleton bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-3 border border-slate-100" style="animation-delay:0.2s">
+      <div class="skeleton bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-3 border border-slate-100">
         <div class="flex justify-between items-center">
           <div class="h-5 w-28 bg-slate-200 rounded-full"></div>
           <div class="h-5 w-24 bg-slate-200 rounded-full"></div>
@@ -124,8 +92,7 @@
         </div>
         <div class="h-12 bg-slate-200 rounded-xl"></div>
       </div>
-      <!-- Skeleton Card 3 -->
-      <div class="skeleton bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-3 border border-slate-100" style="animation-delay:0.4s">
+      <div class="skeleton bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-3 border border-slate-100">
         <div class="flex justify-between items-center">
           <div class="h-5 w-16 bg-slate-200 rounded-full"></div>
           <div class="h-5 w-24 bg-slate-200 rounded-full"></div>
@@ -138,108 +105,55 @@
         <div class="h-12 bg-slate-200 rounded-xl"></div>
       </div>
     </div>
-
   </main>
 
-  <!-- ── INFO NOTE ─────────────────────────────────────────── -->
-  <section class="max-w-lg mx-auto px-4 pb-4">
-    <div class="bg-blue-50 border border-blue-100 rounded-xl p-3 flex gap-2 items-start text-xs text-blue-700">
+  <!-- Info Note -->
+  <section class="max-w-lg mx-auto w-full px-4 pb-4">
+    <div class="bg-primary-100 border border-teal-200 rounded-xl p-3 flex gap-2 items-start text-xs text-primary-800">
       <span class="text-base shrink-0" aria-hidden="true">ℹ️</span>
-      <p>After tapping the button, the review text is copied to your clipboard and you'll be redirected to the Google review page — just paste the text and submit!</p>
+      <p>After tapping a button, the text is copied to your clipboard and Google Reviews opens automatically — simply paste, edit if you'd like, and submit.</p>
     </div>
   </section>
 
-  <!-- ── COPY-AGAIN (shown when user returns) ──────────────── -->
-  <section id="copy-again-wrap" class="hidden max-w-lg mx-auto px-4 pb-4">
+  <!-- Copy-Again Banner -->
+  <section id="copy-again-wrap" class="hidden max-w-lg mx-auto w-full px-4 pb-4">
     <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3 flex items-center justify-between gap-3">
       <div class="text-xs text-emerald-800">
         <p class="font-semibold">Back on this page?</p>
         <p class="mt-1">Tap once to copy your last review again.</p>
       </div>
-      <button id="copy-again-btn" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-lg">Copy again</button>
+      <button id="copy-again-btn" type="button" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-lg">Copy again</button>
     </div>
   </section>
 
-  <!-- ── FOOTER ─────────────────────────────────────────────── -->
-  <footer class="text-center py-6">
-    <p class="text-xs text-slate-400">
-      Made with love by -
-      <a
-        href="https://www.linkedin.com/in/rachit-agrawal-261062251/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="font-medium text-slate-600 hover:text-blue-600 transition-colors"
-      >Rachit Agrawal</a>
+  <!-- Footer -->
+  <footer class="text-center py-6 border-t border-gray-200 bg-white mt-4">
+    <p class="text-xs text-slate-500">
+      © 2026 Dr. Ajay Agrawal Clinic · Mathura ·
+      <a href="tel:+919634274830" class="text-primary-700 hover:underline font-medium">9634274830</a>
+    </p>
+    <p class="text-xs text-slate-400 mt-1">
+      Tool by <a href="https://www.linkedin.com/in/rachit-agrawal-261062251/" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-600 hover:text-primary-700 transition-colors">Rachit Agrawal</a>
     </p>
   </footer>
 
-  <!-- ── FULL-SCREEN COPY CONFIRMATION ─────────────────────── -->
-  <div id="copy-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm">
+  <!-- Full-Screen Copy Confirmation -->
+  <div id="copy-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="copy-overlay-title">
     <div class="absolute inset-0 flex items-center justify-center px-6">
       <div class="bg-white rounded-2xl shadow-xl p-6 text-center max-w-sm w-full">
         <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 text-3xl" aria-hidden="true">✔</div>
-        <h2 class="mt-4 text-lg font-bold text-slate-800">Copied!</h2>
+        <h2 id="copy-overlay-title" class="mt-4 text-lg font-bold text-slate-800">Copied!</h2>
         <p class="mt-2 text-sm text-slate-600" id="overlay-countdown">Google Reviews will open in 3 seconds. Paste your review there.</p>
+        <div class="mt-5 flex flex-col gap-2">
+          <a href="https://g.page/r/CT-Dv3MJZtBrEAI/review" class="w-full bg-primary-700 hover:bg-primary-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors">Open Google Reviews Now →</a>
+          <button id="cancel-redirect-btn" type="button" class="w-full bg-slate-100 hover:bg-gray-200 text-slate-700 font-medium py-2 px-4 rounded-xl text-xs transition-colors">Cancel &amp; Pick Another</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ── FIREBASE SDK (compat v10, CDN) ───────────────────── -->
-  <!-- 
-    SETUP INSTRUCTIONS
-    ==================
-    1. ✅ Firebase project: dr-ajay-clinic-site (config already in app.js)
-    2. Enable Firestore in the Firebase Console (start in production mode).
-    3. ✅ FIREBASE_CONFIG already set in app.js.
-    4. Open this page in the browser, open DevTools Console, and run:
-           await _seedDatabase()       // seeds ALL 100 reviews (overwrites)
-           await _seedMissingReviews() // adds only new reviews (safe re-run)
-       This populates the Firestore 'reviews' collection.
-       (Requires temporary seed rules — see below.)
-    5. ✅ GOOGLE_REVIEW_URL already set to https://g.page/r/CT-Dv3MJZtBrEAI/review
-    6. Apply the Firestore security rules below, then deploy the /review folder.
-
-    FIRESTORE SECURITY RULES (paste in Firebase Console → Firestore → Rules)
-    =========================================================================
-
-    TEMPORARY SEED RULES (use only during seeding operations):
-
-    rules_version = '2';
-    service cloud.firestore {
-      match /databases/{database}/documents {
-        match /reviews/{reviewId} {
-          allow read, create, update: if true;
-        }
-      }
-    }
-
-    PRODUCTION RULES (use after seeding is done):
-
-    rules_version = '2';
-    service cloud.firestore {
-      match /databases/{database}/documents {
-        match /reviews/{reviewId} {
-          allow read: if true;
-          allow update: if
-            request.resource.data.diff(resource.data).changedKeys().hasOnly(['last_used_timestamp'])
-            && request.resource.data.last_used_timestamp is number;
-          allow create, delete: if false;
-        }
-      }
-    }
-
-    ADMIN CONSOLE COMMANDS (available in browser DevTools):
-    =======================================================
-    await _seedDatabase()        // Seed/overwrite all 100 reviews
-    await _seedMissingReviews()  // Add only new reviews
-    await _reviewStats()         // View total/available/cooldown counts
-    await _resetReview('rev_005')// Reset one review's cooldown
-    await _resetAllCooldowns()   // Make all reviews available again
-  -->
   <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
-
-  <!-- App logic -->
   <script src="app.js"></script>
 </body>
 </html>

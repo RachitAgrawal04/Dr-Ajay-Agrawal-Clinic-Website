@@ -294,7 +294,7 @@ async function seedMissingReviews() {
     if (!seedIds.has(doc.id)) {
       ops.push({ type: "delete", ref: doc.ref });
     }
-  });      */
+  });
 
   // 2. Update text on kept reviews (preserving active cooldowns) & add new ones
   SEED_REVIEWS.forEach((review) => {
@@ -325,7 +325,7 @@ async function seedMissingReviews() {
   const updated = ops.filter((o) => o.type === "merge").length;
   const added = ops.filter((o) => o.type === "set").length;
   console.log(`✅ Sync complete | Deleted: ${deleted} | Updated: ${updated} | Added: ${added} | Total live: ${SEED_REVIEWS.length}`);
-}
+} */
 // ── 4b. ADMIN HELPERS (run from console) ──────────────────────
 // View review stats: _reviewStats()
 async function reviewStats() {
