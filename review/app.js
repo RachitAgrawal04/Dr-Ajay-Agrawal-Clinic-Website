@@ -25,7 +25,7 @@ const SELECTION_CACHE_KEY = "cached_reviews_v1";
 const SELECTION_CACHE_TTL_MS = 2 * 60 * 60 * 1000;
 const USED_REVIEW_IDS_KEY = "used_review_ids_v1";
 
-// ── 2. SEED DATA (100 reviews) ────────────────────────────────
+// ── 2. SEED DATA (200 reviews) ────────────────────────────────
 // Run seedDatabase() once from the browser console to populate
 // Firestore: _seedDatabase();
 // To add only new reviews without overwriting: _seedMissingReviews();
@@ -248,7 +248,7 @@ const db = firebase.firestore();
 const COLLECTION = "reviews";
 
 // ── 4. SEED & ADMIN HELPERS (run from console) ───────────────
-async function seedDatabase() {
+/* async function seedDatabase() {
   const batch = db.batch();
   SEED_REVIEWS.forEach((review) => {
     const ref = db.collection(COLLECTION).doc(review.id);
@@ -281,7 +281,7 @@ async function seedMissingReviews() {
   return missing.length;
 }
 
-async function syncReviewsDatabase() {
+  async function syncReviewsDatabase() {
   const snapshot = await db.collection(COLLECTION).get();
   const existingMap = new Map();
   snapshot.forEach((doc) => existingMap.set(doc.id, doc.data()));
@@ -289,12 +289,12 @@ async function syncReviewsDatabase() {
   const seedIds = new Set(SEED_REVIEWS.map((r) => r.id));
   const ops = [];
 
-  // 1. Delete the 17 reviews already pasted on Google
+  // 1. Delete the reviews already pasted on Google
   snapshot.forEach((doc) => {
     if (!seedIds.has(doc.id)) {
       ops.push({ type: "delete", ref: doc.ref });
     }
-  });
+  });      */
 
   // 2. Update text on kept reviews (preserving active cooldowns) & add new ones
   SEED_REVIEWS.forEach((review) => {
@@ -366,12 +366,12 @@ async function resetAllCooldowns() {
 }
 
 // Expose all helpers for console use
-window._seedDatabase = seedDatabase;
-window._seedMissingReviews = seedMissingReviews;
+// window._seedDatabase = seedDatabase;
+// window._seedMissingReviews = seedMissingReviews;
 window._reviewStats = reviewStats;
 window._resetReview = resetReview;
 window._resetAllCooldowns = resetAllCooldowns;
-window._syncReviewsDatabase = syncReviewsDatabase;
+// window._syncReviewsDatabase = syncReviewsDatabase;
 
 // ── 5. FETCH & FILTER ────────────────────────────────────────
 async function fetchAvailableReviews() {
