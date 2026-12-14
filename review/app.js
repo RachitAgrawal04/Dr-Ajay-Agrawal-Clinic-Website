@@ -490,7 +490,7 @@ function renderCards(reviews) {
         class="copy-btn w-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold py-3 rounded-xl transition-all duration-150 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
         aria-label="Copy this review and open Google review page"
       >
-        <span class="btn-label">Copy &amp; Review ⭐️</span>
+        <span class="btn-label">Copy, Edit on your own &amp; Review ⭐️</span>
       </button>`;
 
     container.appendChild(card);
