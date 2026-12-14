@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">Morning thyroid tablet timing and TSH testing guide</title>
+  <desc id="desc">A three-step visual guide explaining how to take thyroid medication before morning chai, separate iron or calcium supplements by four hours, and recheck TSH levels on time.</desc>
+  <defs>
+    <filter id="s" x="-10%" y="-12%" width="120%" height="130%"><feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#0f172a" flood-opacity=".11"/></filter>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff6ff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
+  </defs>
+  <rect width="1200" height="660" rx="28" fill="url(#b)"/>
+  <text x="600" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">Why isn’t my thyroid medicine working? Check these 3 rules</text>
+  <text x="600" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#475569">Small daily timing errors — especially morning chai and supplements — quietly block absorption.</text>
+  <path d="M600 146v46" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="600" cy="143" r="10" fill="#2563eb"/>
+  <g filter="url(#s)">
+    <rect x="72" y="205" width="330" height="312" rx="23" fill="#fff"/>
+    <rect x="435" y="205" width="330" height="312" rx="23" fill="#fff"/>
+    <rect x="798" y="205" width="330" height="312" rx="23" fill="#fff"/>
+  </g>
+  <path d="M402 361h33M765 361h33" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M420 348l15 13-15 13M783 348l15 13-15 13" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(100 234)">
+    <circle cx="28" cy="30" r="28" fill="#dbeafe"/>
+    <circle cx="28" cy="30" r="11" fill="none" stroke="#2563eb" stroke-width="4.5"/>
+    <path d="M21 30h14" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="70" y="37" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a">1. Plain water first</text>
+    <text x="0" y="112" font-family="Arial, sans-serif" font-size="17" fill="#334155">Take your tablet on an empty</text>
+    <text x="0" y="138" font-family="Arial, sans-serif" font-size="17" fill="#334155">stomach right after waking up.</text>
+    <rect y="177" width="274" height="72" rx="14" fill="#eff6ff"/>
+    <text x="16" y="206" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a8a">Wait 30–60 min before chai</text>
+    <text x="16" y="231" font-family="Arial, sans-serif" font-size="14.5" fill="#1e3a8a">Milk, tea &amp; coffee cut absorption.</text>
+  </g>
+  <g transform="translate(463 234)">
+    <circle cx="28" cy="30" r="28" fill="#fef3c7"/>
+    <circle cx="28" cy="30" r="12" fill="none" stroke="#b45309" stroke-width="4"/>
+    <path d="M28 23v8l5 3" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="70" y="37" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#92400e">2. Mind the 4-hr gap</text>
+    <text x="0" y="112" font-family="Arial, sans-serif" font-size="17" fill="#334155">Iron, calcium &amp; acidity tablets</text>
+    <text x="0" y="138" font-family="Arial, sans-serif" font-size="17" fill="#334155">bind thyroid medicine in the gut.</text>
+    <rect y="177" width="274" height="72" rx="14" fill="#fffbeb"/>
+    <text x="16" y="206" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#92400e">Space supplements by 4 hrs</text>
+    <text x="16" y="231" font-family="Arial, sans-serif" font-size="14.5" fill="#92400e">Take calcium/iron after lunch.</text>
+  </g>
+  <g transform="translate(826 234)">
+    <circle cx="28" cy="30" r="28" fill="#dcfce7"/>
+    <path d="M19 31l6 6 12-14" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="70" y="37" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#14532d">3. Don’t stop early</text>
+    <text x="0" y="112" font-family="Arial, sans-serif" font-size="17" fill="#334155">A normal TSH means the dose</text>
+    <text x="0" y="138" font-family="Arial, sans-serif" font-size="17" fill="#334155">is working — not that it’s cured.</text>
+    <rect y="177" width="274" height="72" rx="14" fill="#f0fdf4"/>
+    <text x="16" y="206" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#14532d">Recheck TSH in 6–8 weeks</text>
+    <text x="16" y="231" font-family="Arial, sans-serif" font-size="14.5" fill="#14532d">Urgent review if pregnant.</text>
+  </g>
+  <rect x="157" y="562" width="886" height="50" rx="25" fill="#1e3a8a"/>
+  <text x="600" y="594" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#fff">Dr. Ajay Agrawal Clinic • Aurangabad, Mathura • 9634274830</text>
+</svg>

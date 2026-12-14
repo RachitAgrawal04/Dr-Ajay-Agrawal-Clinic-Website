@@ -9,9 +9,11 @@
   BLOG STRATEGY FOR EACH POST
   Goal: make readers feel, "This doctor understands real life and the challenges we face, not just textbook medicine."
 
-  Topic selection:
+  Topic selection & headline craft:
   - Prefer India-centric, high-intent patient topics: sleep, stress, pollution, heat, hair fall,
    skin care, affordable protein diets, digestion, BP, diabetes, fatigue, fever, thyroid, asthma.
+  - Write magnetic, curiosity-driven titles rooted in real symptoms or household myths
+   (e.g. "Why Thyroid Hides as 'Just Weakness'" — never dry textbook titles).
   - Choose subjects people actually search for in Mathura/North India, then add a global/future-facing
    lens only where it makes the article more useful.
   - Avoid generic encyclopedia posts. Every article should contain practical next steps, local context,
@@ -76,11 +78,22 @@
   "image":"https://dr-ajay-agrawal.netlify.app/assets/img/blog/[IMAGE_NAME].webp",
   "datePublished":"[YYYY-MM-DD]",
   "dateModified":"[YYYY-MM-DD]",
-  "author":{"@type":"Person","name":"Dr. Ajay Agrawal"},
-  "publisher":{"@type":"Organization","name":"Dr. Ajay Agrawal Clinic","logo":{"@type":"ImageObject","url":"https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp"}},
+  "author":{"@type":"Person","name":"Dr. Ajay Agrawal","jobTitle":"MD Physician","url":"https://dr-ajay-agrawal.netlify.app/"},
+  "publisher":{"@type":"Organization","name":"Dr. Ajay Agrawal Clinic","telephone":"+91-9634274830","logo":{"@type":"ImageObject","url":"https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp"}},
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://dr-ajay-agrawal.netlify.app/blog/[SLUG].html"},
   "articleSection":"[CATEGORY]",
   "inLanguage":"en-IN"
+ }
+ </script>
+
+  <!-- FAQPage Schema (sync 1:1 with visible FAQ section) -->
+  <script type="application/ld+json">
+ {
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+   {"@type":"Question","name":"[FAQ_QUESTION_1]","acceptedAnswer":{"@type":"Answer","text":"[FAQ_ANSWER_1]"}}
+  ]
  }
  </script>
 
@@ -128,7 +141,9 @@
     </nav>
 
     <article class="prose prose-slate max-w-none">
+      <div class="text-xs font-semibold text-blue-700 bg-blue-50 inline-block px-3 py-1 rounded-full mb-3">[CATEGORY]</div>
       <h1 class="text-3xl font-extrabold leading-tight">[ARTICLE_TITLE]</h1>
+      <p class="text-sm text-gray-500 mt-2">By <strong class="text-gray-700">Dr. Ajay Agrawal</strong> (MD Physician) · [DISPLAY_DATE] · [READ_TIME] min read</p>
 
       <!-- Featured Image -->
       <figure class="mt-4">
@@ -136,16 +151,17 @@
           <source type="image/webp" srcset="/assets/img/blog/[IMAGE_NAME].webp 1200w"
             sizes="(max-width: 640px) 100vw, 800px">
           <img src="/assets/img/blog/[IMAGE_NAME].webp" alt="[IMAGE_ALT]" width="1200" height="630"
-            class="w-full h-auto rounded-lg" loading="eager" />
+            class="w-full h-auto rounded-lg" loading="eager" decoding="async" />
         </picture>
+        <figcaption class="text-xs text-gray-500 mt-2">[IMAGE_CAPTION]</figcaption>
       </figure>
 
       <!-- Intro paragraph -->
       <p class="mt-4 text-gray-700 text-lg">[INTRO_PARAGRAPH]</p>
 
       <!-- TL;DR Box -->
-      <section class="mt-8 bg-blue-50 border border-blue-100 rounded-xl p-5">
-        <h2 class="text-xl font-semibold">Quick Summary</h2>
+      <section class="mt-8 bg-blue-50 border border-blue-200 rounded-xl p-5">
+        <h2 class="text-xl font-semibold">⚡ Quick Summary</h2>
         <ul class="list-disc ml-6 mt-2">
           <li>[KEY_POINT_1]</li>
           <li>[KEY_POINT_2]</li>
@@ -154,8 +170,8 @@
       </section>
 
       <!-- Hindi Summary -->
-      <section class="bg-gray-100 border border-gray-200 rounded-xl p-5 mt-6" lang="hi" aria-label="हिंदी सारांश">
-        <h2 class="text-xl font-semibold">संक्षेप (हिंदी)</h2>
+      <section class="bg-orange-50 border border-orange-200 rounded-xl p-5 mt-6" lang="hi" aria-label="हिंदी सारांश">
+        <h2 class="text-xl font-semibold">🇮🇳 संक्षेप (हिंदी)</h2>
         <p class="mt-2">[HINDI_SUMMARY]</p>
       </section>
 
@@ -184,27 +200,39 @@
         <p>[UNIQUE_DOCTOR_INSIGHT - Add one thoughtful clinical angle that goes beyond common advice. Example: heat can disturb sleep, poor sleep can worsen sugar cravings and BP, and dehydration can make routine symptoms look confusing.]</p>
       </section>
 
-      <section class="mt-8">
-        <h2 class="text-2xl font-bold">When You Should Not Wait</h2>
-        <ul class="list-disc ml-6">
+      <section class="mt-8 bg-red-50 border border-red-200 rounded-xl p-5">
+        <h2 class="text-xl font-bold text-red-900">🚨 When You Should Not Wait</h2>
+        <ul class="list-disc ml-6 mt-2 text-red-900">
           <li>[RED_FLAG_1]</li>
           <li>[RED_FLAG_2]</li>
           <li>[RED_FLAG_3]</li>
         </ul>
       </section>
 
+      <!-- Visible FAQs (sync 1:1 with FAQPage schema) -->
+      <section class="mt-8">
+        <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
+        <details class="bg-white rounded-xl border border-gray-200 p-4" open>
+          <summary class="font-semibold text-gray-900 cursor-pointer">[FAQ_QUESTION_1]</summary>
+          <p class="mt-2 text-gray-600">[FAQ_ANSWER_1]</p>
+        </details>
+      </section>
+
       <!-- CTA Section -->
       <section class="mt-10 bg-blue-600 text-white rounded-xl p-6">
-        <h2 class="text-xl font-bold">Need Help?</h2>
-        <p class="mt-2 text-blue-100">Our clinic offers personalized care for [TOPIC].</p>
+        <h2 class="text-xl font-bold">Need Personal Medical Advice?</h2>
+        <p class="mt-2 text-blue-100">Visit Dr. Ajay Agrawal Clinic (Main Market, in front of Kela Devi Temple, Aurangabad, Mathura) for personalized care for [TOPIC].</p>
+        <p class="mt-2 text-xs text-blue-100">Walk-ins welcome · Mon–Sat &amp; Sunday morning hours</p>
         <div class="mt-4 flex flex-wrap gap-3">
-          <a href="tel:+919634274830" class="bg-white text-blue-700 px-5 py-2 rounded-lg font-semibold">Call
+          <a href="tel:+919634274830" class="bg-white text-blue-700 px-5 py-2 rounded-lg font-semibold">📞 Call
             9634274830</a>
-          <a href="https://wa.me/919634274830?text=Hello%20Dr.%20Ajay%20Agrawal,%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener noreferrer" class="bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold">WhatsApp Clinic</a>
+          <a href="https://wa.me/919634274830?text=Hello%20Dr.%20Ajay%20Agrawal,%20I%20read%20your%20blog%20and%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener noreferrer" class="bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold">💬 WhatsApp Clinic</a>
           <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener noreferrer"
-            class="bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold">Get Directions</a>
+            class="bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold">📍 Get Directions</a>
         </div>
       </section>
+
+      <p class="mt-6 text-xs text-gray-500">Medical information reviewed [DISPLAY_DATE]. Educational guide; does not replace an in-person doctor examination.</p>
 
       <hr class="my-10">
 

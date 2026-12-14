@@ -19,8 +19,11 @@ Replace all `[PLACEHOLDER]` values in the template:
 - `[SLUG]`: diabetes-management-tips
 - `[META_DESCRIPTION]`: Practical tips for managing diabetes... (150-160 chars)
 - `[IMAGE_NAME]`: diabetes-management (without .webp)
-- `[YYYY-MM-DD]`: 2025-01-12
-- `[CATEGORY]`: Diabetes Care
+- `[YYYY-MM-DD]`: 2026-12-14
+- `[DISPLAY_DATE]`: 14 Dec 2026
+- `[READ_TIME]`: 8
+- `[CATEGORY]`: Thyroid & Hormones
+- `[FAQ_QUESTION_1]` / `[FAQ_ANSWER_1]`: Synced 1:1 between FAQPage JSON-LD and the visible `<details>` FAQ section
 
 ### Step 3: Add Featured Image
 
@@ -223,18 +226,19 @@ A **topic cluster** of 3 interlinked blogs targeting the high-volume "hair fall"
 
 | # | Title | Slug | Published | Category |
 |---|-------|------|-----------|----------|
-| 1 | Winter Cough in Mathura | `winter-cough-smog-infection-mathura` | 2026-12-11 | Winter Health |
-| 2 | Monsoon Fever Self-Medication Risk | `monsoon-self-medication-danger` | 2026-08-07 | Monsoon Health |
-| 3 | Typhoid Is Back in Mathura | `typhoid-monsoon-mathura-families` | 2026-08-07 | Monsoon Health |
-| 4 | Why Is My Hair Falling Out? 8 Causes | `hairfall-causes-young-adults-india` | 2026-03-01 | Hair Health |
-| 5 | The Hair Fall Diet: What to Eat & Avoid | `hairfall-diet-home-remedies-india` | 2026-03-01 | Hair Health |
-| 6 | Hair Fall: When to See a Doctor? | `hairfall-when-to-see-doctor-treatment` | 2026-03-01 | Hair Health |
-| 7 | 10 Tips to Control Sugar (Diabetes) | `diabetes-sugar-control-tips-home` | 2026-02-25 | Diabetes Care |
-| 8 | Monsoon Diseases Prevention | `monsoon-diseases-prevention-mathura` | 2026-02-25 | Seasonal |
-| 9 | Why You Still Feel Unwell After Normal Tests | `why-you-still-feel-unwell-normal-tests` | 2026-01-12 | Patient Education |
-| 10 | 7 Awkward Medical Questions | `awkward-medical-questions-to-ask-doctor` | 2026-01-12 | Patient Education |
-| 11 | Health Tech Tools for Patients 2026 | `health-tech-tools-for-patients-2026` | 2026-01-12 | Health Tech |
-| 12 | How to Read Blood Test Results | `how-to-read-blood-test-results` | 2026-01-12 | Patient Education |
-| 13 | Preventive Health Checkups | `preventive-health-checkups-annual` | 2025-09-27 | Preventive Care |
-| 14 | Stress Management for Professionals | `stress-management-working-professionals` | 2025-09-27 | Lifestyle |
-| 15 | Adolescent Mental Health | `adolescent-mental-health-early-warning-signs` | 2025-09-27 | Mental Health |
+| 1 | Always Tired, Gaining Weight & Losing Hair? Why Thyroid Hides | `why-thyroid-hides-as-weakness-mathura` | 2026-12-14 | Thyroid & Hormones |
+| 2 | Winter Cough in Mathura | `winter-cough-smog-infection-mathura` | 2026-12-11 | Winter Health |
+| 3 | Monsoon Fever Self-Medication Risk | `monsoon-self-medication-danger` | 2026-08-07 | Monsoon Health |
+| 4 | Typhoid Is Back in Mathura | `typhoid-monsoon-mathura-families` | 2026-08-07 | Monsoon Health |
+| 5 | Why Is My Hair Falling Out? 8 Causes | `hairfall-causes-young-adults-india` | 2026-03-01 | Hair Health |
+| 6 | The Hair Fall Diet: What to Eat & Avoid | `hairfall-diet-home-remedies-india` | 2026-03-01 | Hair Health |
+| 7 | Hair Fall: When to See a Doctor? | `hairfall-when-to-see-doctor-treatment` | 2026-03-01 | Hair Health |
+| 8 | 10 Tips to Control Sugar (Diabetes) | `diabetes-sugar-control-tips-home` | 2026-02-25 | Diabetes Care |
+| 9 | Monsoon Diseases Prevention | `monsoon-diseases-prevention-mathura` | 2026-02-25 | Seasonal |
+| 10 | Why You Still Feel Unwell After Normal Tests | `why-you-still-feel-unwell-normal-tests` | 2026-01-12 | Patient Education |
+| 11 | 7 Awkward Medical Questions | `awkward-medical-questions-to-ask-doctor` | 2026-01-12 | Patient Education |
+| 12 | Health Tech Tools for Patients 2026 | `health-tech-tools-for-patients-2026` | 2026-01-12 | Health Tech |
+| 13 | How to Read Blood Test Results | `how-to-read-blood-test-results` | 2026-01-12 | Patient Education |
+| 14 | Preventive Health Checkups | `preventive-health-checkups-annual` | 2025-09-27 | Preventive Care |
+| 15 | Stress Management for Professionals | `stress-management-working-professionals` | 2025-09-27 | Lifestyle |
+| 16 | Adolescent Mental Health | `adolescent-mental-health-early-warning-signs` | 2025-09-27 | Mental Health |
