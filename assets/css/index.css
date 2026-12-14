@@ -209,3 +209,96 @@ article > figure img, .prose img, .prose picture img {
   max-width: 100% !important;
   object-fit: contain !important;
 }
+
+/* Accessible skip link for keyboard users */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 100;
+  background: #115e59;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus-visible {
+  top: 0.75rem;
+}
+
+/* Shared styles for dedicated service & location landing pages */
+.pt-24 { padding-top: 6rem; }
+.pb-12 { padding-bottom: 3rem; }
+.bg-teal-50 { background-color: #f0fdfa; }
+.bg-primary-800 { background-color: #115e59; }
+.border-teal-100 { border-color: #ccfbf1; }
+.text-amber-800 { color: #92400e; }
+.hover\:bg-white\/20:hover { background-color: rgba(255, 255, 255, 0.2); }
+.space-y-10 > :not(:first-child) { margin-top: 2.5rem; }
+@media (min-width: 640px) {
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.breadcrumb-list { list-style: none; padding: 0; margin: 0; }
+
+.service-prose p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.service-prose ul,
+.service-prose ol {
+  margin-bottom: 1.125rem;
+  padding-left: 1.35rem;
+  color: #374151;
+  line-height: 1.65;
+}
+
+.service-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.callout-teal {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+  border-left: 4px solid #0f766e;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.35rem;
+}
+
+.callout-amber {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border-left: 4px solid #d97706;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.35rem;
+}
+
+.callout-red {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border-left: 4px solid #dc2626;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.35rem;
+}
+
+.prose-link {
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+.prose-link:hover {
+  color: #115e59;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

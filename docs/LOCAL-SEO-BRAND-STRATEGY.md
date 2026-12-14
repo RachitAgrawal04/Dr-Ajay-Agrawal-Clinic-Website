@@ -163,6 +163,12 @@ Separate branded and non-branded search:
 - Semi-branded: "Dr Ajay Agrawal Aurangabad", "Dr Ajay Agrawal Kela Devi Temple"
 - Non-branded: "doctor in Mathura", "diabetes doctor Mathura", "general physician near me"
 
+### GBP UTM Links for GA4 Attribution
+
+- **Website URL:** `https://dr-ajay-agrawal.netlify.app/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
+- **Booking URL:** `https://dr-ajay-agrawal.netlify.app/?utm_source=google&utm_medium=organic&utm_campaign=gbp_booking&book=1`
+- **Product landing pages:** append `?utm_source=google&utm_medium=organic&utm_campaign=gbp_product` (or `&book=1`) to each `/services/.../` URL.
+
 ## 30-Day Action Plan
 
 Week 1:
