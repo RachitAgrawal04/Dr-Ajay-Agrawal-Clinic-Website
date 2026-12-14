@@ -198,8 +198,8 @@ a:not(.hover\:underline) {
 }
 
 /* Fix blog images squishing due to HTML width/height attributes */
-.grid article picture img {
-  height: auto !important; 
+.grid article img {
+  height: auto !important;
   width: 100% !important;
   object-fit: contain !important;
 }
