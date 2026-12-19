@@ -567,6 +567,20 @@
             before a blood test.</p>
         </div>
 
+        <section class="callout-teal my-8" aria-label="Clinic consultation options">
+          <h3 class="text-lg font-bold text-gray-900 mt-0 mb-2">Need help choosing the right blood tests or diet plan?</h3>
+          <p class="text-gray-700 text-sm mb-3">Before starting iron, vitamin, or biotin supplements, consult <strong>Dr. Ajay Agrawal (MD Physician)</strong> in Aurangabad, Mathura for proper <a href="/services/thyroid-doctor-mathura/" class="prose-link">thyroid &amp; TSH testing</a> or a <a href="/services/general-physician-mathura/" class="prose-link">general physician evaluation</a>.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="tel:+919634274830"
+              class="inline-flex items-center justify-center gap-2 bg-primary-700 hover:bg-primary-800 text-white px-4 py-3 rounded-lg font-semibold text-sm transition-colors"><span aria-hidden="true">📞</span> Call 9634274830</a>
+            <a href="https://wa.me/919634274830?text=Hello%20Dr.%20Ajay%20Agrawal,%20I%20read%20your%20hair%20fall%20diet%20guide%20and%20would%20like%20to%20book%20a%20consultation."
+              target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-emerald-700 hover:shadow-lg text-white px-4 py-3 rounded-lg font-semibold text-sm transition-colors"><span aria-hidden="true">💬</span> WhatsApp Clinic</a>
+            <button type="button" data-book-modal="Hair Fall Diet &amp; Blood Test Review"
+              class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-semibold text-sm cursor-pointer transition-colors"><span aria-hidden="true">📅</span> Book Visit</button>
+          </div>
+        </section>
+
         <!-- Section 6: Home Remedies Fact-Check -->
         <h2>Home remedies: doctor's fact-check 🔍</h2>
 
@@ -702,15 +716,24 @@
           and design a nutrition plan tailored to your hair fall pattern.</p>
         <div class="flex flex-wrap gap-3">
           <a href="tel:+919634274830"
-            class="bg-white text-brand-700 px-5 py-2.5 rounded-lg font-semibold hover:shadow-lg transition-all">📞
+            class="inline-flex items-center justify-center gap-2 bg-white text-brand-700 px-5 py-3 rounded-lg font-semibold hover:shadow-lg transition-all"><span aria-hidden="true">📞</span>
             Call 9634274830</a>
           <a href="https://wa.me/919634274830?text=Hello%20Dr.%20Ajay%20Agrawal,%20I%20would%20like%20a%20personalized%20diet%20plan%20for%20hair%20health." target="_blank" rel="noopener noreferrer"
-            class="bg-brand-500 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-brand-400 transition-all">💬
+            class="inline-flex items-center justify-center gap-2 bg-emerald-700 text-white px-5 py-3 rounded-lg font-semibold hover:shadow-lg transition-all"><span aria-hidden="true">💬</span>
             WhatsApp Clinic</a>
+          <button type="button" data-book-modal="Hair Fall Diet &amp; Consultation"
+            class="inline-flex items-center justify-center gap-2 bg-primary-700 hover:bg-primary-800 text-white px-5 py-3 rounded-lg font-semibold cursor-pointer transition-all"><span aria-hidden="true">📅</span>
+            Book Visit</button>
           <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener noreferrer"
-            class="bg-brand-500 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-brand-400 transition-all">📍
+            class="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-5 py-3 rounded-lg font-semibold hover:shadow-lg transition-all"><span aria-hidden="true">📍</span>
             Get Directions</a>
         </div>
+        <p class="text-sm text-blue-100 mt-4 mb-0">
+          Explore clinic care:
+          <a href="/services/general-physician-mathura/" class="text-white font-semibold underline hover:underline">General Physician in Mathura</a>
+          ·
+          <a href="/services/thyroid-doctor-mathura/" class="text-white font-semibold underline hover:underline">Thyroid Doctor in Mathura</a>
+        </p>
       </section>
 
       <hr class="my-10 border-gray-200">
@@ -788,6 +811,59 @@
       <a href="/blog/" class="text-blue-400 hover:underline">Blog</a>
     </div>
   </footer>
+  <!-- Appointment Modal -->
+  <div id="appointment-modal"
+    class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 hidden overflow-y-auto p-4"
+    role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full relative max-h-[90vh] overflow-y-auto">
+      <button type="button" data-modal-close
+        class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 cursor-pointer transition-colors"
+        aria-label="Close appointment dialog">
+        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+      <h2 id="modal-title" class="text-2xl font-bold text-gray-900 mb-6">Request Appointment</h2>
+      <form id="appointment-form">
+        <div class="space-y-4">
+          <div>
+            <label for="apt-name" class="block text-sm font-medium text-gray-700 mb-1">Your Name <span class="text-red-500">*</span></label>
+            <input type="text" id="apt-name" placeholder="Enter your full name" autocomplete="name"
+              class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all" required />
+          </div>
+          <div>
+            <label for="apt-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number <span class="text-red-500">*</span></label>
+            <input type="tel" id="apt-phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 9876543210"
+              class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all" required />
+          </div>
+          <div>
+            <label for="apt-time" class="block text-sm font-medium text-gray-700 mb-1">Preferred Time</label>
+            <select id="apt-time"
+              class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-white">
+              <option value="Morning (9 AM – 2 PM)">Morning (9 AM – 2 PM)</option>
+              <option value="Evening (4 PM – 8 PM)">Evening (4 PM – 8 PM)</option>
+              <option value="Any available slot" selected>Any available slot</option>
+            </select>
+          </div>
+          <div>
+            <label for="apt-concern" class="block text-sm font-medium text-gray-700 mb-1">Your Concern</label>
+            <textarea id="apt-concern" placeholder="Briefly describe your health concern (optional)"
+              class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all resize-none" rows="3"></textarea>
+          </div>
+          <button type="submit" class="w-full btn-accent text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2 cursor-pointer">
+            Send via WhatsApp
+          </button>
+        </div>
+      </form>
+      <div class="mt-4 pt-4 border-t border-gray-100 text-center">
+        <p class="text-gray-500 text-sm mb-2">Prefer calling? That&rsquo;s even faster!</p>
+        <a href="tel:+919634274830" class="inline-flex items-center gap-2 text-primary-600 font-bold text-lg hover:text-primary-700 transition-colors">
+          Call 9634274830
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script src="/assets/js/index.js" defer></script>
 </body>
 

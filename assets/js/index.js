@@ -221,7 +221,7 @@ document.addEventListener('click', function (e) {
   var href = link.getAttribute('href') || '';
   if (href.indexOf('tel:') === 0) {
     trackClinicEvent('call_click', { event_category: 'engagement', event_label: href });
-  } else if (href.indexOf('wa.me/') !== -1) {
+  } else if (href.indexOf('wa.me/') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
     trackClinicEvent('whatsapp_click', { event_category: 'engagement', event_label: link.textContent.trim().slice(0, 60) });
   } else if (href.indexOf('maps.app.goo.gl') !== -1 || href.indexOf('google.com/maps') !== -1) {
     trackClinicEvent('directions_click', { event_category: 'engagement', event_label: href });
