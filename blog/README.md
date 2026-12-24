@@ -48,16 +48,16 @@ Replace all `[PLACEHOLDER]` values in the template:
 Add a card to `blog/index.html`:
 
 ```html
-<article class="bg-white rounded-lg shadow border overflow-hidden">
+<article class="bg-white rounded-xl shadow border overflow-hidden card-hover flex flex-col">
   <a href="/blog/[SLUG].html">
-    <img src="/assets/img/blog/[IMAGE_NAME].webp" alt="[IMAGE_ALT]" class="w-full" />
+    <img src="/assets/img/blog/[IMAGE_NAME].webp" alt="[IMAGE_ALT]" width="1200" height="675" class="w-full" loading="lazy" />
   </a>
-  <div class="p-4">
+  <div class="p-5 flex-1 flex flex-col">
     <a href="/blog/[SLUG].html">
       <h2 class="text-lg font-semibold">[TITLE]</h2>
     </a>
-    <p class="text-sm text-gray-600 mt-1">[EXCERPT]</p>
-    <div class="text-xs text-gray-500 mt-2">By Dr. Ajay Agrawal • [DATE] • [READ_TIME]</div>
+    <p class="text-sm text-gray-600 mt-1 flex-1">[EXCERPT]</p>
+    <div class="text-xs text-gray-500 mt-3">By Dr. Ajay Agrawal • <time datetime="[YYYY-MM-DD]">[DISPLAY_DATE]</time> • [READ_TIME] min read</div>
   </div>
 </article>
 ```
@@ -99,17 +99,19 @@ Add a forced extensionless redirect (`301!`) to `/_redirects` so shared or misty
 
 ---
 
-## Schema Checklist
+## Schema & E-E-A-T Checklist
 
 Each blog post should have:
 
-- [x] `BlogPosting` schema with correct image URL
-- [x] `BreadcrumbList` schema for SERP breadcrumbs
-- [x] `FAQPage` schema (for posts with FAQs — enables rich results)
-- [x] Canonical URL
-- [x] Open Graph & Twitter Card meta tags (`og:image` and `twitter:image` should be `.webp`, not `.svg`/`.png`)
-- [x] GA4 tracking (`G-GCW1S18B87`) + `/assets/js/index.js` (`defer`)
+- [x] `BlogPosting` schema with `datePublished`, `dateModified`, `author` (`jobTitle`, `url`), and `reviewedBy`
+- [x] `BreadcrumbList` schema + `<nav aria-label="Main navigation">` & `<nav aria-label="Breadcrumb">`
+- [x] `FAQPage` schema (synced cleanly when FAQs exist)
+- [x] Published & medically reviewed `<time datetime="YYYY-MM-DD">` elements
+- [x] Zero decorative emojis inside `<h2>` / `<h3>` heading tags
+- [x] Canonical URL + `.webp` `og:image` and `twitter:image` (never `.svg`)
+- [x] CSS/JS `?v=` cache-buster + GA4 tracking (`G-GCW1S18B87`) + `/assets/js/index.js` (`defer`)
 - [x] Favicon pointing to `/assets/img/logo/favicon-48.webp`
+- [x] `.callout-teal` + footer links to `/services/*/` and `/location/*/` hub pages
 
 ---
 
@@ -117,7 +119,7 @@ Each blog post should have:
 
 - Format: WebP preferred (PNG acceptable)
 - Dimensions: 1200×630 (16:9)
-- Max size: 100KB
+- Max size: 150KB
 - Alt text: descriptive, keyword-rich
 - **Branding: Include "Dr. Ajay Agrawal Clinic" on featured images and infographics**
 
@@ -224,23 +226,24 @@ A **topic cluster** of 3 interlinked blogs targeting the high-volume "hair fall"
 
 ---
 
-## Blog Inventory
+## Blog Inventory (17 Published Articles)
 
 | # | Title | Slug | Published | Category |
 |---|-------|------|-----------|----------|
-| 1 | Always Tired, Gaining Weight & Losing Hair? Why Thyroid Hides | `why-thyroid-hides-as-weakness-mathura` | 2026-12-14 | Thyroid & Hormones |
-| 2 | Winter Cough in Mathura | `winter-cough-smog-infection-mathura` | 2026-12-11 | Winter Health |
-| 3 | Monsoon Fever Self-Medication Risk | `monsoon-self-medication-danger` | 2026-08-07 | Monsoon Health |
-| 4 | Typhoid Is Back in Mathura | `typhoid-monsoon-mathura-families` | 2026-08-07 | Monsoon Health |
-| 5 | Why Is My Hair Falling Out? 8 Causes | `hairfall-causes-young-adults-india` | 2026-03-01 | Hair Health |
-| 6 | The Hair Fall Diet: What to Eat & Avoid | `hairfall-diet-home-remedies-india` | 2026-03-01 | Hair Health |
-| 7 | Hair Fall: When to See a Doctor? | `hairfall-when-to-see-doctor-treatment` | 2026-03-01 | Hair Health |
-| 8 | 10 Tips to Control Sugar (Diabetes) | `diabetes-sugar-control-tips-home` | 2026-02-25 | Diabetes Care |
-| 9 | Monsoon Diseases Prevention | `monsoon-diseases-prevention-mathura` | 2026-02-25 | Seasonal |
-| 10 | Why You Still Feel Unwell After Normal Tests | `why-you-still-feel-unwell-normal-tests` | 2026-01-12 | Patient Education |
-| 11 | 7 Awkward Medical Questions | `awkward-medical-questions-to-ask-doctor` | 2026-01-12 | Patient Education |
-| 12 | Health Tech Tools for Patients 2026 | `health-tech-tools-for-patients-2026` | 2026-01-12 | Health Tech |
-| 13 | How to Read Blood Test Results | `how-to-read-blood-test-results` | 2026-01-12 | Patient Education |
-| 14 | Preventive Health Checkups | `preventive-health-checkups-annual` | 2025-09-27 | Preventive Care |
-| 15 | Stress Management for Professionals | `stress-management-working-professionals` | 2025-09-27 | Lifestyle |
-| 16 | Adolescent Mental Health | `adolescent-mental-health-early-warning-signs` | 2025-09-27 | Mental Health |
+| 1 | The One Gift Your Parents Won’t Ask For This Christmas | `christmas-gift-parents-health-mathura` | 2026-12-14 | Family & Preventive Care |
+| 2 | Always Tired, Gaining Weight & Losing Hair? Why Thyroid Hides | `why-thyroid-hides-as-weakness-mathura` | 2026-12-14 | Thyroid & Hormones |
+| 3 | Winter Cough in Mathura: Smog, Infection, or Doctor Visit? | `winter-cough-smog-infection-mathura` | 2026-12-11 | Winter Health |
+| 4 | Monsoon Fever Self-Medication Risk | `monsoon-self-medication-danger` | 2026-08-07 | Monsoon Health |
+| 5 | Typhoid Is Back in Mathura | `typhoid-monsoon-mathura-families` | 2026-08-07 | Monsoon Health |
+| 6 | Why Is My Hair Falling Out? 8 Causes | `hairfall-causes-young-adults-india` | 2026-03-01 | Hair Health |
+| 7 | The Hair Fall Diet: What to Eat & Avoid | `hairfall-diet-home-remedies-india` | 2026-03-01 | Hair Health |
+| 8 | Hair Fall: When Should You See a Doctor? | `hairfall-when-to-see-doctor-treatment` | 2026-03-01 | Hair Health |
+| 9 | 10 Tips to Control Sugar (Diabetes) at Home | `diabetes-sugar-control-tips-home` | 2026-02-25 | Diabetes Care |
+| 10 | Monsoon Diseases Prevention in Mathura | `monsoon-diseases-prevention-mathura` | 2026-02-25 | Seasonal |
+| 11 | Why You Still Feel Unwell After Normal Tests | `why-you-still-feel-unwell-normal-tests` | 2026-01-12 | Patient Education |
+| 12 | 5 Medical Questions You're Too Afraid to Ask | `awkward-medical-questions-to-ask-doctor` | 2026-01-12 | Patient Education |
+| 13 | Health Tech Tools for Patients 2026 | `health-tech-tools-for-patients-2026` | 2026-01-12 | Health Tech |
+| 14 | How to Read Blood Test Results | `how-to-read-blood-test-results` | 2026-01-12 | Patient Education |
+| 15 | Preventive Health Checkups: Annual Checklist | `preventive-health-checkups-annual` | 2025-09-27 | Preventive Care |
+| 16 | Stress Management for Working Professionals | `stress-management-working-professionals` | 2025-09-27 | Lifestyle |
+| 17 | Adolescent Mental Health: Early Warning Signs | `adolescent-mental-health-early-warning-signs` | 2025-09-27 | Mental Health |

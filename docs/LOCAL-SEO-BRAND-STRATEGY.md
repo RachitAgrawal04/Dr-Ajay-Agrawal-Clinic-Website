@@ -55,69 +55,48 @@ Avoid switching between many brand names. Do not use "Agarwal" unless it is inte
 
 ## Review Strategy
 
-Reviews are a major local prominence signal. Ask genuine patients after successful visits, but never offer discounts or rewards for reviews.
+Reviews are a major local prominence signal. Ask genuine patients after successful visits, but never offer discounts or rewards for reviews. Avoid urging patients to copy-paste scripted sentences verbatim, as automated spam filters increasingly flag repetitive wording—encourage patients to write naturally in their own words.
 
-Preferred review prompts:
+Natural details to encourage patients to mention if true:
 
-- "Please mention what you visited for, such as diabetes, BP, fever, thyroid, or general physician consultation."
-- "Please mention Mathura or Aurangabad if it is natural."
-- "Please mention whether the location near Kela Devi Temple was easy to find."
+- What they visited for (such as diabetes, BP, fever, thyroid, cough, or general checkup)
+- Which Mathura locality or area they visited from (such as Aurangabad, Krishna Nagar, Civil Lines, Township, or Vrindavan)
+- Whether the clinic opposite Kela Devi Temple was easy to locate
 
-Good review language often includes:
+Do not fabricate reviews or gate negative feedback. The goal is to help real patients describe real care clearly.
 
-- "MD physician in Mathura"
-- "doctor in Aurangabad Mathura"
-- "diabetes doctor"
-- "BP treatment"
-- "fever treatment"
-- "near Kela Devi Temple"
+## Website Architecture & Hub Status
 
-Do not script fake reviews. The goal is to help real patients describe real care in useful language.
+Dedicated service and location hubs are implemented alongside the city-wide Mathura homepage:
 
-## Website Roadmap
+1. `/` — **City-Wide Core Page:** `Best Doctor & MD Physician in Mathura` (includes `#areas-served` Mathura & Brij locality reach and physician consultation scope)
+2. `/services/general-physician-mathura/` — `Internal Medicine & Health Checkups Mathura` (differentiated from `/` to avoid cannibalization; includes age-wise screening matrix, symptom workup table, and patient checklist)
+3. `/services/diabetes-doctor-mathura/` — WHO/ICMR glycemic target table, complication screening schedule, UP diet guidance & 15–15 hypoglycemia action
+4. `/services/bp-hypertension-doctor-mathura/` — BP reference classification, seasonal Mathura winter/summer adjustments & home cuff protocol
+5. `/services/thyroid-doctor-mathura/` — TSH/FT4 pattern table, levothyroxine morning absorption rules & normal-TSH fatigue checks
+6. `/services/fever-infection-doctor-mathura/` — Seasonal fever differential & accurate test-day timing (`NS1` vs `Blood Culture` vs `Widal`), home SpO2 triage & antibiotic stewardship
+7. `/location/doctor-aurangabad-mathura/` — Clinic photo gallery, official clinic directory table, seasonal OPD schedule, and neighborhood transit matrix across Mathura District
 
-Create focused service pages instead of relying only on the homepage:
+All 6 sub-pages include:
 
-1. `/services/general-physician-mathura/`
-2. `/services/diabetes-doctor-mathura/`
-3. `/services/bp-hypertension-doctor-mathura/`
-4. `/services/thyroid-doctor-mathura/`
-5. `/services/fever-infection-doctor-mathura/`
-6. `/location/doctor-aurangabad-mathura/`
+- One clear `<h1>`, institutional `.gov-panel` overview, clinical reference tables, WebP visual figure, Hindi summary, synced `FAQPage` schema + `<details>` FAQs, `MedicalClinic` + `BreadcrumbList` JSON-LD, and internal links to related blogs and sibling services
 
-Each page should include:
+## Content Strategy
 
-- one clear H1
-- clinic name, address, phone, hours
-- symptoms/conditions treated
-- when to visit a doctor
-- what to bring
-- FAQ section
-- internal links to related blogs
-- LocalBusiness or MedicalClinic schema where appropriate
+Focus new posts strictly on **Mathura & Brij Internal Medicine / General Physician** patient questions rather than generic pan-India topics that pit a local clinic against national aggregators:
 
-## Content Plan
+- Seasonal infections (monsoon dengue/typhoid/malaria, winter smog cough)
+- Chronic care realities in UP households (diabetes diet timing, thyroid chai timing, seasonal BP shifts)
+- Clinical report literacy (how physicians interpret TSH, CBC, Widal, HbA1c, KFT/LFT)
+- Pre-visit preparation and antibiotic/painkiller safety
 
-Publish content that matches Mathura patient searches, not generic health encyclopedia topics.
+Every article includes:
 
-High-priority posts:
-
-- Best general physician in Mathura: what to check before choosing
-- Diabetes doctor in Mathura: when sugar needs medical attention
-- BP high at home: when to call a doctor in Mathura
-- Fever in Mathura: dengue, malaria, typhoid warning signs
-- Thyroid symptoms women should not ignore
-- Doctor near Kela Devi Temple Aurangabad Mathura: clinic location guide
-- Annual health checkup in Mathura: age-wise checklist
-
-Every article should include:
-
-- doctor author byline
-- short Hindi summary
+- Doctor author byline + `"Medically reviewed"` timestamp (`<time datetime="YYYY-MM-DD">`)
+- Short Hindi summary
 - Mathura-specific context
-- practical next steps
-- call and direction CTA
-- links to relevant service pages
+- Clear `.callout-teal` links into relevant `/services/*/` and `/location/*/` hubs
+- Call (`tel:+919634274830`) and direction CTA (`place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs`)
 
 ## Citations and Off-Site Presence
 
@@ -169,30 +148,18 @@ Separate branded and non-branded search:
 - **Booking URL:** `https://dr-ajay-agrawal.netlify.app/?utm_source=google&utm_medium=organic&utm_campaign=gbp_booking&book=1`
 - **Product landing pages:** append `?utm_source=google&utm_medium=organic&utm_campaign=gbp_product` (or `&book=1`) to each `/services/.../` URL.
 
-## 30-Day Action Plan
+## Implementation Checklist (In-Repo vs Off-Site)
 
-Week 1:
+Completed in Repository:
 
-- Fix Search Console sitemap submission.
-- Confirm GBP name, categories, phone, address, hours, website.
-- Upload 10 high-quality GBP photos.
-- Start replying to old reviews.
+- Root XML sitemap (`sitemap.xml`) covering all 25 URLs (`/` + 5 `/services/*/` + `/location/doctor-aurangabad-mathura/` + `/blog/` + 17 posts) with current `<lastmod>` dates
+- Forced `301!` canonical redirects (`_redirects`), 1-hour HTML revalidation (`_headers`), and `noindex` isolation on `/review/`
+- Differentiated homepage vs `/services/general-physician-mathura/`, city-wide `#areas-served` Mathura/Brij coverage, MD entity disambiguation vs Civil Lines specialties, `place_id` Google Maps embeds, authentic clinic photos, institutional reference tables, and internal blog → service links
 
-Week 2:
+Remaining High-Impact Off-Site Priorities (Manual Owner Actions):
 
-- Create `/location/doctor-aurangabad-mathura/`.
-- Create `/services/general-physician-mathura/`.
-- Add both pages to sitemap.
-
-Week 3:
-
-- Create diabetes and BP service pages.
-- Publish one Mathura-specific blog post.
-- Add internal links from homepage and blog index.
-
-Week 4:
-
-- Create 5-10 consistent citations.
-- Ask recent genuine patients for reviews.
-- Review Search Console query movement and refine page titles.
+- **Custom domain migration:** Move from `.netlify.app` to a dedicated `.in` or `.com` domain for medical YMYL trust (keep `301!` redirects from Netlify subdomain)
+- **UP Medical Council / NMC Registration No. & Medical College:** Once confirmed from Dr. Agrawal's certificate, add them visibly in `#about` and `Physician` JSON-LD (`hasCredential`) in `index.html`
+- **Google Search Console:** Verify Netlify **Pretty URLs** is OFF, and manually run **URL Inspection → Request Indexing** for the 6 `/services/*/` and `/location/*/` URLs
+- **Practo & Citation Consistency:** Create and verify a Practo profile linking back to the clinic website, update GBP experience (`22 years` → `26+ years`), align Justdial Sunday hours (`9:00 am - 12:00 pm` → clinic hours), and add the website URL across Justdial and Medisage
 

@@ -1,94 +1,90 @@
 # Architecture Guide
 
-This repository is a static website with modular front-end assets and section-based content.
+This repository is a static multi-page medical website with shared CSS/JS modules, condition-specific service hubs, a clinic location directory, and a structured blog archive.
 
 ## Goals
 
-- Keep pages easy to edit as content grows
-- Separate content (HTML) from behavior (JS) and styles (CSS)
-- Keep folder names predictable and topic-based
+- Keep pages easy to edit as content grows with zero build pipeline
+- Separate semantic HTML from shared presentation (`assets/css/`) and interactive scripts (`assets/js/`)
+- Enforce clear URL hierarchy, canonical redirects, and entity signals across homepage, service hubs, location guide, and blogs
 
 ## Current Structure
 
 ```text
 .
-├── _headers                         # Netlify response headers and cache rules
-├── _redirects                       # Netlify canonical redirects and private-doc blocks
-├── robots.txt                       # Crawl allow rules and sitemap pointer
-├── sitemap.xml                      # Main XML sitemap for homepage and blog posts
+├── _headers                         # Netlify response headers, cache rules & review X-Robots-Tag
+├── _redirects                       # Forced 301! canonical redirects and 404! internal blocks
+├── robots.txt                       # Crawl allow rules, internal Disallow paths & sitemap pointer
+├── sitemap.xml                      # XML sitemap covering 25 canonical URLs
 ├── 404.html                         # Custom static 404 page
 ├── google5c5b252759a6a7f1.html      # Google Search Console verification
-├── index.html
+├── optimize.py                      # PNG-to-WebP conversion utility
+├── index.html                       # Mathura & Brij city-wide homepage
 ├── README.md
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── EDITING-GUIDE.md
 │   └── LOCAL-SEO-BRAND-STRATEGY.md
+├── services/                        # Condition-specific landing pages
+│   ├── bp-hypertension-doctor-mathura/index.html
+│   ├── diabetes-doctor-mathura/index.html
+│   ├── fever-infection-doctor-mathura/index.html
+│   ├── general-physician-mathura/index.html
+│   └── thyroid-doctor-mathura/index.html
+├── location/
+│   └── doctor-aurangabad-mathura/index.html
 ├── assets/
 │   ├── css/
-│   │   ├── tailwind-all.css        # Local Tailwind utilities for all pages
-│   │   └── index.css               # Shared custom styles and focus rules
+│   │   ├── tailwind-all.css        # Local pre-compiled Tailwind CSS subset
+│   │   └── index.css               # Shared site styles (nav, tables, figures, modal, focus rules)
 │   ├── js/
-│   │   └── index.js                # Homepage interactions and GA4 conversion tracking
+│   │   └── index.js                # Shared single-DOM nav, modal confirmation & GA4/UTM tracking
 │   ├── img/
-│   │   ├── home/                   # Homepage-specific images
-│   │   ├── blog/                   # Blog thumbnails and post images
-│   │   ├── logo/                   # Brand assets & favicon-48.webp
-│   │   └── reviews/                # Raw review screenshots (archive/reference)
+│   │   ├── home/                   # Hero & actual clinic photos (waiting area, checkup, cabin)
+│   │   ├── services/               # 800x800 WebP consultation images embedded on service pages
+│   │   ├── gbp/                    # Source JPEG images for Google Business Profile uploads
+│   │   ├── blog/                   # Blog featured images & infographics
+│   │   ├── logo/                   # Brand assets, clinic OG banner & favicon-48.webp
+│   │   └── reviews/                # Raw review screenshots (blocked from public access)
 │   └── downloads/
 │       └── normal-tests-checklist.pdf
 ├── blog/
-│   ├── index.html
+│   ├── index.html                   # Blog hub with Service Guides grid & 17 article cards
 │   ├── TEMPLATE.html
-│   └── *.html
-└── review/
+│   ├── README.md
+│   └── *.html                       # 17 doctor-reviewed articles
+└── review/                          # noindex patient review helper (isolated from Search)
     ├── index.html
     ├── app.js
     └── README.md
 ```
 
-## Homepage Asset Boundaries
+## Shared Front-End Boundaries
 
-- `index.html`
-  - page sections, semantic markup, SEO metadata, schema
-  - references `/assets/css/tailwind-all.css`, `/assets/css/index.css`, and `/assets/js/index.js`
-- `assets/css/index.css`
-  - reusable utility classes (`.btn-primary`, `.gradient-bg`, FAQ animation classes)
-- `assets/js/index.js`
-  - modal logic, WhatsApp appointment submission, tel-click analytics
+- **Core Pages (`index.html`, `services/*/`, `location/*/`)**
+  - Semantic HTML (`<a href="#main-content" class="skip-link">`, single `<nav aria-label="Main navigation">` `#site-nav-menu`, structured `MedicalClinic` / `Physician` / `BreadcrumbList` / `FAQPage` JSON-LD)
+  - Include `/assets/css/tailwind-all.css?v=20261224`, `/assets/css/index.css?v=20261224`, and `/assets/js/index.js?v=20261224` (`defer`)
+- **`assets/css/index.css`**
+  - Brand tokens & buttons (`.gradient-bg`, `.btn-primary`, `.btn-accent`)
+  - Accessible navigation & helpers (`.skip-link`, `.visually-hidden`, `.site-nav-list` transitioning from hamburger to horizontal inline at `1024px`)
+  - Institutional clinical layout patterns (`.gov-panel`, `.gov-table-wrap`, `.gov-table`, `.gov-table-compact`, `.clinical-figure`, `.clinical-gallery-3`, `.service-prose`, `.callout-teal`, `.callout-amber`, `.callout-red`, `a.prose-link`)
+  - Appointment confirmation & error states (`.apt-error-banner`, `.apt-confirm-box`, `.apt-btn-whatsapp`, `.apt-btn-secondary`)
+- **`assets/js/index.js`**
+  - Event delegation (`[data-book-modal]`, `[data-modal-close]`, `[data-mobile-menu-toggle]`, `[data-mobile-menu-close]`) plus global `openModal`, `closeModal`, `submitAppointment`, `toggleMobileMenu`, `closeMobileMenu`
+  - Inline modal validation and post-submit desktop/mobile confirmation card (WhatsApp link + direct `tel:+919634274830` fallback + Clipboard copy with legacy `<textarea>` fallback)
+  - UTM capture (`sessionStorage`) & GA4 conversion events (`appointment_modal_open`, `appointment_submit`, `call_click`, `whatsapp_click`, `directions_click`)
+
+## Important Tailwind CSS Constraint
+
+`/assets/css/tailwind-all.css` is a static pre-compiled file (no Node/Tailwind CLI build step runs on Netlify). Before using any new utility class in HTML, verify that it exists in `assets/css/tailwind-all.css` or define the class explicitly in `assets/css/index.css`.
 
 ## SEO and Deployment Boundaries
 
-- `robots.txt`
-  - allows crawl access and points crawlers to `https://dr-ajay-agrawal.netlify.app/sitemap.xml`
-- `sitemap.xml`
-  - lists homepage, blog index, and canonical blog post URLs
-  - must stay valid XML; do not submit individual blog pages as sitemaps in Search Console
-- `_headers`
-  - controls Netlify cache/security headers
-  - gives `/sitemap.xml` an explicit `application/xml` content type
-- `_redirects`
-  - redirects extensionless blog URLs to canonical `.html` URLs
-- `docs/LOCAL-SEO-BRAND-STRATEGY.md`
-  - operating plan for Google Business Profile, reviews, citations, service pages, and local brand identity
-
-## Editing Rules
-
-1. Put new reusable homepage styles in `assets/css/index.css` (not inline in `index.html`).
-2. Put homepage JS behavior in `assets/js/index.js`.
-3. Keep image assets in topic folders (`img/home`, `img/blog`, etc.).
-4. Use lowercase kebab-case names for new files.
-5. Prefer extending existing classes/components before creating new ad-hoc patterns.
-6. Keep the public brand identity consistent: `Dr. Ajay Agrawal Clinic, Aurangabad, Mathura`.
-7. When changing URLs, update `sitemap.xml`, `_redirects`, internal links, and canonical tags together.
+- `robots.txt`: Allows public crawling, points to `https://dr-ajay-agrawal.netlify.app/sitemap.xml`, and disallows `/docs/`, `/blog/TEMPLATE.html`, `/review/app.js`, and `/assets/img/reviews/`. `/review/` is intentionally NOT disallowed so crawlers read `<meta name="robots" content="noindex, nofollow">` and HTTP `X-Robots-Tag`.
+- `sitemap.xml`: Lists all 25 canonical public URLs (homepage, 5 service pages, Aurangabad location page, blog index, and 17 blog articles).
+- `_headers`: Serves `Cache-Control: public, max-age=3600, must-revalidate` for HTML/CSS/JS/XML/robots, `max-age=31536000, immutable` for `.webp` and `/assets/img/*`, and `X-Robots-Tag: noindex, nofollow` + `no-cache` on `/review/*`.
+- `_redirects`: Enforces `https://www` → apex `301!`, forced `301!` redirects from extensionless blog URLs to canonical `.html` (required because Netlify Pretty URLs is OFF), legacy favicon consolidation, and `404!` blocks for `/docs/*`, `/Google%20Analytics%20Insights/*`, markdown files, `/*.py`, and `/assets/img/reviews/*`.
 
 ## Scaling Guidance
 
-If `index.html` grows too much, split by page before introducing a build system:
-
-- `about/index.html`
-- `services/index.html`
-- `contact/index.html`
-- `location/doctor-aurangabad-mathura/index.html`
-
-At that stage, move shared layout chunks (header/footer) to a static include workflow (e.g., Eleventy) while preserving SEO-friendly output.
+Core service and location hubs (`services/*/`, `location/doctor-aurangabad-mathura/`) are already split out cleanly. Before adding significantly more sections or pages in the future, consider extracting repeated headers/footers/modals into a minimal static include generator (such as Eleventy or a small Python partial compiler) while keeping static HTML/CSS/JS output intact.

@@ -93,7 +93,7 @@ Reviews live in the `SEED_REVIEWS` array in `app.js` but must be pushed to Fires
    ```
 3. Open `/review/` in browser → DevTools Console → run:
    ```js
-   await _seedDatabase()        // writes all 100 reviews
+   await _seedDatabase()        // writes all 200 seed reviews
    ```
 4. Switch back to **production rules** (see below)
 
@@ -159,7 +159,7 @@ All commands are available in the browser DevTools console at `/review/` (when e
 
 | Command | Purpose | Needs temp rules? |
 |---------|---------|-------------------|
-| `await _seedDatabase()` | Seed/overwrite all 100 reviews | ✅ Yes (create) |
+| `await _seedDatabase()` | Seed/overwrite all 200 reviews | ✅ Yes (create) |
 | `await _seedMissingReviews()` | Add only new review IDs | ✅ Yes (create) |
 | `await _reviewStats()` | View total/available/cooldown counts | ❌ No |
 | `await _resetReview('rev_005')` | Reset one review's cooldown | ❌ No |
@@ -204,9 +204,14 @@ Yes — ad blockers and privacy extensions can block Firestore network calls (`E
 
 ---
 
+## Search Isolation & Review Quality Note
+
+- `/review/` is intentionally excluded from search indexing via `<meta name="robots" content="noindex, nofollow">` in `review/index.html`, HTTP `X-Robots-Tag: noindex, nofollow` + `Cache-Control: no-cache, must-revalidate` in `_headers`, and `Disallow: /review/app.js` in `robots.txt`.
+- **Google Maps filter caution:** Repeated copy-paste templates risk triggering Google Business Profile automated spam/fake-engagement filters. Use templates only as optional inspiration and encourage genuine patients to write in their own words.
+
 ## Tech Stack
 
-- **Frontend**: Vanilla JS + Tailwind CSS (CDN)
+- **Frontend**: Vanilla JS + local compiled Tailwind CSS (`/assets/css/tailwind-all.css`) + `/assets/css/index.css`
 - **Backend**: Firebase Firestore (client SDK, compat v10)
-- **Hosting**: Netlify (static files)
+- **Hosting**: Netlify (static files + `_headers` `noindex` isolation)
 - **No server needed** — all logic runs in the browser

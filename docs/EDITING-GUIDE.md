@@ -1,63 +1,56 @@
 # Editing Guide
 
-Practical checklist for safe content and UI updates.
+Practical checklist for safe content, SEO, and UI updates across `index.html`, `/services/*/`, `/location/*/`, `/blog/`, and `/review/`.
 
 ## Before Editing
 
-- Confirm whether change is homepage (`index.html`) or blog/review pages
-- Reuse existing color tokens (`primary-*`, `accent-*`) and utility classes
-- Keep medical claims factual and patient-friendly
-- Preserve the core local identity: `Dr. Ajay Agrawal Clinic, Aurangabad, Mathura, near Kela Devi Temple`
+- Confirm whether the change belongs on `index.html`, a `/services/*/` or `/location/*/` hub, `/blog/`, or `/review/`
+- Verify any Tailwind utility class exists in `/assets/css/tailwind-all.css` before using it (no Tailwind JIT compiler runs on deploy); otherwise add styles to `/assets/css/index.css`
+- Keep medical claims factual, guideline-aligned, and conservative (never fabricate registration numbers, college names, or unverified clinic equipment)
+- Preserve the core entity identity: `Dr. Ajay Agrawal Clinic, Main Market, in front of Kela Devi Temple, Aurangabad, Mathura 281006`, phone `+91 9634274830`
 
-## Homepage Changes
+## Core Page & Service Hub Changes
 
-### Content
+### Content & Semantics
 
-- Update section copy directly in `index.html`
-- Keep headings short and clear
-- Maintain Hindi copy quality when editing bilingual sections
-- Keep the homepage, schema, meta title, and visible hero copy aligned around the same clinic identity
+- Keep exactly one `<h1>` per page, with `<h2>`/`<h3>` tags free of decorative emojis (place any icon outside heading tags inside `<span aria-hidden="true">`)
+- Use `.gov-table-wrap` (`tabindex="0"`, `role="region"`, `aria-labelledby`), `.gov-table` / `.gov-table-compact`, `<caption>`, and `scope="col"`/`"row"` on `<th>` for clinical tables
+- Match image `width` and `height` HTML attributes to actual `.webp` pixel dimensions
+- Preserve consistent winter (`Mon–Sat 9–2 & 4–6 PM · Sun 9–2 PM`) and summer (`Mon–Sat 9–2 & 5–8 PM · Sun 9–1 PM`) OPD timings
+- Keep Google Maps external links using `place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs`, keep `<iframe>` embeds querying the verified full clinic address (`Dr. Ajay Agrawal Clinic, Main Market, Aurangabad, Mathura, Uttar Pradesh 281006` + `z=16&output=embed`, since legacy keyless `output=embed` does not geocode raw `place_id:`), and keep `tel:+919634274830` links standardized
 
-### Styles
+### Styles & Cache-Busting
 
-- Edit `assets/css/index.css`
-- Avoid inline style blocks in `index.html`
-- Test mobile spacing for sections you changed
+- Edit shared custom styles in `assets/css/index.css` (do not re-introduce inline style overrides on `index.html`, `/services/*/`, or `/location/*/`)
+- Keep `.prose-link` written as `a.prose-link` cleanly after `a:not(.hover\:underline)` so inline underlines are preserved
+- When updating `assets/css/index.css` or `assets/js/index.js`, bump `?v=YYYYMMDD` query strings across all HTML templates so cached visitors fetch the latest file within 1 hour
 
 ### Behavior
 
-- Edit `assets/js/index.js`
-- Keep `openModal`, `closeModal`, and `submitAppointment` globally available because HTML uses inline handlers
+- Edit shared interactive behavior in `assets/js/index.js`
+- Keep `openModal`, `closeModal`, `submitAppointment`, `toggleMobileMenu`, and `closeMobileMenu` working alongside declarative `data-book-modal`, `data-modal-close`, `data-mobile-menu-toggle`, and `data-mobile-menu-close` hooks
+- Keep `#site-nav-menu` as a single semantic `<nav aria-label="Main navigation">` (do not duplicate desktop and mobile nav link lists in the DOM)
 
 ## Blog Changes
 
 - Follow `blog/README.md`
-- Use realistic, consistent thumbnail style
-- Keep canonical, OG/Twitter, and JSON-LD updated per post
-- Add new canonical blog URLs to `sitemap.xml`
-- Add extensionless-to-`.html` redirects in `_redirects` when new blog posts are published
+- Use `.webp` featured images for `og:image` and `twitter:image` (avoid `.svg` social preview cards)
+- Wrap published and medically reviewed dates in `<time datetime="YYYY-MM-DD">` and link every article to relevant `/services/*/` or `/location/*/` pages
+- Add new canonical blog URLs to `sitemap.xml` and add forced `301!` extensionless redirects in `_redirects`
 
 ## SEO / Deployment Files
 
-- `sitemap.xml`: update when adding/removing public pages; validate it as XML before deploy
-- `robots.txt`: keep pointing to the root sitemap
-- `_headers`: update only for intentional cache/security/content-type changes
-- `_redirects`: keep canonical redirects here, especially for blog URLs
+- `sitemap.xml`: update `<lastmod>` when pages are meaningfully updated; validate XML before deploy
+- `robots.txt`: keep pointing to `https://dr-ajay-agrawal.netlify.app/sitemap.xml`; do not disallow `/review/` so crawlers can observe its `noindex` meta and header directives (disallow `/review/app.js` and `/docs/` instead)
+- `_headers`: maintain `max-age=3600, must-revalidate` on HTML/CSS/JS, `immutable` on images, and `X-Robots-Tag: noindex, nofollow` on `/review/*`
+- `_redirects`: always use forced `301!` for blog extensionless → `.html` redirects (`404!` for non-public docs/scripts)
 - Search Console: submit only `https://dr-ajay-agrawal.netlify.app/sitemap.xml`, not individual blog pages
-
-## Local SEO Changes
-
-- Follow `docs/LOCAL-SEO-BRAND-STRATEGY.md` before changing clinic positioning
-- Keep name, address, phone, hours, and Google Maps links consistent across homepage, schema, GBP, and citations
-- Prefer specific Mathura/Aurangabad service pages over keyword stuffing the homepage
 
 ## Quality Checklist
 
-- [ ] No broken links (`tel:`, blog URLs, map links)
-- [ ] All changed images load correctly
-- [ ] FAQ accordion and modal still work
-- [ ] Hero and CTA remain prominent on mobile
-- [ ] Schema still describes the same clinic, doctor, address, phone, and map place
-- [ ] Sitemap parses as XML
-- [ ] New public URLs are in sitemap and redirects are updated where needed
-- [ ] No new diagnostics in `index.html`, `assets/css/index.css`, `assets/js/index.js`
+- [ ] No broken local assets, image dimensions, `#fragment` links, or `tel:+919634274830` links
+- [ ] All `<script type="application/ld+json">` blocks parse as valid JSON and match visible FAQs/addresses/hours
+- [ ] Accessible `<nav aria-label="...">` landmarks and keyboard focus states work cleanly
+- [ ] Modal validates inline, preserves WhatsApp + Call fallback confirmation, and closes via button/Escape/backdrop
+- [ ] Hero, nav, gallery, and `.gov-table-wrap` layouts work cleanly on mobile (`390px`), tablet (`768px`), and desktop (`1280px+`)
+- [ ] `sitemap.xml` parses as XML with updated `<lastmod>` dates and `301!` rules in `_redirects`
