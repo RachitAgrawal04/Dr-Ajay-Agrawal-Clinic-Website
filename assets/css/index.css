@@ -54,7 +54,7 @@ header:not(.fixed) nav>* {
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.8);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -218,7 +218,10 @@ header:not(.fixed) nav>* {
 /* Chrome / Extension Overrides Reset */
 button,
 input[type="button"],
-input[type="submit"],
+input[type="submit"] {
+  outline: none;
+}
+
 .btn-primary,
 .btn-accent {
   outline: none;
@@ -497,6 +500,8 @@ article>figure img,
 
 a.prose-link,
 .prose-link,
+a.inline-link,
+.inline-link,
 a.underline,
 .underline {
   text-decoration: underline !important;
@@ -679,6 +684,92 @@ a.prose-link:hover,
   border-top: 3px solid #115e59;
   border-radius: 0.75rem;
   background: #ffffff;
+}
+
+/* Appointment modal inline validation & confirmation state */
+.apt-error-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.apt-confirm-box {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 0.875rem;
+  padding: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.apt-confirm-badge {
+  display: inline-block;
+  background: #115e59;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  margin-bottom: 0.625rem;
+}
+
+.apt-confirm-summary {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin: 0.875rem 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #1e293b;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.apt-btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.apt-btn-whatsapp:hover {
+  background: #166534;
+}
+
+.apt-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #1f2937;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.apt-btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #9ca3af;
 }
 
 @media (prefers-reduced-motion: reduce) {
