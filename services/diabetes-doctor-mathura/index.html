@@ -46,9 +46,11 @@
   <link rel="icon" type="image/webp" href="/assets/img/logo/favicon-48.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261214" />
-  <link rel="stylesheet" href="/assets/css/index.css?v=20261214" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261224" />
+  <link rel="stylesheet" href="/assets/css/index.css?v=20261224" />
 
   <!-- Structured Data: MedicalClinic -->
   <script type="application/ld+json">
@@ -61,7 +63,18 @@
     "image": "https://dr-ajay-agrawal.netlify.app/assets/img/home/hero-clinic.webp",
     "telephone": "+91-9634274830",
     "medicalSpecialty": ["GeneralPractice", "InternalMedicine"],
-    "priceRange": "₹₹",
+    "priceRange": "₹",
+    "disambiguatingDescription": "MD General Physician clinic in Aurangabad, Mathura specializing in diabetes, HbA1c control, and metabolic care.",
+    "areaServed": [
+      { "@type": "City", "name": "Mathura" },
+      { "@type": "Place", "name": "Krishna Nagar, Mathura" },
+      { "@type": "Place", "name": "Civil Lines, Mathura" },
+      { "@type": "Place", "name": "Dampier Nagar, Mathura" },
+      { "@type": "Place", "name": "Refinery Nagar, Mathura" },
+      { "@type": "Place", "name": "Township, Mathura" },
+      { "@type": "Place", "name": "Aurangabad, Mathura" },
+      { "@type": "City", "name": "Vrindavan" }
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
@@ -71,7 +84,8 @@
       "addressCountry": "IN"
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 27.4428, "longitude": 77.7048 },
-    "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs"
+    "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs",
+    "founder": { "@id": "https://dr-ajay-agrawal.netlify.app/#physician" }
   }
   </script>
 
@@ -82,7 +96,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dr-ajay-agrawal.netlify.app/" },
-      { "@type": "ListItem", "position": 2, "name": "General Physician", "item": "https://dr-ajay-agrawal.netlify.app/services/general-physician-mathura/" },
+      { "@type": "ListItem", "position": 2, "name": "Internal Medicine", "item": "https://dr-ajay-agrawal.netlify.app/services/general-physician-mathura/" },
       { "@type": "ListItem", "position": 3, "name": "Diabetes Doctor in Mathura" }
     ]
   }
@@ -139,7 +153,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between relative">
       <a href="/" class="flex items-center gap-2 group" aria-label="Go to homepage">
         <img src="/assets/img/logo/logo-80.webp" alt="Dr Ajay Agrawal Clinic logo"
           class="h-10 w-10 rounded-lg shadow-sm group-hover:scale-105 transition-transform" width="40" height="40" />
@@ -149,12 +163,21 @@
         </div>
       </a>
 
-      <nav class="hidden md:!flex items-center gap-6 text-sm font-medium text-gray-600" aria-label="Primary">
-        <a href="/" class="hover:text-primary-600 transition-colors">Home</a>
-        <a href="/services/general-physician-mathura/" class="hover:text-primary-600 transition-colors">General Physician</a>
-        <a href="/location/doctor-aurangabad-mathura/" class="hover:text-primary-600 transition-colors">Location</a>
-        <a href="/blog/" class="hover:text-primary-600 transition-colors">Blog</a>
-        <a href="/#contact" class="hover:text-primary-600 transition-colors">Contact</a>
+      <nav aria-label="Main navigation">
+        <ul id="site-nav-menu" class="site-nav-list">
+          <li><a href="/" data-mobile-menu-close>Home</a></li>
+          <li><a href="/services/general-physician-mathura/" data-mobile-menu-close>Internal Medicine</a></li>
+          <li><a href="/services/fever-infection-doctor-mathura/" data-mobile-menu-close>Fever Care</a></li>
+          <li><a href="/location/doctor-aurangabad-mathura/" data-mobile-menu-close>Location</a></li>
+          <li><a href="/blog/" data-mobile-menu-close>Blog</a></li>
+          <li><a href="/#contact" data-mobile-menu-close>Contact</a></li>
+          <li class="site-nav-mobile-cta">
+            <button type="button" data-book-modal="Diabetes / blood sugar consultation" data-mobile-menu-close
+              class="w-full btn-accent text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+              Book Diabetes Checkup
+            </button>
+          </li>
+        </ul>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -172,8 +195,8 @@
           Book
         </button>
         <button id="mobile-menu-btn" type="button" data-mobile-menu-toggle
-          class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open menu"
-          aria-expanded="false" aria-controls="mobile-menu">
+          class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="site-nav-menu">
           <svg id="hamburger-icon" class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -182,21 +205,6 @@
           </svg>
         </button>
       </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
-      <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1" aria-label="Mobile">
-        <a href="/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">Home</a>
-        <a href="/services/general-physician-mathura/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">General Physician</a>
-        <a href="/location/doctor-aurangabad-mathura/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">Aurangabad Clinic Guide</a>
-        <a href="/blog/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">Health Blog</a>
-        <div class="pt-2 pb-1 border-t border-gray-100">
-          <button type="button" data-book-modal="Diabetes / blood sugar consultation" data-mobile-menu-close
-            class="w-full btn-accent text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
-            Book Diabetes Checkup
-          </button>
-        </div>
-      </nav>
     </div>
   </header>
 
@@ -230,10 +238,10 @@
             Call 9634274830
           </a>
           <button type="button" data-book-modal="Diabetes / blood sugar consultation"
-            class="inline-flex items-center justify-center gap-2 bg-accent-500 text-white px-6 py-3 rounded-xl font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
+            class="btn-accent inline-flex items-center justify-center gap-2 text-white px-6 py-3 rounded-xl font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all cursor-pointer">
             Book Diabetes Visit
           </button>
-          <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener"
+          <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/30 text-white px-6 py-3 rounded-xl font-semibold hover:bg-white/20 transition-colors">
             Clinic Directions
           </a>
@@ -260,6 +268,48 @@
 
     <section class="py-12">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+        <!-- Institutional Diabetes Care Overview + Visual -->
+        <div class="gov-panel p-6 sm:p-8 shadow-sm">
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="service-prose">
+              <p class="text-xs font-bold uppercase tracking-wider text-primary-700 mb-1">Clinical Protocol • Metabolic &amp; Glycemic Care</p>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Evidence-Based Blood Sugar Management</h2>
+              <p class="text-sm mb-4">
+                Effective diabetes care goes beyond lowering a single fasting glucose number. At Dr. Ajay Agrawal Clinic, treatment is structured around 3-month HbA1c trends, avoiding dangerous low-sugar episodes, protecting kidneys and nerves, and respecting daily UP household meal timings.
+              </p>
+              <div tabindex="0" role="region" aria-label="Diabetes OPD summary" class="gov-table-wrap">
+                <table class="gov-table gov-table-compact">
+                  <caption class="visually-hidden">Diabetes clinic overview summary</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Physician</th>
+                      <td>Dr. Ajay Agrawal, M.D. (General Medicine, 26+ yrs)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Conditions Managed</th>
+                      <td>Prediabetes, Type 2 Diabetes, Diabetic Neuropathy risk, Diabetes + High BP/Lipids</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Reference Standard</th>
+                      <td>WHO / ICMR-INDIAB &amp; RSSDI glycemic targets individualized by age</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Recommended Prep</th>
+                      <td>Bring last HbA1c, KFT/lipid sheet, and 3–5 day home glucometer diary</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <figure class="clinical-figure">
+              <img src="/assets/img/services/diabetes-hba1c-consultation.webp"
+                alt="Blood glucose meter, diagnostic strip packet, and patient review desk at Dr. Ajay Agrawal Clinic, Mathura"
+                width="800" height="800" loading="eager" />
+              <figcaption>Structured Glycemic Review — pairing home glucometer diaries with HbA1c and kidney protection screening in Aurangabad, Mathura.</figcaption>
+            </figure>
+          </div>
+        </div>
+
         <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 service-prose">
           <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">How Diabetes Care Is Structured at Our Clinic</h2>
           <p>
@@ -284,6 +334,131 @@
                 <li>Periodic screening for kidney function, lipids, BP &amp; thyroid</li>
                 <li>Clear rules on what to do during viral fever or poor appetite</li>
               </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference Tables: Glycemic Ranges & Annual Organ Protection Screening -->
+        <div class="gov-panel p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <h2 id="glycemic-targets-heading" class="text-2xl font-bold text-gray-900 mb-2">Diagnostic Ranges &amp; Blood Sugar Control Targets</h2>
+            <p class="text-sm text-gray-600 mb-4">
+              Standard reference thresholds used to distinguish normal blood glucose, prediabetes, and treatment goals for adults and elderly patients:
+            </p>
+            <div tabindex="0" role="region" aria-labelledby="glycemic-targets-heading" class="gov-table-wrap">
+              <table class="gov-table">
+                <caption class="visually-hidden">Blood sugar diagnostic cut-offs and clinical control targets</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Clinical Category</th>
+                    <th scope="col">Fasting Sugar (8+ hrs)</th>
+                    <th scope="col">2-Hr Post-Meal / PP Sugar</th>
+                    <th scope="col">HbA1c (3-Month Avg)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Normal (Non-Diabetic)</th>
+                    <td>Below 100 mg/dL</td>
+                    <td>Below 140 mg/dL</td>
+                    <td>Below 5.7%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Prediabetes (Borderline)</th>
+                    <td>100 – 125 mg/dL</td>
+                    <td>140 – 199 mg/dL</td>
+                    <td>5.7% – 6.4%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Diabetes Diagnostic Cut-Off</th>
+                    <td>126 mg/dL or higher</td>
+                    <td>200 mg/dL or higher</td>
+                    <td>6.5% or higher</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Typical Adult Treatment Goal</th>
+                    <td>80 – 130 mg/dL</td>
+                    <td>Below 180 mg/dL</td>
+                    <td>Below 7.0%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Frail Elderly / Hypoglycemia-Prone Goal</th>
+                    <td>90 – 150 mg/dL</td>
+                    <td>Below 200 mg/dL</td>
+                    <td>7.5% – 8.0% (individualized)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-600 mt-3 mb-0">
+              Clinical Note: Standard WHO / ICMR-INDIAB / RSSDI criteria. Your exact target HbA1c depends on age, kidney health, heart history, and low-sugar risk.
+            </p>
+          </div>
+
+          <div>
+            <h2 id="complication-screening-heading" class="text-2xl font-bold text-gray-900 mb-2">Essential Annual Organ-Protection Screening Schedule</h2>
+            <p class="text-sm text-gray-600 mb-4">
+              Staying free of long-term eye, kidney, nerve, and heart complications requires routine periodic checks—even when you feel fine day to day:
+            </p>
+            <div tabindex="0" role="region" aria-labelledby="complication-screening-heading" class="gov-table-wrap">
+              <table class="gov-table">
+                <caption class="visually-hidden">Recommended monitoring schedule for diabetes complication prevention</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Investigation / Clinical Check</th>
+                    <th scope="col">Recommended Interval</th>
+                    <th scope="col">Protects &amp; Detects Early</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">HbA1c Blood Test</th>
+                    <td>Every 3 months during dose changes; every 6 months when stable</td>
+                    <td>Measures true 3-month glucose control beyond single fasting checks</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Blood Pressure Evaluation</th>
+                    <td>At every OPD visit (target individualized, commonly &lt; 130/80 or &lt; 140/90)</td>
+                    <td>Lowers stroke, heart attack, and diabetic kidney progression risk</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Serum Creatinine (eGFR) + Urine ACR</th>
+                    <td>Once every 12 months (more often if abnormal)</td>
+                    <td>Catches early silent protein leak years before kidney function drops</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fasting Lipid Profile (Cholesterol)</th>
+                    <td>Once every 12 months</td>
+                    <td>Guides heart-protective cholesterol &amp; triglyceride management</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dilated Eye (Retina) Check &amp; Foot Exam</th>
+                    <td>Once every 12 months (immediate if blurred vision or foot numbness)</td>
+                    <td>Detects treatable diabetic retinopathy and foot ulcer risk early</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6 text-sm">
+            <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+              <h3 class="font-bold text-gray-900 mb-2">Practical UP / Mathura Home Meal Rules</h3>
+              <ul class="list-disc ml-5 space-y-2 text-gray-700">
+                <li><strong>Change Meal Order:</strong> Eat raw cucumber/tomato salad plus dal, paneer, or sabzi before starting roti or rice to blunt post-meal spikes.</li>
+                <li><strong>Watch Morning Chai &amp; Snacks:</strong> Plain rusks, biscuits, sweetened milk tea, and white-flour snacks spike PP sugar rapidly.</li>
+                <li><strong>Never Skip Meals on Sulfonylureas/Insulin:</strong> Skipping breakfast or lunch after taking morning sugar pills is the #1 cause of afternoon low sugar.</li>
+                <li><strong>15-Minute Post-Meal Walk:</strong> Walking at a comfortable pace after lunch or dinner improves muscle glucose uptake naturally.</li>
+              </ul>
+            </div>
+            <div class="callout-red">
+              <h3 class="font-bold text-red-900 mb-2">Low Sugar Emergency (&lt; 70 mg/dL): 15–15 Action Rule</h3>
+              <ol class="list-decimal ml-5 space-y-2 text-red-900">
+                <li>If sweating, trembling, sudden hunger, or dizziness occurs, check glucometer immediately (treat as low if unsure).</li>
+                <li><strong>If awake &amp; able to swallow:</strong> Give 15 grams of fast sugar immediately — 3 teaspoons of glucose powder or table sugar in a glass of water, or half a glass of fruit juice. Avoid chocolate or heavy sweets (fat slows absorption).</li>
+                <li><strong>Wait 15 minutes and recheck:</strong> Repeat 15g fast sugar if still below 70 mg/dL; follow with a small regular snack/roti once normal.</li>
+                <li><strong>If confused or unconscious:</strong> Do NOT pour water or sweets into the mouth — seek emergency medical care immediately.</li>
+              </ol>
             </div>
           </div>
         </div>
@@ -427,7 +602,7 @@
         <div>
           <p class="font-semibold mb-3">Services &amp; Location</p>
           <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-400">
-            <a href="/services/general-physician-mathura/" class="hover:text-white transition-colors">General Physician</a>
+            <a href="/services/general-physician-mathura/" class="hover:text-white transition-colors">Internal Medicine</a>
             <a href="/services/diabetes-doctor-mathura/" class="hover:text-white transition-colors">Diabetes</a>
             <a href="/services/bp-hypertension-doctor-mathura/" class="hover:text-white transition-colors">High BP</a>
             <a href="/services/thyroid-doctor-mathura/" class="hover:text-white transition-colors">Thyroid</a>
@@ -502,7 +677,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/index.js?v=20261214" defer></script>
+  <script src="/assets/js/index.js?v=20261224" defer></script>
 </body>
 
 </html>

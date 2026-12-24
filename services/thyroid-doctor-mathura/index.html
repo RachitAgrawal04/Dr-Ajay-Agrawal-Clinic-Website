@@ -46,9 +46,11 @@
   <link rel="icon" type="image/webp" href="/assets/img/logo/favicon-48.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261214" />
-  <link rel="stylesheet" href="/assets/css/index.css?v=20261214" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261224" />
+  <link rel="stylesheet" href="/assets/css/index.css?v=20261224" />
 
   <!-- Structured Data: MedicalClinic -->
   <script type="application/ld+json">
@@ -61,7 +63,18 @@
     "image": "https://dr-ajay-agrawal.netlify.app/assets/img/home/hero-clinic.webp",
     "telephone": "+91-9634274830",
     "medicalSpecialty": ["GeneralPractice", "InternalMedicine"],
-    "priceRange": "₹₹",
+    "priceRange": "₹",
+    "disambiguatingDescription": "MD General Physician clinic in Aurangabad, Mathura specializing in thyroid TSH evaluation, fatigue, and hormonal balance.",
+    "areaServed": [
+      { "@type": "City", "name": "Mathura" },
+      { "@type": "Place", "name": "Krishna Nagar, Mathura" },
+      { "@type": "Place", "name": "Civil Lines, Mathura" },
+      { "@type": "Place", "name": "Dampier Nagar, Mathura" },
+      { "@type": "Place", "name": "Refinery Nagar, Mathura" },
+      { "@type": "Place", "name": "Township, Mathura" },
+      { "@type": "Place", "name": "Aurangabad, Mathura" },
+      { "@type": "City", "name": "Vrindavan" }
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
@@ -71,7 +84,8 @@
       "addressCountry": "IN"
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 27.4428, "longitude": 77.7048 },
-    "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs"
+    "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs",
+    "founder": { "@id": "https://dr-ajay-agrawal.netlify.app/#physician" }
   }
   </script>
 
@@ -82,7 +96,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dr-ajay-agrawal.netlify.app/" },
-      { "@type": "ListItem", "position": 2, "name": "General Physician", "item": "https://dr-ajay-agrawal.netlify.app/services/general-physician-mathura/" },
+      { "@type": "ListItem", "position": 2, "name": "Internal Medicine", "item": "https://dr-ajay-agrawal.netlify.app/services/general-physician-mathura/" },
       { "@type": "ListItem", "position": 3, "name": "Thyroid Doctor in Mathura" }
     ]
   }
@@ -139,7 +153,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between relative">
       <a href="/" class="flex items-center gap-2 group" aria-label="Go to homepage">
         <img src="/assets/img/logo/logo-80.webp" alt="Dr Ajay Agrawal Clinic logo"
           class="h-10 w-10 rounded-lg shadow-sm group-hover:scale-105 transition-transform" width="40" height="40" />
@@ -149,12 +163,21 @@
         </div>
       </a>
 
-      <nav class="hidden md:!flex items-center gap-6 text-sm font-medium text-gray-600" aria-label="Primary">
-        <a href="/" class="hover:text-primary-600 transition-colors">Home</a>
-        <a href="/services/general-physician-mathura/" class="hover:text-primary-600 transition-colors">General Physician</a>
-        <a href="/location/doctor-aurangabad-mathura/" class="hover:text-primary-600 transition-colors">Location</a>
-        <a href="/blog/" class="hover:text-primary-600 transition-colors">Blog</a>
-        <a href="/#contact" class="hover:text-primary-600 transition-colors">Contact</a>
+      <nav aria-label="Main navigation">
+        <ul id="site-nav-menu" class="site-nav-list">
+          <li><a href="/" data-mobile-menu-close>Home</a></li>
+          <li><a href="/services/general-physician-mathura/" data-mobile-menu-close>Internal Medicine</a></li>
+          <li><a href="/services/fever-infection-doctor-mathura/" data-mobile-menu-close>Fever Care</a></li>
+          <li><a href="/location/doctor-aurangabad-mathura/" data-mobile-menu-close>Location</a></li>
+          <li><a href="/blog/" data-mobile-menu-close>Blog</a></li>
+          <li><a href="/#contact" data-mobile-menu-close>Contact</a></li>
+          <li class="site-nav-mobile-cta">
+            <button type="button" data-book-modal="Thyroid / TSH consultation" data-mobile-menu-close
+              class="w-full btn-accent text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+              Book Thyroid Checkup
+            </button>
+          </li>
+        </ul>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -172,8 +195,8 @@
           Book
         </button>
         <button id="mobile-menu-btn" type="button" data-mobile-menu-toggle
-          class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open menu"
-          aria-expanded="false" aria-controls="mobile-menu">
+          class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="site-nav-menu">
           <svg id="hamburger-icon" class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -182,21 +205,6 @@
           </svg>
         </button>
       </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
-      <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1" aria-label="Mobile">
-        <a href="/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">Home</a>
-        <a href="/services/general-physician-mathura/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">General Physician</a>
-        <a href="/location/doctor-aurangabad-mathura/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">Aurangabad Clinic Guide</a>
-        <a href="/blog/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">Health Blog</a>
-        <div class="pt-2 pb-1 border-t border-gray-100">
-          <button type="button" data-book-modal="Thyroid / TSH consultation" data-mobile-menu-close
-            class="w-full btn-accent text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
-            Book Thyroid Checkup
-          </button>
-        </div>
-      </nav>
     </div>
   </header>
 
@@ -230,10 +238,10 @@
             Call 9634274830
           </a>
           <button type="button" data-book-modal="Thyroid / TSH consultation"
-            class="inline-flex items-center justify-center gap-2 bg-accent-500 text-white px-6 py-3 rounded-xl font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
+            class="btn-accent inline-flex items-center justify-center gap-2 text-white px-6 py-3 rounded-xl font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all cursor-pointer">
             Book Thyroid Review
           </button>
-          <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener"
+          <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/30 text-white px-6 py-3 rounded-xl font-semibold hover:bg-white/20 transition-colors">
             Clinic Directions
           </a>
@@ -260,6 +268,48 @@
 
     <section class="py-12">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+        <!-- Institutional Thyroid Care Panel + Visual -->
+        <div class="gov-panel p-6 sm:p-8 shadow-sm">
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="service-prose">
+              <p class="text-xs font-bold uppercase tracking-wider text-primary-700 mb-1">Clinical Protocol • Thyroid &amp; Metabolic Assessment</p>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Accurate TSH Interpretation &amp; Dosing Care</h2>
+              <p class="text-sm mb-4">
+                Thyroid disorders are frequently either missed as "general weakness" or over-treated after a single borderline TSH test. Effective management pairs accurate TSH/Free T4 evaluation with strict morning tablet timing and co-existing deficiency screening.
+              </p>
+              <div tabindex="0" role="region" aria-label="Thyroid clinic summary" class="gov-table-wrap">
+                <table class="gov-table gov-table-compact">
+                  <caption class="visually-hidden">Thyroid evaluation clinical summary</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Physician</th>
+                      <td>Dr. Ajay Agrawal, M.D. (General Medicine, 26+ yrs)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Core Evaluations</th>
+                      <td>Hypothyroidism, Subclinical TSH, Hyperthyroidism, Post-delivery &amp; Elderly dosing</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Follow-Up Window</th>
+                      <td>TSH recheck strictly 6–8 weeks after any dose or brand adjustment</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Bring With You</th>
+                      <td>Previous TSH/FT4 reports, tablet strength (mcg), and calcium/iron strips</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <figure class="clinical-figure">
+              <img src="/assets/img/services/thyroid-fatigue-checkup.webp"
+                alt="Clinical thyroid report clipboard and stethoscope at Dr. Ajay Agrawal Clinic, Mathura"
+                width="800" height="800" loading="eager" />
+              <figcaption>Report &amp; Dosing Review — evaluating TSH trends, tablet timing, and overlapping anemia/vitamin causes in Mathura.</figcaption>
+            </figure>
+          </div>
+        </div>
+
         <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 service-prose">
           <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Beyond "Normal Lab Numbers": Complete Thyroid Care</h2>
           <p>
@@ -283,6 +333,98 @@
                 <li>Excess sweating, heat intolerance &amp; restlessness</li>
                 <li>Neck swelling (goitre) or difficulty swallowing</li>
               </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference Tables: Lab Pattern Interpretation & Levothyroxine Absorption -->
+        <div class="gov-panel p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <h2 id="thyroid-matrix-heading" class="text-2xl font-bold text-gray-900 mb-2">Understanding TSH, Free T4 &amp; T3 Report Patterns</h2>
+            <p class="text-sm text-gray-600 mb-4">
+              Not every elevated TSH requires the same dose—nor does every borderline number automatically mean lifelong pills. Physicians interpret TSH alongside Free T4 and your life stage:
+            </p>
+            <div tabindex="0" role="region" aria-labelledby="thyroid-matrix-heading" class="gov-table-wrap">
+              <table class="gov-table">
+                <caption class="visually-hidden">Clinical interpretation of thyroid blood test patterns</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Report Pattern</th>
+                    <th scope="col">TSH Level</th>
+                    <th scope="col">Free T4 / T3</th>
+                    <th scope="col">Typical Medical Decision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Euthyroid (Normal)</th>
+                    <td>Within lab range (approx. 0.4 – 4.5 mIU/L)</td>
+                    <td>Normal</td>
+                    <td>Thyroid function is normal; evaluate other fatigue causes (low hemoglobin, Vitamin B12/D, sugar, or sleep quality)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Overt Hypothyroidism</th>
+                    <td>Clearly raised (often &gt; 10 mIU/L)</td>
+                    <td>Low Free T4</td>
+                    <td>Start or adjust weight-appropriate levothyroxine tablet with strict morning timing and 6–8 week follow-up</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Subclinical (Borderline) Hypothyroidism</th>
+                    <td>Mildly raised (~4.5 – 10 mIU/L)</td>
+                    <td>Normal Free T4</td>
+                    <td>Careful monitoring &amp; repeat TSH after 6–12 weeks unless pregnant, planning pregnancy, clearly symptomatic, or antibody-positive</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hyperthyroidism / Excess Dose</th>
+                    <td>Low / Suppressed (&lt; 0.4 mIU/L)</td>
+                    <td>High or upper-normal</td>
+                    <td>Investigate overactive thyroid or thyroiditis—or safely step down excessive levothyroxine strength</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2 id="thyroid-timing-heading" class="text-2xl font-bold text-gray-900 mb-2">Levothyroxine Timing &amp; Absorption Checklist</h2>
+            <div tabindex="0" role="region" aria-labelledby="thyroid-timing-heading" class="gov-table-wrap">
+              <table class="gov-table">
+                <caption class="visually-hidden">Levothyroxine dosing rules for reliable thyroid absorption</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Critical Rule</th>
+                    <th scope="col">Recommended Clinic Practice</th>
+                    <th scope="col">Impact If Ignored</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Empty-Stomach Window</th>
+                    <td>Take tablet with plain water first thing on waking; wait <strong>45–60 minutes</strong> before morning chai, milk, coffee, or breakfast</td>
+                    <td>Tea, milk tannins, and food block 20%–40% of pill absorption, causing artificially high TSH</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Calcium, Iron &amp; Acidity Separation</th>
+                    <td>Keep calcium supplements, iron tablets, multivitamins, and acidity capsules (pantoprazole/antacids) at least <strong>4 hours apart</strong></td>
+                    <td>Binds the hormone in the gut before absorption, driving erratic lab swings</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Retesting &amp; Sample Timing</th>
+                    <td>Wait <strong>6–8 weeks</strong> after any dose change before retesting TSH; on test day, draw morning blood <em>before</em> swallowing your daily tablet</td>
+                    <td>Testing within 1–2 weeks gives misleading hormone readings and triggers wrong dose increases</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 text-sm">
+            <h3 class="font-bold text-gray-900 mb-2">Still Feeling Tired Despite Normal TSH? Four Common Overlaps Check at Clinic</h3>
+            <div class="grid sm:grid-cols-2 gap-4 text-gray-700">
+              <div><strong>1. Iron / Ferritin Deficiency:</strong> Causes hair fall, cold hands, and afternoon exhaustion alongside mild TSH shifts.</div>
+              <div><strong>2. Vitamin B12 Deficiency:</strong> Triggers tingling feet, brain fog, and fatigue—common in vegetarian Mathura households.</div>
+              <div><strong>3. Low Vitamin D:</strong> Causes calf aches, lower-back stiffness, and muscle tiredness easily blamed on thyroid.</div>
+              <div><strong>4. Prediabetes / Poor Sleep:</strong> Afternoon heaviness and waking unrefreshed require fasting sugar and sleep assessment.</div>
             </div>
           </div>
         </div>
@@ -418,7 +560,7 @@
         <div>
           <p class="font-semibold mb-3">Services &amp; Location</p>
           <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-400">
-            <a href="/services/general-physician-mathura/" class="hover:text-white transition-colors">General Physician</a>
+            <a href="/services/general-physician-mathura/" class="hover:text-white transition-colors">Internal Medicine</a>
             <a href="/services/diabetes-doctor-mathura/" class="hover:text-white transition-colors">Diabetes</a>
             <a href="/services/bp-hypertension-doctor-mathura/" class="hover:text-white transition-colors">High BP</a>
             <a href="/services/thyroid-doctor-mathura/" class="hover:text-white transition-colors">Thyroid</a>
@@ -493,7 +635,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/index.js?v=20261214" defer></script>
+  <script src="/assets/js/index.js?v=20261224" defer></script>
 </body>
 
 </html>

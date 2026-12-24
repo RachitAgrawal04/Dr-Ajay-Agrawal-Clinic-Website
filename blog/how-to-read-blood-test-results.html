@@ -43,34 +43,52 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <!-- BlogPosting Schema -->
   <script type="application/ld+json">
- {
+  {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "mainEntityOfPage": {
-   "@type": "WebPage",
-   "@id": "https://dr-ajay-agrawal.netlify.app/blog/how-to-read-blood-test-results.html"
+    "@type": "WebPage",
+    "@id": "https://dr-ajay-agrawal.netlify.app/blog/how-to-read-blood-test-results.html"
   },
   "headline": "How to Read Blood Test Results: A Simple Patient Guide",
   "description": "A clear, non-scary guide for patients on how to interpret common blood test results including CBC, Lipid Profile, and Blood Sugar.",
   "image": "https://dr-ajay-agrawal.netlify.app/assets/img/blog/blood-test-results.webp",
   "datePublished": "2026-01-12",
-  "dateModified": "2026-01-12",
+  "dateModified": "2026-12-24",
   "author": {
-   "@type": "Person",
-   "name": "Dr. Ajay Agrawal"
+    "@type": "Person",
+    "name": "Dr. Ajay Agrawal",
+    "jobTitle": "MD Physician",
+    "url": "https://dr-ajay-agrawal.netlify.app/"
   },
   "publisher": {
-   "@type": "Organization",
-   "name": "Dr. Ajay Agrawal Clinic",
-   "logo": {
-    "@type": "ImageObject",
-    "url": "https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp"
-   }
+    "@type": "Organization",
+    "name": "Dr. Ajay Agrawal Clinic",
+    "url": "https://dr-ajay-agrawal.netlify.app/",
+    "telephone": "+91-9634274830",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
+      "addressLocality": "Mathura",
+      "addressRegion": "Uttar Pradesh",
+      "postalCode": "281006",
+      "addressCountry": "IN"
+    },
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp"
+    }
   },
   "articleSection": "Health Education",
-  "inLanguage": "en-IN"
- }
- </script>
+  "inLanguage": "en-IN",
+  "reviewedBy": {
+    "@type": "Person",
+    "name": "Dr. Ajay Agrawal",
+    "jobTitle": "MD Physician",
+    "url": "https://dr-ajay-agrawal.netlify.app/"
+  }
+}
+  </script>
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json">
@@ -118,8 +136,8 @@
   ]
  }
  </script>
-  <link rel="stylesheet" href="/assets/css/tailwind-all.css" />
- <link rel="stylesheet" href="/assets/css/index.css" />
+  <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261224" />
+ <link rel="stylesheet" href="/assets/css/index.css?v=20261224" />
 
  <!-- Google Analytics -->
  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GCW1S18B87"></script>
@@ -129,6 +147,7 @@
 
 
 <body class="font-['Inter'] bg-slate-50 text-gray-800">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Header -->
   <header class="bg-white/80 backdrop-blur-md border-b sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -137,17 +156,18 @@
           width="32" height="32" />
         <span>Dr. Ajay Agrawal Clinic</span>
       </a>
-      <nav class="text-sm text-gray-600 space-x-4">
+      <nav aria-label="Main navigation" class="text-sm text-gray-600 space-x-4">
         <a href="/" class="hover:text-blue-700">Home</a>
+        <a href="/#services" class="hover:text-blue-700">Services</a>
         <a href="/blog/" class="text-blue-700 font-medium">Blog</a>
         <a href="/#contact" class="hover:text-blue-700">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-10">
+  <main id="main-content" tabindex="-1" class="max-w-3xl mx-auto px-4 py-10">
     <!-- Breadcrumb -->
-    <nav class="text-xs text-gray-500 mb-4">
+    <nav class="text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
       <a href="/" class="hover:underline">Home</a> ›
       <a href="/blog/" class="hover:underline">Blog</a> ›
       <span>How to Read Blood Test Results: A Simple Patient Guide</span>
@@ -155,6 +175,7 @@
 
     <article class="prose prose-slate max-w-none">
       <h1 class="text-3xl font-extrabold leading-tight">How to Read Blood Test Results: A Simple Patient Guide</h1>
+      <p class="text-sm text-gray-500 mt-2">By <strong class="text-gray-700">Dr. Ajay Agrawal</strong>, MD (General Medicine) · Published <time datetime="2026-01-12">12 Jan 2026</time> · Medically reviewed <time datetime="2026-12-24">24 Dec 2026</time></p>
 
       <!-- Featured Image -->
       <figure class="mt-4">
@@ -536,7 +557,13 @@
             to your doctor</strong> for personal advice regarding your specific health condition.</p>
       </section>
 
-      <!-- Author -->
+      
+      <!-- Clinic Service & Location Guidance -->
+      <section class="callout-teal mt-8" aria-label="Clinic consultation in Mathura">
+        <h2 class="text-lg font-bold text-gray-900 mt-0 mb-2 border-none pb-0">Want a doctor to interpret your blood test reports in plain language?</h2>
+        <p class="text-sm text-gray-700 mb-0">Bring your CBC, lipid profile, HbA1c, or TSH reports for an unhurried review at our <a href="/services/general-physician-mathura/" class="prose-link">Internal Medicine &amp; Lab Report Clinic in Mathura</a>, <a href="/services/diabetes-doctor-mathura/" class="prose-link">Diabetes Care</a>, or <a href="/services/thyroid-doctor-mathura/" class="prose-link">Thyroid Clinic</a>.</p>
+      </section>
+<!-- Author -->
       <section class="mt-8">
         <h2 class="text-xl font-bold">About the Author</h2>
         <p class="text-gray-700">Dr. Ajay Agrawal is an MD Physician in Aurangabad, Mathura with 26+ years of
@@ -558,14 +585,24 @@
     </article>
   </main>
 
-  <footer class="bg-gray-900 text-white py-8">
-    <div class="max-w-5xl mx-auto px-4 text-center text-sm text-gray-400">
-      © 2026 Dr. Ajay Agrawal Clinic • Aurangabad, Mathura •
-      <a href="tel:+919634274830" class="text-blue-400">9634274830</a> •
-      <a href="/blog/" class="text-blue-400">Blog</a>
+  <footer class="bg-gray-900 text-white py-8 mt-12">
+    <div class="max-w-4xl mx-auto px-4 text-center text-sm text-gray-400 space-y-2">
+      <p>© 2026 Dr. Ajay Agrawal Clinic • Aurangabad, Mathura •
+        <a href="tel:+919634274830" class="text-blue-400 hover:underline">9634274830</a> •
+        <a href="/" class="text-blue-400 hover:underline">Home</a> •
+        <a href="/blog/" class="text-blue-400 hover:underline">Blog</a>
+      </p>
+      <p class="text-xs text-gray-400">
+        <a href="/services/fever-infection-doctor-mathura/" class="text-blue-400 hover:underline">Fever Care</a> •
+        <a href="/services/diabetes-doctor-mathura/" class="text-blue-400 hover:underline">Diabetes</a> •
+        <a href="/services/bp-hypertension-doctor-mathura/" class="text-blue-400 hover:underline">High BP</a> •
+        <a href="/services/thyroid-doctor-mathura/" class="text-blue-400 hover:underline">Thyroid</a> •
+        <a href="/services/general-physician-mathura/" class="text-blue-400 hover:underline">Internal Medicine</a> •
+        <a href="/location/doctor-aurangabad-mathura/" class="text-blue-400 hover:underline">Aurangabad Map</a>
+      </p>
     </div>
   </footer>
-  <script src="/assets/js/index.js" defer></script>
+  <script src="/assets/js/index.js?v=20261224" defer></script>
 </body>
 
 </html>

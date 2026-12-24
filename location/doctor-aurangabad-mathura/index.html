@@ -14,7 +14,7 @@
     content="Visit Dr. Ajay Agrawal Clinic near Kela Devi Temple, Aurangabad, Mathura. 26+ years of trusted MD physician care for fever, BP, diabetes &amp; family health." />
   <meta name="keywords"
     content="doctor in Aurangabad Mathura, clinic near Kela Devi Temple Mathura, physician Aurangabad Mathura 281006, Dr Ajay Agrawal Aurangabad Mathura, general physician near me Aurangabad" />
-  <meta name="author" content="Dr. Ajay Agrawal" />
+  <meta name="author" content="Dr. Ajay Agrawal, MD (General Medicine)" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#115e59" />
 
@@ -46,9 +46,11 @@
   <link rel="icon" type="image/webp" href="/assets/img/logo/favicon-48.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261214" />
-  <link rel="stylesheet" href="/assets/css/index.css?v=20261214" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261224" />
+  <link rel="stylesheet" href="/assets/css/index.css?v=20261224" />
 
   <!-- Structured Data: MedicalClinic -->
   <script type="application/ld+json">
@@ -61,7 +63,8 @@
     "image": "https://dr-ajay-agrawal.netlify.app/assets/img/home/hero-clinic.webp",
     "telephone": "+91-9634274830",
     "medicalSpecialty": ["GeneralPractice", "InternalMedicine"],
-    "priceRange": "₹₹",
+    "priceRange": "₹",
+    "disambiguatingDescription": "Dr. Ajay Agrawal Clinic (MD Physician) in Main Market, opposite Kela Devi Temple, Aurangabad, Mathura 281006.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
@@ -72,6 +75,7 @@
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 27.4428, "longitude": 77.7048 },
     "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs",
+    "founder": { "@id": "https://dr-ajay-agrawal.netlify.app/#physician" },
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "14:00", "validFrom": "2026-11-01", "validThrough": "2027-02-28" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "16:00", "closes": "18:00", "validFrom": "2026-11-01", "validThrough": "2027-02-28" },
@@ -130,7 +134,7 @@
         "name": "Which nearby areas does the clinic commonly serve?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Patients regularly visit from Aurangabad, Aurangabad Bangar, Gokul Barrage road, Defence Colony, Narsipuram Colony, Damodarpura, Refinery Nagar, Highway areas, and across Mathura."
+          "text": "Patients regularly visit from Aurangabad, Aurangabad Bangar, Gokul Barrage road, Defence Colony, Narsipuram Colony, Damodarpura, Refinery Nagar, Township, Krishna Nagar, Civil Lines, Vrindavan, and across Mathura."
         }
       }
     ]
@@ -146,7 +150,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between relative">
       <a href="/" class="flex items-center gap-2 group" aria-label="Go to homepage">
         <img src="/assets/img/logo/logo-80.webp" alt="Dr Ajay Agrawal Clinic logo"
           class="h-10 w-10 rounded-lg shadow-sm group-hover:scale-105 transition-transform" width="40" height="40" />
@@ -156,12 +160,20 @@
         </div>
       </a>
 
-      <nav class="hidden md:!flex items-center gap-6 text-sm font-medium text-gray-600" aria-label="Primary">
-        <a href="/" class="hover:text-primary-600 transition-colors">Home</a>
-        <a href="/services/general-physician-mathura/" class="hover:text-primary-600 transition-colors">General Physician</a>
-        <a href="/location/doctor-aurangabad-mathura/" class="text-primary-600 font-semibold transition-colors">Location</a>
-        <a href="/blog/" class="hover:text-primary-600 transition-colors">Blog</a>
-        <a href="/#contact" class="hover:text-primary-600 transition-colors">Contact</a>
+      <nav aria-label="Main navigation">
+        <ul id="site-nav-menu" class="site-nav-list">
+          <li><a href="/" data-mobile-menu-close>Home</a></li>
+          <li><a href="/services/general-physician-mathura/" data-mobile-menu-close>Internal Medicine</a></li>
+          <li><a href="/location/doctor-aurangabad-mathura/" aria-current="page" data-mobile-menu-close>Location</a></li>
+          <li><a href="/blog/" data-mobile-menu-close>Blog</a></li>
+          <li><a href="/#contact" data-mobile-menu-close>Contact</a></li>
+          <li class="site-nav-mobile-cta">
+            <button type="button" data-book-modal="Clinic visit at Aurangabad, Mathura" data-mobile-menu-close
+              class="w-full btn-accent text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+              Book Appointment
+            </button>
+          </li>
+        </ul>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -179,8 +191,8 @@
           Book
         </button>
         <button id="mobile-menu-btn" type="button" data-mobile-menu-toggle
-          class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open menu"
-          aria-expanded="false" aria-controls="mobile-menu">
+          class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="site-nav-menu">
           <svg id="hamburger-icon" class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -189,21 +201,6 @@
           </svg>
         </button>
       </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
-      <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1" aria-label="Mobile">
-        <a href="/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">Home</a>
-        <a href="/services/general-physician-mathura/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">General Physician</a>
-        <a href="/location/doctor-aurangabad-mathura/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">Aurangabad Clinic Guide</a>
-        <a href="/blog/" data-mobile-menu-close class="py-3 px-2 text-gray-700 font-medium hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors">Health Blog</a>
-        <div class="pt-2 pb-1 border-t border-gray-100">
-          <button type="button" data-book-modal="Clinic visit at Aurangabad, Mathura" data-mobile-menu-close
-            class="w-full btn-accent text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
-            Book Appointment
-          </button>
-        </div>
-      </nav>
     </div>
   </header>
 
@@ -230,16 +227,16 @@
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener"
+          <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 bg-white text-primary-700 px-6 py-3 rounded-xl font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
             Open Google Maps Directions
           </a>
           <a href="tel:+919634274830"
-            class="inline-flex items-center justify-center gap-2 bg-accent-500 text-white px-6 py-3 rounded-xl font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
+            class="btn-accent inline-flex items-center justify-center gap-2 text-white px-6 py-3 rounded-xl font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
             Call 9634274830
           </a>
           <button type="button" data-book-modal="Clinic visit at Aurangabad, Mathura"
-            class="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/30 text-white px-6 py-3 rounded-xl font-semibold hover:bg-white/20 transition-colors">
+            class="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/30 text-white px-6 py-3 rounded-xl font-semibold hover:bg-white/20 transition-colors cursor-pointer">
             Request Slot on WhatsApp
           </button>
         </div>
@@ -248,6 +245,78 @@
 
     <section class="py-12">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+        <!-- Institutional Clinic Directory Summary + Official Photo Gallery -->
+        <div class="gov-panel p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-primary-700 mb-1">Official Clinic Information Directory • PIN 281006</p>
+            <h2 id="directory-table-heading" class="text-2xl font-bold text-gray-900 mb-2">Dr. Ajay Agrawal Clinic — Aurangabad, Mathura</h2>
+            <p class="text-sm text-gray-600 mb-4">
+              Verified clinic facts, walk-in OPD schedule, accessibility information, and accepted payment modes for patients visiting from Aurangabad and across Mathura District.
+            </p>
+            <div tabindex="0" role="region" aria-labelledby="directory-table-heading" class="gov-table-wrap">
+              <table class="gov-table gov-table-compact">
+                <caption class="visually-hidden">Official clinic directory details</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Clinic Field</th>
+                    <th scope="col">Verified Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Practice Name &amp; Specialty</th>
+                    <td>Dr. Ajay Agrawal Clinic — Department of General &amp; Internal Medicine (Non-Surgical Adult &amp; Family OPD)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Chief Physician</th>
+                    <td>Dr. Ajay Agrawal, M.D. (General Medicine) · 26+ years of practice</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Street Address &amp; Landmark</th>
+                    <td>Main Market, directly in front of Kela Devi Temple, Aurangabad, Mathura, Uttar Pradesh 281006 (Google Plus Code: CPV3+4W Mathura)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Telephone / WhatsApp</th>
+                    <td><a href="tel:+919634274830" class="prose-link">+91 9634274830</a> (verify timings or check waiting queue prior to travel)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Registration &amp; Fee Policy</th>
+                    <td>Walk-in OPD welcome with zero online booking fee; affordable fixed clinic consultation (Cash &amp; UPI accepted)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Accessibility &amp; Languages</th>
+                    <td>Ground-floor clinic entrance suited for senior citizens; consultations in Hindi &amp; English</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 mb-3">Inside the Aurangabad Clinic (Actual Photos)</h3>
+            <div class="grid md:grid-cols-3 gap-4 clinical-gallery-3">
+              <figure class="clinical-figure">
+                <img src="/assets/img/home/about-ajay-clinic.webp"
+                  alt="Dr. Ajay Agrawal sitting at his consultation desk inside his Aurangabad, Mathura clinic"
+                  width="1024" height="1024" loading="eager" />
+                <figcaption>Dr. Ajay Agrawal (MD Physician) reviewing reports and writing prescriptions at the clinic desk.</figcaption>
+              </figure>
+              <figure class="clinical-figure">
+                <img src="/assets/img/home/patient-checkup-consultation.webp"
+                  alt="Dr. Ajay Agrawal examining a patient during an OPD consultation in Mathura"
+                  width="900" height="900" loading="lazy" />
+                <figcaption>In-person clinical examination focusing on symptom timeline and existing medical records.</figcaption>
+              </figure>
+              <figure class="clinical-figure">
+                <img src="/assets/img/home/clinic-waiting-area.webp"
+                  alt="Clean ground-floor patient waiting benches at Dr. Ajay Agrawal Clinic, Aurangabad, Mathura"
+                  width="900" height="675" loading="lazy" />
+                <figcaption>Ground-floor clinic waiting seating opposite Kela Devi Temple, Aurangabad.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
         <div class="grid lg:grid-cols-2 gap-8 items-start">
           <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 service-prose">
             <h2 class="text-2xl font-bold text-gray-900 mb-4">Exact Clinic Address &amp; Timings</h2>
@@ -273,26 +342,121 @@
           <div class="bg-slate-100 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
             <div class="px-5 py-4 bg-white border-b border-gray-200 flex items-center justify-between gap-4">
               <p class="text-sm font-semibold text-gray-800">Main Market, In Front of Kela Devi Temple</p>
-              <a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener" class="text-xs prose-link">Open in Maps →</a>
+              <a href="https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs" target="_blank" rel="noopener noreferrer" class="text-xs prose-link">Open in Maps →</a>
             </div>
             <div class="h-80 lg:h-[430px]">
               <iframe class="w-full h-full"
-                src="https://maps.google.com/maps?q=CPV3%2B4W%20Mathura%2C%20Uttar%20Pradesh+(Dr.%20Ajay%20Agrawal%20Clinic)&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+                src="https://maps.google.com/maps?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs&output=embed"
                 allowfullscreen loading="lazy" title="Google Map showing Dr. Ajay Agrawal Clinic in Aurangabad, Mathura"
                 referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 service-prose">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 service-prose space-y-6">
+          <div>
+            <h2 id="opd-timetable-heading" class="text-2xl font-bold text-gray-900 mb-3">Seasonal OPD Schedule &amp; Sunday Hours</h2>
+            <div tabindex="0" role="region" aria-labelledby="opd-timetable-heading" class="gov-table-wrap">
+              <table class="gov-table">
+                <caption class="visually-hidden">Seasonal clinic OPD hours in Aurangabad, Mathura</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">OPD Session</th>
+                    <th scope="col">Winter (November – February)</th>
+                    <th scope="col">Summer (March – October)</th>
+                    <th scope="col">Walk-In &amp; Phone Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Monday – Saturday (Morning)</th>
+                    <td>9:00 AM – 2:00 PM</td>
+                    <td>9:00 AM – 2:00 PM</td>
+                    <td>All routine checkups, fasting report reviews &amp; acute fevers</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Monday – Saturday (Evening)</th>
+                    <td>4:00 PM – 6:00 PM</td>
+                    <td>5:00 PM – 8:00 PM</td>
+                    <td>Suitable for office commuters &amp; post-school/work visits</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sunday (Morning Only)</th>
+                    <td>9:00 AM – 2:00 PM</td>
+                    <td>9:00 AM – 1:00 PM</td>
+                    <td>Closed Sunday evening; confirm festival holidays on 9634274830</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2 id="route-matrix-heading" class="text-2xl font-bold text-gray-900 mb-3">District Transit &amp; Route Matrix to Aurangabad Clinic</h2>
+            <p class="text-sm text-gray-600 mb-3">
+              Located directly opposite Kela Devi Temple in Aurangabad Main Market with straightforward highway access from NH-19 (Mathura–Agra Road) and the Gokul Barrage corridor:
+            </p>
+            <div tabindex="0" role="region" aria-labelledby="route-matrix-heading" class="gov-table-wrap">
+              <table class="gov-table">
+                <caption class="visually-hidden">Travel routes and times from Mathura neighborhoods to Aurangabad Clinic</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Starting Locality / Town</th>
+                    <th scope="col">Typical Travel Time</th>
+                    <th scope="col">Direct Route &amp; Landmark Approach</th>
+                    <th scope="col">Common Transport</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Aurangabad &amp; Aurangabad Bangar</th>
+                    <td>2 – 5 mins</td>
+                    <td>Main Market road, directly in front of Kela Devi Temple</td>
+                    <td>Walk / E-rickshaw / Two-wheeler</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Defence Colony, Narsipuram &amp; Damodarpura</th>
+                    <td>5 – 10 mins</td>
+                    <td>Local market road heading toward Kela Devi Temple, Aurangabad</td>
+                    <td>E-rickshaw / Auto / Bike</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Township, Balajipuram &amp; Refinery Nagar</th>
+                    <td>8 – 15 mins</td>
+                    <td>NH-19 (Agra–Mathura highway) to Aurangabad Main Market entry</td>
+                    <td>Shared auto / Tempo / Car</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Civil Lines &amp; Cantt</th>
+                    <td>10 – 15 mins</td>
+                    <td>Via Tank Chauraha &amp; Damodarpura / NH-19 connector</td>
+                    <td>Auto / E-rickshaw / Car</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dampier Nagar, Holi Gate &amp; Krishna Nagar</th>
+                    <td>12 – 20 mins</td>
+                    <td>Station Road / NH-19 corridor south past Township turn</td>
+                    <td>Auto / Own vehicle</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gokul, Farah &amp; Vrindavan</th>
+                    <td>15 – 30 mins</td>
+                    <td>Via Gokul Barrage bridge or NH-19 corridor into Aurangabad</td>
+                    <td>Private vehicle / Highway auto</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <h2 class="text-2xl font-bold text-gray-900 mb-4">Reaching the Clinic &amp; Nearby Landmarks</h2>
           <div class="grid sm:grid-cols-2 gap-6 text-sm">
             <div>
               <h3 class="font-bold text-lg text-gray-900 mb-2">Easy Local Landmarks</h3>
               <ul class="list-disc ml-5">
                 <li>Directly <strong>in front of Kela Devi Temple</strong> in Aurangabad Main Market</li>
-                <li>Accessible via e-rickshaw, auto, two-wheeler, and car from Mathura–Agra road &amp; Gokul Barrage corridor</li>
-                <li>Convenient for Defence Colony, Narsipuram Colony, Damodarpura, Aurangabad Bangar, and Refinery area families</li>
+                <li>Accessible via e-rickshaw, auto, two-wheeler, and car from NH-19 (Mathura–Agra road) &amp; Gokul Barrage corridor</li>
+                <li>Convenient for Defence Colony, Narsipuram Colony, Damodarpura, Aurangabad Bangar, Township, Refinery Nagar, Civil Lines, and Krishna Nagar families</li>
               </ul>
             </div>
             <div>
@@ -375,7 +539,7 @@
               </summary>
               <div class="faq-content">
                 <div class="faq-content-inner px-5 pb-5 text-gray-600 text-sm">
-                  <p>Patients regularly visit from Aurangabad, Aurangabad Bangar, Gokul Barrage road, Defence Colony, Narsipuram Colony, Damodarpura, Refinery Nagar, Highway areas, and across Mathura.</p>
+                  <p>Patients regularly visit from Aurangabad, Aurangabad Bangar, Gokul Barrage road, Defence Colony, Narsipuram Colony, Damodarpura, Refinery Nagar, Township, Krishna Nagar, Civil Lines, Vrindavan, and across Mathura.</p>
                 </div>
               </div>
             </details>
@@ -386,7 +550,7 @@
           <h2 id="services-heading" class="text-xl font-bold text-gray-900 mb-4">Services at Aurangabad Clinic</h2>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
             <a href="/services/general-physician-mathura/" class="bg-slate-50 rounded-xl p-4 border border-gray-100 hover:bg-primary-50 transition-colors">
-              <p class="font-bold text-primary-800">General Physician Care</p>
+              <p class="font-bold text-primary-800">Internal Medicine &amp; Checkups</p>
               <p class="text-gray-600 mt-1">Complete MD Internal Medicine &amp; checkups.</p>
             </a>
             <a href="/services/diabetes-doctor-mathura/" class="bg-slate-50 rounded-xl p-4 border border-gray-100 hover:bg-primary-50 transition-colors">
@@ -428,7 +592,7 @@
         <div>
           <p class="font-semibold mb-3">Services &amp; Location</p>
           <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-400">
-            <a href="/services/general-physician-mathura/" class="hover:text-white transition-colors">General Physician</a>
+            <a href="/services/general-physician-mathura/" class="hover:text-white transition-colors">Internal Medicine</a>
             <a href="/services/diabetes-doctor-mathura/" class="hover:text-white transition-colors">Diabetes</a>
             <a href="/services/bp-hypertension-doctor-mathura/" class="hover:text-white transition-colors">High BP</a>
             <a href="/services/thyroid-doctor-mathura/" class="hover:text-white transition-colors">Thyroid</a>
@@ -440,7 +604,7 @@
           <p class="font-semibold mb-3">Contact</p>
           <ul class="space-y-2 text-gray-400 text-sm">
             <li><a href="tel:+919634274830" class="hover:text-white transition-colors">Call: 9634274830</a></li>
-            <li><a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener" class="hover:text-white transition-colors">Get Directions</a></li>
+            <li><a href="https://maps.app.goo.gl/Qu1h2Z3gReGAkPnG8" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Get Directions</a></li>
           </ul>
         </div>
       </div>
@@ -489,7 +653,7 @@
             <textarea id="apt-concern" placeholder="Briefly describe your health concern (optional)"
               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all resize-none" rows="3"></textarea>
           </div>
-          <button type="submit" class="w-full btn-accent text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2">
+          <button type="submit" class="w-full btn-accent text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2 cursor-pointer">
             Send via WhatsApp
           </button>
         </div>
@@ -503,7 +667,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/index.js?v=20261214" defer></script>
+  <script src="/assets/js/index.js?v=20261224" defer></script>
 </body>
 
 </html>

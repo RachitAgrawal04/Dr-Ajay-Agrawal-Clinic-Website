@@ -79,10 +79,10 @@ Add to `/sitemap.xml`:
 
 ### Step 7: Update Redirects
 
-Add an extensionless redirect to `/_redirects` so shared or mistyped URLs consolidate to the canonical `.html` page:
+Add a forced extensionless redirect (`301!`) to `/_redirects` so shared or mistyped URLs consolidate to the canonical `.html` page without Netlify shadow-matching returning `200 OK` on both URLs:
 
 ```text
-/blog/[SLUG] /blog/[SLUG].html 301
+/blog/[SLUG] /blog/[SLUG].html 301!
 ```
 
 ### Step 8: Deploy
@@ -148,11 +148,13 @@ Every blog post must achieve these quality pillars:
 - Use second-person ("you") to speak directly to the reader
 - Reference Indian-specific context (chai, dal, Mathura, typical Indian diet)
 
-### 3. Searchability (SEO)
+### 3. Searchability & E-E-A-T
 - Use **symptom-based titles** that match real Google queries ("Why is my hair falling out?" not "Hair loss overview")
 - Include primary keywords in: title, H1, meta description, first paragraph, and H2s
-- Use long-tail keywords naturally in body text
+- Use long-tail keywords naturally in body text across **Mathura & the Brij region** (avoid competing for generic pan-India topics unrelated to the clinic)
 - Add **FAQPage schema** for FAQ-rich posts (enables Google rich results)
+- Wrap published and medically reviewed dates in `<time datetime="YYYY-MM-DD">` and keep headings (`<h2>`, `<h3>`) free of decorative emojis
+- Link every post (via a `.callout-teal` box and footer links) to relevant `/services/*/` or `/location/*/` landing pages
 
 ### 4. Engagement Hooks
 - **Strong headline**: Specific, benefit-oriented, curiosity-driven

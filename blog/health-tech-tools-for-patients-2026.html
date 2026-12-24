@@ -48,34 +48,52 @@
 
 <!-- BlogPosting Schema -->
   <script type="application/ld+json">
- {
+  {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "mainEntityOfPage": {
-   "@type": "WebPage",
-   "@id": "https://dr-ajay-agrawal.netlify.app/blog/health-tech-tools-for-patients-2026.html"
+    "@type": "WebPage",
+    "@id": "https://dr-ajay-agrawal.netlify.app/blog/health-tech-tools-for-patients-2026.html"
   },
   "headline": "Best Health Tech for Patients: 5 Tools to Try in 2026",
   "description": "From smartwatches to safe telemedicine apps, discover the best health tech to manage your well-being at home. Practical, private, and approved by doctors.",
   "image": "https://dr-ajay-agrawal.netlify.app/assets/img/blog/health-tech-devices.webp",
   "datePublished": "2026-01-12",
-  "dateModified": "2026-01-12",
+  "dateModified": "2026-12-24",
   "author": {
-   "@type": "Person",
-   "name": "Dr. Ajay Agrawal"
+    "@type": "Person",
+    "name": "Dr. Ajay Agrawal",
+    "jobTitle": "MD Physician",
+    "url": "https://dr-ajay-agrawal.netlify.app/"
   },
   "publisher": {
-   "@type": "Organization",
-   "name": "Dr. Ajay Agrawal Clinic",
-   "logo": {
-    "@type": "ImageObject",
-    "url": "https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp"
-   }
+    "@type": "Organization",
+    "name": "Dr. Ajay Agrawal Clinic",
+    "url": "https://dr-ajay-agrawal.netlify.app/",
+    "telephone": "+91-9634274830",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
+      "addressLocality": "Mathura",
+      "addressRegion": "Uttar Pradesh",
+      "postalCode": "281006",
+      "addressCountry": "IN"
+    },
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp"
+    }
   },
   "articleSection": "Health Technology",
-  "inLanguage": "en-IN"
- }
- </script>
+  "inLanguage": "en-IN",
+  "reviewedBy": {
+    "@type": "Person",
+    "name": "Dr. Ajay Agrawal",
+    "jobTitle": "MD Physician",
+    "url": "https://dr-ajay-agrawal.netlify.app/"
+  }
+}
+  </script>
 
   <!-- BreadcrumbList Schema -->
   <script type="application/ld+json">
@@ -89,13 +107,14 @@
   ]
  }
  </script>
-  <link rel="stylesheet" href="/assets/css/tailwind-all.css" />
- <link rel="stylesheet" href="/assets/css/index.css" />
+  <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261224" />
+ <link rel="stylesheet" href="/assets/css/index.css?v=20261224" />
 </head>
 
 
 
 <body class="font-['Inter'] bg-slate-50 text-gray-800">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Header -->
   <header class="bg-white/80 backdrop-blur-md border-b sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -104,17 +123,18 @@
           class="h-8 w-8 rounded" width="32" height="32" />
         <span>Dr. Ajay Agrawal Clinic</span>
       </a>
-      <nav class="text-sm text-gray-600 space-x-4">
+      <nav aria-label="Main navigation" class="text-sm text-gray-600 space-x-4">
         <a href="/" class="hover:text-blue-700">Home</a>
+        <a href="/#services" class="hover:text-blue-700">Services</a>
         <a href="/blog/" class="text-blue-700 font-medium">Blog</a>
         <a href="/#contact" class="hover:text-blue-700">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-10">
+  <main id="main-content" tabindex="-1" class="max-w-3xl mx-auto px-4 py-10">
     <!-- Breadcrumb -->
-    <nav class="text-xs text-gray-500 mb-4">
+    <nav class="text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
       <a href="/" class="hover:underline">Home</a> ›
       <a href="/blog/" class="hover:underline">Blog</a> ›
       <span>Best Health Tech for Patients: 5 Tools to Try in 2026</span>
@@ -122,6 +142,7 @@
 
     <article class="prose prose-slate max-w-none">
       <h1 class="text-3xl font-extrabold leading-tight">Best Health Tech for Patients: 5 Tools to Try in 2026</h1>
+      <p class="text-sm text-gray-500 mt-2">By <strong class="text-gray-700">Dr. Ajay Agrawal</strong>, MD (General Medicine) · Published <time datetime="2026-01-12">12 Jan 2026</time> · Medically reviewed <time datetime="2026-12-24">24 Dec 2026</time></p>
 
       <!-- Featured Image -->
       <figure class="mt-4">
@@ -179,7 +200,7 @@
           upgrades for
           your medicine cabinet.</p>
 
-        <h3 class="text-xl font-semibold mt-6">🩺 Accurate home blood pressure monitors</h3>
+        <div class="heading-with-icon mt-6"><span class="heading-icon text-xl" aria-hidden="true">🩺</span><h3 class="text-xl font-semibold">Accurate home blood pressure monitors</h3></div>
         <p class="mt-2">Forget the old-school pumps that require a stethoscope. Modern digital monitors are
           essential
           for anyone over 40.</p>
@@ -194,7 +215,7 @@
             talk while the machine is buzzing!</li>
         </ul>
 
-        <h3 class="text-xl font-semibold mt-6">📊 Home glucose monitoring & CGMs</h3>
+        <div class="heading-with-icon mt-6"><span class="heading-icon text-xl" aria-hidden="true">📊</span><h3 class="text-xl font-semibold">Home glucose monitoring & CGMs</h3></div>
         <p class="mt-2">Continuous Glucose Monitors (CGMs) are small sensors stuck to your arm that send sugar
           readings
           to your phone 24/7.</p>
@@ -211,7 +232,7 @@
             game-changer for preventing crashes.</li>
         </ul>
 
-        <h3 class="text-xl font-semibold mt-6">⚖️ Smart scales and body composition</h3>
+        <div class="heading-with-icon mt-6"><span class="heading-icon text-xl" aria-hidden="true">⚖️</span><h3 class="text-xl font-semibold">Smart scales and body composition</h3></div>
         <p class="mt-2">The old bathroom scale just gave you one scary number. Smart scales send data to your
           phone and
           break it down.</p>
@@ -224,7 +245,7 @@
             fluctuations.</li>
         </ul>
 
-        <h3 class="text-xl font-semibold mt-6">⌚ Wearables for heart rate and sleep</h3>
+        <div class="heading-with-icon mt-6"><span class="heading-icon text-xl" aria-hidden="true">⌚</span><h3 class="text-xl font-semibold">Wearables for heart rate and sleep</h3></div>
         <p class="mt-2">Smartwatches are fantastic for two things: <strong>Resting Heart Rate</strong> and
           <strong>Step
             Counts</strong>.</p>
@@ -299,7 +320,7 @@
 
       <!-- Local Buying Guide -->
       <section class="mt-8 bg-green-50 border border-green-200 rounded-xl p-5">
-        <h2 class="text-xl font-semibold">🛒 Local Buying Guide</h2>
+        <div class="heading-with-icon mb-2"><span class="heading-icon text-xl" aria-hidden="true">🛒</span><h2 class="text-xl font-semibold">Local Buying Guide</h2></div>
         <p class="mt-2">You don't need to import these from abroad. Most reliable brands (like Omron, Accu-Chek,
           or
           Beurer) are available on Amazon or 1mg.</p>
@@ -374,7 +395,7 @@
 
       <!-- Privacy Checklist -->
       <section class="mt-8 bg-purple-50 border border-purple-200 rounded-xl p-5">
-        <h2 class="text-xl font-semibold">🔒 Privacy Checklist for Patients</h2>
+        <div class="heading-with-icon mb-2"><span class="heading-icon text-xl" aria-hidden="true">🔒</span><h2 class="text-xl font-semibold">Privacy Checklist for Patients</h2></div>
         <p class="mt-2">Before downloading a new health app, ask:</p>
         <ul class="mt-3 space-y-2">
           <li>
@@ -419,7 +440,13 @@
 
       <hr class="my-10">
 
-      <!-- Author -->
+      
+      <!-- Clinic Service & Location Guidance -->
+      <section class="callout-teal mt-8" aria-label="Clinic consultation in Mathura">
+        <h2 class="text-lg font-bold text-gray-900 mt-0 mb-2 border-none pb-0">Bring your home BP monitor or glucometer readings to our Mathura clinic</h2>
+        <p class="text-sm text-gray-700 mb-0">Our MD Physician clinic pairs home monitoring logs with practical treatment adjustments for <a href="/services/bp-hypertension-doctor-mathura/" class="prose-link">High Blood Pressure in Mathura</a> and <a href="/services/diabetes-doctor-mathura/" class="prose-link">Diabetes &amp; HbA1c Control</a> — view our <a href="/location/doctor-aurangabad-mathura/" class="prose-link">Aurangabad clinic guide</a>.</p>
+      </section>
+<!-- Author -->
       <section class="mt-8">
         <h2 class="text-xl font-bold">About the Author</h2>
         <p class="text-gray-700">Dr. Ajay Agrawal is an MD Physician in Aurangabad, Mathura with 26+ years of
@@ -442,14 +469,24 @@
     </article>
   </main>
 
-  <footer class="bg-gray-900 text-white py-8">
-    <div class="max-w-5xl mx-auto px-4 text-center text-sm text-gray-400">
-      © 2026 Dr. Ajay Agrawal Clinic • Aurangabad, Mathura •
-      <a href="tel:+919634274830" class="text-blue-400">9634274830</a> •
-      <a href="/blog/" class="text-blue-400">Blog</a>
+  <footer class="bg-gray-900 text-white py-8 mt-12">
+    <div class="max-w-4xl mx-auto px-4 text-center text-sm text-gray-400 space-y-2">
+      <p>© 2026 Dr. Ajay Agrawal Clinic • Aurangabad, Mathura •
+        <a href="tel:+919634274830" class="text-blue-400 hover:underline">9634274830</a> •
+        <a href="/" class="text-blue-400 hover:underline">Home</a> •
+        <a href="/blog/" class="text-blue-400 hover:underline">Blog</a>
+      </p>
+      <p class="text-xs text-gray-400">
+        <a href="/services/fever-infection-doctor-mathura/" class="text-blue-400 hover:underline">Fever Care</a> •
+        <a href="/services/diabetes-doctor-mathura/" class="text-blue-400 hover:underline">Diabetes</a> •
+        <a href="/services/bp-hypertension-doctor-mathura/" class="text-blue-400 hover:underline">High BP</a> •
+        <a href="/services/thyroid-doctor-mathura/" class="text-blue-400 hover:underline">Thyroid</a> •
+        <a href="/services/general-physician-mathura/" class="text-blue-400 hover:underline">Internal Medicine</a> •
+        <a href="/location/doctor-aurangabad-mathura/" class="text-blue-400 hover:underline">Aurangabad Map</a>
+      </p>
     </div>
   </footer>
-  <script src="/assets/js/index.js" defer></script>
+  <script src="/assets/js/index.js?v=20261224" defer></script>
 </body>
 
 </html>

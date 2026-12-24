@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /blog/TEMPLATE.html
+Disallow: /review/app.js
+Disallow: /assets/img/reviews/
 
-# Primary sitemap (includes blog and main site)
+# Primary sitemap (includes homepage, services, location, and blog)
 Sitemap: https://dr-ajay-agrawal.netlify.app/sitemap.xml

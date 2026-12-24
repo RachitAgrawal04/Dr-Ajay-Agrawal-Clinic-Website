@@ -62,10 +62,41 @@ function setBackgroundInert(isInert) {
 
 captureUtmParams();
 
+function clearAppointmentError() {
+  var form = document.getElementById('appointment-form');
+  if (!form) return;
+  var existing = form.querySelector('.apt-error-banner');
+  if (existing) existing.remove();
+}
+
+function showAppointmentError(message, focusEl) {
+  var form = document.getElementById('appointment-form');
+  if (!form) return;
+  clearAppointmentError();
+  var box = document.createElement('div');
+  box.className = 'apt-error-banner';
+  box.setAttribute('role', 'alert');
+  box.setAttribute('aria-live', 'polite');
+  box.textContent = message;
+  form.insertBefore(box, form.firstChild);
+  if (focusEl && typeof focusEl.focus === 'function') {
+    focusEl.focus();
+  }
+}
+
+function resetAppointmentModalView() {
+  var form = document.getElementById('appointment-form');
+  var confirmEl = document.getElementById('apt-confirmation');
+  if (confirmEl) confirmEl.remove();
+  if (form) form.classList.remove('hidden');
+  clearAppointmentError();
+}
+
 function openModal(prefillConcern) {
   var modal = document.getElementById('appointment-modal');
   if (!modal) return;
   lastFocusedEl = document.activeElement;
+  resetAppointmentModalView();
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   setBackgroundInert(true);
@@ -92,6 +123,7 @@ function closeModal() {
   modal.classList.add('hidden');
   document.body.style.overflow = '';
   setBackgroundInert(false);
+  resetAppointmentModalView();
   if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
     lastFocusedEl.focus();
     lastFocusedEl = null;
@@ -113,78 +145,191 @@ document.addEventListener('keydown', function (e) {
   });
 })();
 
+function renderAppointmentConfirmation(msg, waUrl) {
+  var form = document.getElementById('appointment-form');
+  if (!form || !form.parentNode) return;
+  var prev = document.getElementById('apt-confirmation');
+  if (prev) prev.remove();
+
+  var box = document.createElement('div');
+  box.id = 'apt-confirmation';
+  box.className = 'apt-confirm-box';
+  box.setAttribute('role', 'status');
+  box.setAttribute('aria-live', 'polite');
+
+  var badge = document.createElement('span');
+  badge.className = 'apt-confirm-badge';
+  badge.textContent = 'Details Prepared';
+
+  var heading = document.createElement('h3');
+  heading.className = 'text-lg font-bold text-gray-900 mb-1';
+  heading.textContent = 'Send via WhatsApp or Call Clinic';
+
+  var note = document.createElement('p');
+  note.className = 'text-xs text-gray-600';
+  note.textContent = 'If WhatsApp did not open automatically on your device, tap Open WhatsApp Chat below or call 9634274830 directly.';
+
+  var summary = document.createElement('div');
+  summary.className = 'apt-confirm-summary';
+  summary.textContent = msg;
+
+  var waLink = document.createElement('a');
+  waLink.href = waUrl;
+  waLink.target = '_blank';
+  waLink.rel = 'noopener noreferrer';
+  waLink.className = 'apt-btn-whatsapp';
+  waLink.textContent = 'Open WhatsApp Chat';
+
+  var actions = document.createElement('div');
+  actions.className = 'flex flex-wrap gap-2 mt-2';
+
+  var callLink = document.createElement('a');
+  callLink.href = 'tel:+919634274830';
+  callLink.className = 'apt-btn-secondary flex-1';
+  callLink.textContent = 'Call 9634274830';
+
+  var copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'apt-btn-secondary';
+  copyBtn.textContent = 'Copy Details';
+  copyBtn.addEventListener('click', function () {
+    function legacyCopy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = msg;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        copyBtn.textContent = ok ? 'Copied!' : 'Select & Copy Above';
+      } catch (err) {
+        copyBtn.textContent = 'Select & Copy Above';
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function () {
+        copyBtn.textContent = 'Copied!';
+      }).catch(legacyCopy);
+    } else {
+      legacyCopy();
+    }
+  });
+
+  var editBtn = document.createElement('button');
+  editBtn.type = 'button';
+  editBtn.className = 'apt-btn-secondary';
+  editBtn.textContent = 'Edit';
+  editBtn.addEventListener('click', function () {
+    resetAppointmentModalView();
+    var nameInput = document.getElementById('apt-name');
+    if (nameInput) nameInput.focus();
+  });
+
+  actions.appendChild(callLink);
+  actions.appendChild(copyBtn);
+  actions.appendChild(editBtn);
+
+  box.appendChild(badge);
+  box.appendChild(heading);
+  box.appendChild(note);
+  box.appendChild(summary);
+  box.appendChild(waLink);
+  box.appendChild(actions);
+
+  form.classList.add('hidden');
+  form.parentNode.insertBefore(box, form.nextSibling);
+  waLink.focus();
+}
+
 function submitAppointment(e) {
   e.preventDefault();
-  var n = document.getElementById('apt-name').value.trim();
-  var p = document.getElementById('apt-phone').value.trim();
-  var t = document.getElementById('apt-time').value;
-  var c = document.getElementById('apt-concern').value.trim();
+  var nameInput = document.getElementById('apt-name');
+  var phoneInput = document.getElementById('apt-phone');
+  var timeInput = document.getElementById('apt-time');
+  var concernInput = document.getElementById('apt-concern');
 
-  if (!n || !p) {
-    alert('Please enter your name and phone number.');
+  var n = nameInput ? nameInput.value.trim() : '';
+  var p = phoneInput ? phoneInput.value.trim() : '';
+  var t = timeInput ? timeInput.value : '';
+  var c = concernInput ? concernInput.value.trim() : '';
+
+  if (!n) {
+    showAppointmentError('Please enter your name.', nameInput);
     return;
   }
 
   var digits = p.replace(/\D/g, '');
   if (digits.length < 10) {
-    alert('Please enter a valid 10-digit phone number.');
-    var phoneInput = document.getElementById('apt-phone');
-    if (phoneInput) phoneInput.focus();
+    showAppointmentError('Please enter a valid 10-digit mobile number.', phoneInput);
     return;
   }
+
+  clearAppointmentError();
 
   var msg = 'Namaste Doctor, I would like to book an appointment.\n\n'
     + 'Name: ' + n + '\nPhone: ' + p + '\nPreferred Time: ' + t
     + (c ? '\nConcern: ' + c : '');
+  var waUrl = 'https://wa.me/919634274830?text=' + encodeURIComponent(msg);
 
   trackClinicEvent('appointment_submit', {
     event_category: 'conversion',
     event_label: t || 'any'
   });
 
-  window.open('https://wa.me/919634274830?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
-  closeModal();
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  renderAppointmentConfirmation(msg, waUrl);
 }
 
-// Mobile menu toggle
-function toggleMobileMenu() {
-  var menu = document.getElementById('mobile-menu');
+function getMobileNavElements() {
   var btn = document.getElementById('mobile-menu-btn');
-  var hamburger = document.getElementById('hamburger-icon');
-  var closeIc = document.getElementById('close-icon');
-  if (!menu || !btn) return;
-  var isOpen = !menu.classList.contains('hidden');
+  var siteMenu = document.getElementById('site-nav-menu');
+  var legacyMenu = document.getElementById('mobile-menu');
+  return {
+    btn: btn,
+    menu: siteMenu || legacyMenu,
+    isUnified: Boolean(siteMenu),
+    hamburger: document.getElementById('hamburger-icon'),
+    closeIc: document.getElementById('close-icon')
+  };
+}
 
-  if (isOpen) {
-    menu.classList.add('hidden');
-    if (hamburger) hamburger.classList.remove('hidden');
-    if (closeIc) closeIc.classList.add('hidden');
-    btn.setAttribute('aria-expanded', 'false');
+function isMobileMenuOpen(els) {
+  if (!els.menu) return false;
+  return els.isUnified ? els.menu.classList.contains('is-open') : !els.menu.classList.contains('hidden');
+}
+
+function setMobileMenuState(open) {
+  var els = getMobileNavElements();
+  if (!els.menu || !els.btn) return;
+  if (els.isUnified) {
+    els.menu.classList.toggle('is-open', open);
   } else {
-    menu.classList.remove('hidden');
-    if (hamburger) hamburger.classList.add('hidden');
-    if (closeIc) closeIc.classList.remove('hidden');
-    btn.setAttribute('aria-expanded', 'true');
+    els.menu.classList.toggle('hidden', !open);
   }
+  if (els.hamburger) els.hamburger.classList.toggle('hidden', open);
+  if (els.closeIc) els.closeIc.classList.toggle('hidden', !open);
+  els.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+// Mobile menu toggle (supports unified single-nav #site-nav-menu and legacy #mobile-menu)
+function toggleMobileMenu() {
+  var els = getMobileNavElements();
+  if (!els.menu || !els.btn) return;
+  setMobileMenuState(!isMobileMenuOpen(els));
 }
 
 function closeMobileMenu() {
-  var menu = document.getElementById('mobile-menu');
-  var btn = document.getElementById('mobile-menu-btn');
-  var hamburger = document.getElementById('hamburger-icon');
-  var closeIc = document.getElementById('close-icon');
-  if (menu) menu.classList.add('hidden');
-  if (hamburger) hamburger.classList.remove('hidden');
-  if (closeIc) closeIc.classList.add('hidden');
-  if (btn) btn.setAttribute('aria-expanded', 'false');
+  setMobileMenuState(false);
 }
 
 // Close mobile menu when clicking outside
 document.addEventListener('click', function (e) {
-  var menu = document.getElementById('mobile-menu');
-  var btn = document.getElementById('mobile-menu-btn');
-  if (menu && btn && !menu.classList.contains('hidden')) {
-    if (!menu.contains(e.target) && !btn.contains(e.target)) {
+  var els = getMobileNavElements();
+  if (els.menu && els.btn && isMobileMenuOpen(els)) {
+    if (!els.menu.contains(e.target) && !els.btn.contains(e.target)) {
       closeMobileMenu();
     }
   }

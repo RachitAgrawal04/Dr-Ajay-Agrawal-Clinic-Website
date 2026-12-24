@@ -1,26 +1,26 @@
 https://www.dr-ajay-agrawal.netlify.app/* https://dr-ajay-agrawal.netlify.app/:splat 301!
 
-# Extensionless blog URLs -> canonical .html
-/blog/hairfall-causes-young-adults-india /blog/hairfall-causes-young-adults-india.html 301
-/blog/hairfall-diet-home-remedies-india /blog/hairfall-diet-home-remedies-india.html 301
-/blog/hairfall-when-to-see-doctor-treatment /blog/hairfall-when-to-see-doctor-treatment.html 301
-/blog/diabetes-sugar-control-tips-home /blog/diabetes-sugar-control-tips-home.html 301
-/blog/monsoon-diseases-prevention-mathura /blog/monsoon-diseases-prevention-mathura.html 301
-/blog/why-you-still-feel-unwell-normal-tests /blog/why-you-still-feel-unwell-normal-tests.html 301
-/blog/awkward-medical-questions-to-ask-doctor /blog/awkward-medical-questions-to-ask-doctor.html 301
-/blog/how-to-read-blood-test-results /blog/how-to-read-blood-test-results.html 301
-/blog/health-tech-tools-for-patients-2026 /blog/health-tech-tools-for-patients-2026.html 301
-/blog/preventive-health-checkups-annual /blog/preventive-health-checkups-annual.html 301
-/blog/stress-management-working-professionals /blog/stress-management-working-professionals.html 301
-/blog/adolescent-mental-health-early-warning-signs /blog/adolescent-mental-health-early-warning-signs.html 301
-/blog/monsoon-self-medication-danger /blog/monsoon-self-medication-danger.html 301
-/blog/typhoid-monsoon-mathura-families /blog/typhoid-monsoon-mathura-families.html 301
-/blog/winter-cough-smog-infection-mathura /blog/winter-cough-smog-infection-mathura.html 301
-/blog/why-thyroid-hides-as-weakness-mathura /blog/why-thyroid-hides-as-weakness-mathura.html 301
-/blog/christmas-gift-parents-health-mathura /blog/christmas-gift-parents-health-mathura.html 301
+# Extensionless blog URLs -> canonical .html (forced to override static shadow matching)
+/blog/hairfall-causes-young-adults-india /blog/hairfall-causes-young-adults-india.html 301!
+/blog/hairfall-diet-home-remedies-india /blog/hairfall-diet-home-remedies-india.html 301!
+/blog/hairfall-when-to-see-doctor-treatment /blog/hairfall-when-to-see-doctor-treatment.html 301!
+/blog/diabetes-sugar-control-tips-home /blog/diabetes-sugar-control-tips-home.html 301!
+/blog/monsoon-diseases-prevention-mathura /blog/monsoon-diseases-prevention-mathura.html 301!
+/blog/why-you-still-feel-unwell-normal-tests /blog/why-you-still-feel-unwell-normal-tests.html 301!
+/blog/awkward-medical-questions-to-ask-doctor /blog/awkward-medical-questions-to-ask-doctor.html 301!
+/blog/how-to-read-blood-test-results /blog/how-to-read-blood-test-results.html 301!
+/blog/health-tech-tools-for-patients-2026 /blog/health-tech-tools-for-patients-2026.html 301!
+/blog/preventive-health-checkups-annual /blog/preventive-health-checkups-annual.html 301!
+/blog/stress-management-working-professionals /blog/stress-management-working-professionals.html 301!
+/blog/adolescent-mental-health-early-warning-signs /blog/adolescent-mental-health-early-warning-signs.html 301!
+/blog/monsoon-self-medication-danger /blog/monsoon-self-medication-danger.html 301!
+/blog/typhoid-monsoon-mathura-families /blog/typhoid-monsoon-mathura-families.html 301!
+/blog/winter-cough-smog-infection-mathura /blog/winter-cough-smog-infection-mathura.html 301!
+/blog/why-thyroid-hides-as-weakness-mathura /blog/why-thyroid-hides-as-weakness-mathura.html 301!
+/blog/christmas-gift-parents-health-mathura /blog/christmas-gift-parents-health-mathura.html 301!
 
 # Legacy favicon consolidation
-/assets/img/logo/favicon.webp /assets/img/logo/favicon-48.webp 301
+/assets/img/logo/favicon.webp /assets/img/logo/favicon-48.webp 301!
 
 # Block non-public docs, templates, scripts, and internal archives
 /blog/TEMPLATE.html /404.html 404!
@@ -30,3 +30,4 @@ https://www.dr-ajay-agrawal.netlify.app/* https://dr-ajay-agrawal.netlify.app/:s
 /review/README.md /404.html 404!
 /*.py /404.html 404!
 /assets/img/reviews/* /404.html 404!
+/Google%20Analytics%20Insights/* /404.html 404!

@@ -45,8 +45,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="/assets/css/tailwind-all.css" />
- <link rel="stylesheet" href="/assets/css/index.css" />
+    <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261224" />
+ <link rel="stylesheet" href="/assets/css/index.css?v=20261224" />
   <style>
     /* Enhanced Blog Styling */
     .blog-content {
@@ -155,34 +155,52 @@
 
   <!-- BlogPosting Schema -->
   <script type="application/ld+json">
- {
+  {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "mainEntityOfPage": {
-   "@type": "WebPage",
-   "@id": "https://dr-ajay-agrawal.netlify.app/blog/awkward-medical-questions-to-ask-doctor.html"
+    "@type": "WebPage",
+    "@id": "https://dr-ajay-agrawal.netlify.app/blog/awkward-medical-questions-to-ask-doctor.html"
   },
   "headline": "5 Awkward Medical Questions You're Too Afraid to Ask",
   "description": "A compassionate guide to asking your doctor difficult or embarrassing questions about health, finances, and symptoms.",
   "image": "https://dr-ajay-agrawal.netlify.app/assets/img/blog/awkward-medical-questions.webp",
   "datePublished": "2026-01-12",
-  "dateModified": "2026-01-12",
+  "dateModified": "2026-12-24",
   "author": {
-   "@type": "Person",
-   "name": "Dr. Ajay Agrawal"
+    "@type": "Person",
+    "name": "Dr. Ajay Agrawal",
+    "jobTitle": "MD Physician",
+    "url": "https://dr-ajay-agrawal.netlify.app/"
   },
   "publisher": {
-   "@type": "Organization",
-   "name": "Dr. Ajay Agrawal Clinic",
-   "logo": {
-    "@type": "ImageObject",
-    "url": "https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp"
-   }
+    "@type": "Organization",
+    "name": "Dr. Ajay Agrawal Clinic",
+    "url": "https://dr-ajay-agrawal.netlify.app/",
+    "telephone": "+91-9634274830",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
+      "addressLocality": "Mathura",
+      "addressRegion": "Uttar Pradesh",
+      "postalCode": "281006",
+      "addressCountry": "IN"
+    },
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dr-ajay-agrawal.netlify.app/assets/img/logo/Dr-Ajay-Agrawal-Clinic-logo.webp"
+    }
   },
   "articleSection": "Patient Education",
-  "inLanguage": "en-IN"
- }
- </script>
+  "inLanguage": "en-IN",
+  "reviewedBy": {
+    "@type": "Person",
+    "name": "Dr. Ajay Agrawal",
+    "jobTitle": "MD Physician",
+    "url": "https://dr-ajay-agrawal.netlify.app/"
+  }
+}
+  </script>
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json">
@@ -239,6 +257,7 @@
 
 
 <body class="font-sans bg-slate-50 text-gray-800 antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Header -->
   <header class="bg-white/90 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -247,17 +266,18 @@
           class="h-9 w-9 rounded-lg shadow-sm" width="36" height="36" />
         <span class="text-sm sm:text-base">Dr. Ajay Agrawal Clinic</span>
       </a>
-      <nav class="text-sm text-gray-600 space-x-3 sm:space-x-4">
+      <nav aria-label="Main navigation" class="text-sm text-gray-600 space-x-3 sm:space-x-4">
         <a href="/" class="hover:text-brand-600 transition-colors">Home</a>
+        <a href="/#services" class="hover:text-brand-600 transition-colors">Services</a>
         <a href="/blog/" class="text-brand-600 font-medium">Blog</a>
         <a href="/#contact" class="hover:text-brand-600 transition-colors">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+  <main id="main-content" tabindex="-1" class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
     <!-- Breadcrumb -->
-    <nav class="text-xs text-gray-500 mb-6">
+    <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
       <a href="/" class="hover:underline">Home</a>
       <span class="mx-1">›</span>
       <a href="/blog/" class="hover:underline">Blog</a>
@@ -276,9 +296,9 @@
           <span class="block text-xl sm:text-2xl font-normal text-gray-600 mt-2">(and how to ask them)</span>
         </h1>
         <div class="flex items-center gap-4 text-sm text-gray-500 mt-4">
-          <span>By <strong class="text-gray-700">Dr. Ajay Agrawal</strong></span>
+          <span>By <strong class="text-gray-700">Dr. Ajay Agrawal</strong>, MD (General Medicine)</span>
           <span>•</span>
-          <span>12 Jan 2026</span>
+          <span>Published <time datetime="2026-01-12">12 Jan 2026</time></span><span>•</span><span>Medically reviewed <time datetime="2026-12-24">24 Dec 2026</time></span>
           <span>•</span>
           <span>7 min read</span>
         </div>
@@ -310,7 +330,7 @@
         <!-- Quick Summary -->
         <section
           class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-6 my-8">
-          <h2 class="text-xl font-bold text-gray-900 mb-3 border-none mt-0 pb-0">📋 Quick Summary</h2>
+          <div class="heading-with-icon mb-3 mt-0"><span class="heading-icon text-xl" aria-hidden="true">📋</span><h2 class="text-xl font-bold text-gray-900 border-none pb-0">Quick Summary</h2></div>
           <ul class="list-disc ml-5 space-y-2 text-base">
             <li>Doctors have seen it all — embarrassing symptoms are common clinical problems</li>
             <li>Silence can be dangerous: unasked questions = missed diagnoses</li>
@@ -477,7 +497,7 @@
         <!-- Checklist Sidebar -->
         <section
           class="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100 rounded-2xl p-6 my-8">
-          <h3 class="text-xl font-bold text-gray-900 mb-4 mt-0">📋 The "Nervous Visit" Checklist</h3>
+          <div class="heading-with-icon mb-4 mt-0"><span class="heading-icon text-xl" aria-hidden="true">📋</span><h3 class="text-xl font-bold text-gray-900">The "Nervous Visit" Checklist</h3></div>
           <div class="space-y-3">
             <label class="flex items-start gap-3 cursor-pointer">
               <input type="checkbox" class="mt-1 w-5 h-5 rounded border-gray-300">
@@ -566,7 +586,13 @@
 
       <hr class="my-10 border-gray-200">
 
-      <!-- Author -->
+      
+      <!-- Clinic Service & Location Guidance -->
+      <section class="callout-teal mt-8" aria-label="Clinic consultation in Mathura">
+        <h2 class="text-lg font-bold text-gray-900 mt-0 mb-2 border-none pb-0">Looking for a calm, unhurried family physician in Mathura?</h2>
+        <p class="text-sm text-gray-700 mb-0">Visit <a href="/services/general-physician-mathura/" class="prose-link">Dr. Ajay Agrawal Clinic (Internal Medicine)</a> — see <a href="/location/doctor-aurangabad-mathura/" class="prose-link">directions, landmarks &amp; clinic timings in Aurangabad, Mathura</a>.</p>
+      </section>
+<!-- Author -->
       <section class="flex items-start gap-4 bg-slate-100 rounded-xl p-5">
         <img src="/assets/img/logo/logo-80.webp" alt="Dr. Ajay Agrawal" width="64" height="64"
           class="w-16 h-16 rounded-full shadow-md" />
@@ -601,13 +627,23 @@
   </main>
 
   <footer class="bg-gray-900 text-white py-8 mt-12">
-    <div class="max-w-4xl mx-auto px-4 text-center text-sm text-gray-400">
-      © 2026 Dr. Ajay Agrawal Clinic • Aurangabad, Mathura •
-      <a href="tel:+919634274830" class="text-blue-400 hover:underline">9634274830</a> •
-      <a href="/blog/" class="text-blue-400 hover:underline">Blog</a>
+    <div class="max-w-4xl mx-auto px-4 text-center text-sm text-gray-400 space-y-2">
+      <p>© 2026 Dr. Ajay Agrawal Clinic • Aurangabad, Mathura •
+        <a href="tel:+919634274830" class="text-blue-400 hover:underline">9634274830</a> •
+        <a href="/" class="text-blue-400 hover:underline">Home</a> •
+        <a href="/blog/" class="text-blue-400 hover:underline">Blog</a>
+      </p>
+      <p class="text-xs text-gray-400">
+        <a href="/services/fever-infection-doctor-mathura/" class="text-blue-400 hover:underline">Fever Care</a> •
+        <a href="/services/diabetes-doctor-mathura/" class="text-blue-400 hover:underline">Diabetes</a> •
+        <a href="/services/bp-hypertension-doctor-mathura/" class="text-blue-400 hover:underline">High BP</a> •
+        <a href="/services/thyroid-doctor-mathura/" class="text-blue-400 hover:underline">Thyroid</a> •
+        <a href="/services/general-physician-mathura/" class="text-blue-400 hover:underline">Internal Medicine</a> •
+        <a href="/location/doctor-aurangabad-mathura/" class="text-blue-400 hover:underline">Aurangabad Map</a>
+      </p>
     </div>
   </footer>
-  <script src="/assets/js/index.js" defer></script>
+  <script src="/assets/js/index.js?v=20261224" defer></script>
 </body>
 
 </html>

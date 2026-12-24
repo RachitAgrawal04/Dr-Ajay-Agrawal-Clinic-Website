@@ -3,7 +3,7 @@
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -39,13 +39,13 @@
 }
 
 .btn-accent {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  background: linear-gradient(135deg, #b45309 0%, #9a3412 100%);
   transition: all 0.3s ease;
 }
 
 .btn-accent:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.5);
+  box-shadow: 0 10px 20px -5px rgba(180, 83, 9, 0.45);
 }
 
 .animate-float {
@@ -164,7 +164,6 @@
 }
 
 /* Chrome / Extension Overrides Reset */
-/* Forces Chrome (or user-agent styles/accessibility themes) to respect Tailwind button design */
 button, input[type="button"], input[type="submit"], .btn-primary, .btn-accent {
   outline: none;
   border-width: 0 !important;
@@ -176,12 +175,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   outline-offset: 2px;
 }
 
-/* Force links to have no underline unless explicitly defined, overcoming forced Chrome underlines */
 a:not(.hover\:underline) {
   text-decoration: none !important;
 }
 
-/* Rescue classes hidden accidentally by injected '.hidden { display: none !important }' scripts */
 @media (min-width: 640px) {
   .sm\:block { display: block !important; }
   .sm\:inline { display: inline !important; }
@@ -210,6 +207,19 @@ article > figure img, .prose img, .prose picture img {
   object-fit: contain !important;
 }
 
+/* Screen-reader only utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Accessible skip link for keyboard users */
 .skip-link {
   position: fixed;
@@ -228,6 +238,99 @@ article > figure img, .prose img, .prose picture img {
 
 .skip-link:focus-visible {
   top: 0.75rem;
+}
+
+/* Unified single-DOM responsive site navigation (no duplicate mobile/desktop anchors) */
+.site-nav-list {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav-list.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1px solid #f3f4f6;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  padding: 0.75rem 1rem 1rem;
+  z-index: 60;
+}
+
+.site-nav-list a {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  color: #374151;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.site-nav-list a:hover {
+  color: #0d9488;
+  background-color: #f0fdfa;
+}
+
+.site-nav-mobile-cta {
+  padding-top: 0.5rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid #f3f4f6;
+}
+
+/* Move horizontal desktop nav expansion to 1024px so 768px-1023px tablets keep the clean hamburger drawer without wrapping links */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #mobile-menu-btn {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  #mobile-menu-btn {
+    display: none !important;
+  }
+
+  .site-nav-list,
+  .site-nav-list.is-open {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.35rem;
+    position: static;
+    background: transparent;
+    border-top: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .site-nav-list a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    font-size: 0.875rem;
+    color: #4b5563;
+    background-color: transparent;
+    white-space: nowrap;
+  }
+
+  .site-nav-list a:hover {
+    color: #0d9488;
+    background-color: transparent;
+  }
+
+  .site-nav-list a[aria-current="page"] {
+    color: #0f766e;
+    font-weight: 600;
+  }
+
+  .site-nav-mobile-cta {
+    display: none;
+  }
 }
 
 /* Shared styles for dedicated service & location landing pages */
@@ -283,6 +386,7 @@ article > figure img, .prose img, .prose picture img {
   padding: 1.25rem 1.35rem;
 }
 
+a.prose-link,
 .prose-link {
   color: #0f766e;
   font-weight: 600;
@@ -290,8 +394,169 @@ article > figure img, .prose img, .prose picture img {
   text-underline-offset: 2px;
 }
 
+a.prose-link:hover,
 .prose-link:hover {
   color: #115e59;
+}
+
+/* Heading row helper when placing decorative icon outside heading tag */
+.heading-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.heading-with-icon > .heading-icon {
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.heading-with-icon > h2,
+.heading-with-icon > h3 {
+  margin: 0;
+}
+
+/* Institutional Clinical Tables & Figures (Modern Web Guidance responsive-table pattern) */
+.gov-table-wrap {
+  overflow-x: auto;
+  overflow-y: visible;
+  max-inline-size: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  container-type: inline-size;
+}
+
+.gov-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  text-align: left;
+  color: #1e293b;
+}
+
+.gov-table.gov-table-compact {
+  min-width: 100%;
+}
+
+.gov-table thead th {
+  background: #115e59;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid #0f766e;
+}
+
+.gov-table thead th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 3;
+}
+
+.gov-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.gov-table.gov-table-compact thead th:first-child,
+.gov-table.gov-table-compact tbody th {
+  position: static;
+  width: 36%;
+  min-width: 115px;
+}
+
+.gov-table tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+  line-height: 1.55;
+  background: #ffffff;
+}
+
+.gov-table tbody tr:last-child th,
+.gov-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.gov-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+@container (width < 340px) {
+  .gov-table-compact,
+  .gov-table-compact thead,
+  .gov-table-compact tbody,
+  .gov-table-compact tr,
+  .gov-table-compact th,
+  .gov-table-compact td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .gov-table-compact thead {
+    display: none;
+  }
+
+  .gov-table-compact tbody th {
+    position: static;
+    border-right: 0;
+    background: #f1f5f9;
+    padding-bottom: 0.25rem;
+  }
+
+  .gov-table-compact tbody td {
+    padding-top: 0.25rem;
+  }
+}
+
+.clinical-figure {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+
+.clinical-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.clinical-gallery-3 .clinical-figure img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.clinical-figure figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #334155;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  flex: 1;
+}
+
+.gov-panel {
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #115e59;
+  border-radius: 0.75rem;
+  background: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {

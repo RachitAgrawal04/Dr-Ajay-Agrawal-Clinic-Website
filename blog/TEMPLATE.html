@@ -109,13 +109,14 @@
   ]
  }
  </script>
-  <link rel="stylesheet" href="/assets/css/tailwind-all.css" />
- <link rel="stylesheet" href="/assets/css/index.css" />
+  <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261224" />
+ <link rel="stylesheet" href="/assets/css/index.css?v=20261224" />
 </head>
 
 
 
 <body class="font-['Inter'] bg-slate-50 text-gray-800">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Header -->
   <header class="bg-white/80 backdrop-blur-md border-b sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -124,17 +125,18 @@
           width="32" height="32" />
         <span>Dr. Ajay Agrawal Clinic</span>
       </a>
-      <nav class="text-sm text-gray-600 space-x-4">
+      <nav aria-label="Main navigation" class="text-sm text-gray-600 space-x-4">
         <a href="/" class="hover:text-blue-700">Home</a>
+        <a href="/#services" class="hover:text-blue-700">Services</a>
         <a href="/blog/" class="text-blue-700 font-medium">Blog</a>
         <a href="/#contact" class="hover:text-blue-700">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-10">
+  <main id="main-content" tabindex="-1" class="max-w-3xl mx-auto px-4 py-10">
     <!-- Breadcrumb -->
-    <nav class="text-xs text-gray-500 mb-4">
+    <nav class="text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
       <a href="/" class="hover:underline">Home</a> ›
       <a href="/blog/" class="hover:underline">Blog</a> ›
       <span>[BREADCRUMB_TITLE]</span>
@@ -143,7 +145,7 @@
     <article class="prose prose-slate max-w-none">
       <div class="text-xs font-semibold text-blue-700 bg-blue-50 inline-block px-3 py-1 rounded-full mb-3">[CATEGORY]</div>
       <h1 class="text-3xl font-extrabold leading-tight">[ARTICLE_TITLE]</h1>
-      <p class="text-sm text-gray-500 mt-2">By <strong class="text-gray-700">Dr. Ajay Agrawal</strong> (MD Physician) · [DISPLAY_DATE] · [READ_TIME] min read</p>
+      <p class="text-sm text-gray-500 mt-2">By <strong class="text-gray-700">Dr. Ajay Agrawal</strong> (MD Physician) · <time datetime="[YYYY-MM-DD]">[DISPLAY_DATE]</time> · Medically reviewed <time datetime="[YYYY-MM-DD]">[DISPLAY_DATE]</time> · [READ_TIME] min read</p>
 
       <!-- Featured Image -->
       <figure class="mt-4">
@@ -161,7 +163,7 @@
 
       <!-- TL;DR Box -->
       <section class="mt-8 bg-blue-50 border border-blue-200 rounded-xl p-5">
-        <h2 class="text-xl font-semibold">⚡ Quick Summary</h2>
+        <div class="heading-with-icon mb-2"><span class="heading-icon text-xl" aria-hidden="true">⚡</span><h2 class="text-xl font-semibold">Quick Summary</h2></div>
         <ul class="list-disc ml-6 mt-2">
           <li>[KEY_POINT_1]</li>
           <li>[KEY_POINT_2]</li>
@@ -171,7 +173,7 @@
 
       <!-- Hindi Summary -->
       <section class="bg-orange-50 border border-orange-200 rounded-xl p-5 mt-6" lang="hi" aria-label="हिंदी सारांश">
-        <h2 class="text-xl font-semibold">🇮🇳 संक्षेप (हिंदी)</h2>
+        <div class="heading-with-icon mb-2"><span class="heading-icon text-xl" aria-hidden="true">🇮🇳</span><h2 class="text-xl font-semibold">संक्षेप (हिंदी)</h2></div>
         <p class="mt-2">[HINDI_SUMMARY]</p>
       </section>
 
@@ -216,7 +218,7 @@
       </section>
 
       <section class="mt-8 bg-red-50 border border-red-200 rounded-xl p-5">
-        <h2 class="text-xl font-bold text-red-900">🚨 When You Should Not Wait</h2>
+        <div class="heading-with-icon mb-2"><span class="heading-icon text-xl" aria-hidden="true">🚨</span><h2 class="text-xl font-bold text-red-900">When You Should Not Wait</h2></div>
         <ul class="list-disc ml-6 mt-2 text-red-900">
           <li>[RED_FLAG_1]</li>
           <li>[RED_FLAG_2]</li>
@@ -278,11 +280,21 @@
     </article>
   </main>
 
-  <footer class="bg-gray-900 text-white py-8">
-    <div class="max-w-5xl mx-auto px-4 text-center text-sm text-gray-400">
-      © 2026 Dr. Ajay Agrawal Clinic • Aurangabad, Mathura •
-      <a href="tel:+919634274830" class="text-blue-400">9634274830</a> •
-      <a href="/blog/" class="text-blue-400">Blog</a>
+  <footer class="bg-gray-900 text-white py-8 mt-12">
+    <div class="max-w-4xl mx-auto px-4 text-center text-sm text-gray-400 space-y-2">
+      <p>© 2026 Dr. Ajay Agrawal Clinic • Aurangabad, Mathura •
+        <a href="tel:+919634274830" class="text-blue-400 hover:underline">9634274830</a> •
+        <a href="/" class="text-blue-400 hover:underline">Home</a> •
+        <a href="/blog/" class="text-blue-400 hover:underline">Blog</a>
+      </p>
+      <p class="text-xs text-gray-400">
+        <a href="/services/fever-infection-doctor-mathura/" class="text-blue-400 hover:underline">Fever Care</a> •
+        <a href="/services/diabetes-doctor-mathura/" class="text-blue-400 hover:underline">Diabetes</a> •
+        <a href="/services/bp-hypertension-doctor-mathura/" class="text-blue-400 hover:underline">High BP</a> •
+        <a href="/services/thyroid-doctor-mathura/" class="text-blue-400 hover:underline">Thyroid</a> •
+        <a href="/services/general-physician-mathura/" class="text-blue-400 hover:underline">Internal Medicine</a> •
+        <a href="/location/doctor-aurangabad-mathura/" class="text-blue-400 hover:underline">Aurangabad Map</a>
+      </p>
     </div>
   </footer>
   <!-- Appointment Modal -->
@@ -338,7 +350,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/index.js" defer></script>
+  <script src="/assets/js/index.js?v=20261224" defer></script>
 </body>
 
 </html>

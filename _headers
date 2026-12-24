@@ -1,5 +1,5 @@
 /*
-  Cache-Control: public, max-age=31536000
+  Cache-Control: public, max-age=3600, must-revalidate
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
@@ -8,12 +8,18 @@
 
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/robots.txt
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /*.html
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/downloads/*.pdf
@@ -25,5 +31,10 @@
 /*.js
   Cache-Control: public, max-age=3600, must-revalidate
 
+/review/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache, must-revalidate
+
 /review/app.js
+  X-Robots-Tag: noindex, nofollow
   Cache-Control: public, max-age=0, must-revalidate
