@@ -52,40 +52,56 @@
   <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261224" />
   <link rel="stylesheet" href="/assets/css/index.css?v=20261224" />
 
-  <!-- Structured Data: MedicalClinic -->
+  <!-- Structured Data: MedicalClinic + MedicalWebPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "@id": "https://dr-ajay-agrawal.netlify.app/#clinic",
-    "name": "Dr. Ajay Agrawal Clinic",
-    "url": "https://dr-ajay-agrawal.netlify.app/services/thyroid-doctor-mathura/",
-    "image": "https://dr-ajay-agrawal.netlify.app/assets/img/home/hero-clinic.webp",
-    "telephone": "+91-9634274830",
-    "medicalSpecialty": ["GeneralPractice", "InternalMedicine"],
-    "priceRange": "₹",
-    "disambiguatingDescription": "MD General Physician clinic in Aurangabad, Mathura specializing in thyroid TSH evaluation, fatigue, and hormonal balance.",
-    "areaServed": [
-      { "@type": "City", "name": "Mathura" },
-      { "@type": "Place", "name": "Krishna Nagar, Mathura" },
-      { "@type": "Place", "name": "Civil Lines, Mathura" },
-      { "@type": "Place", "name": "Dampier Nagar, Mathura" },
-      { "@type": "Place", "name": "Refinery Nagar, Mathura" },
-      { "@type": "Place", "name": "Township, Mathura" },
-      { "@type": "Place", "name": "Aurangabad, Mathura" },
-      { "@type": "City", "name": "Vrindavan" }
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
-      "addressLocality": "Mathura",
-      "addressRegion": "Uttar Pradesh",
-      "postalCode": "281006",
-      "addressCountry": "IN"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": 27.4428, "longitude": 77.7048 },
-    "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs",
-    "founder": { "@id": "https://dr-ajay-agrawal.netlify.app/#physician" }
+    "@graph": [
+      {
+        "@type": "MedicalClinic",
+        "@id": "https://dr-ajay-agrawal.netlify.app/#clinic",
+        "name": "Dr. Ajay Agrawal Clinic",
+        "url": "https://dr-ajay-agrawal.netlify.app/",
+        "image": "https://dr-ajay-agrawal.netlify.app/assets/img/home/hero-clinic.webp",
+        "telephone": "+91-9634274830",
+        "medicalSpecialty": ["GeneralPractice", "InternalMedicine"],
+        "priceRange": "₹",
+        "disambiguatingDescription": "MD General Physician clinic in Aurangabad, Mathura specializing in thyroid TSH evaluation, fatigue, and hormonal balance.",
+        "areaServed": [
+          { "@type": "City", "name": "Mathura" },
+          { "@type": "Place", "name": "Krishna Nagar, Mathura" },
+          { "@type": "Place", "name": "Civil Lines, Mathura" },
+          { "@type": "Place", "name": "Dampier Nagar, Mathura" },
+          { "@type": "Place", "name": "Refinery Nagar, Mathura" },
+          { "@type": "Place", "name": "Township, Mathura" },
+          { "@type": "Place", "name": "Aurangabad, Mathura" },
+          { "@type": "City", "name": "Vrindavan" }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
+          "addressLocality": "Mathura",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "281006",
+          "addressCountry": "IN"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 27.4428, "longitude": 77.7048 },
+        "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs",
+        "founder": { "@id": "https://dr-ajay-agrawal.netlify.app/#physician" }
+      },
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://dr-ajay-agrawal.netlify.app/services/thyroid-doctor-mathura/#webpage",
+        "url": "https://dr-ajay-agrawal.netlify.app/services/thyroid-doctor-mathura/",
+        "name": "Thyroid Doctor in Mathura (MD) | Dr. Ajay Agrawal Clinic",
+        "isPartOf": { "@id": "https://dr-ajay-agrawal.netlify.app/#website" },
+        "mainEntity": { "@id": "https://dr-ajay-agrawal.netlify.app/#clinic" },
+        "about": { "@type": "MedicalCondition", "name": "Hypothyroidism, Hyperthyroidism and Subclinical Thyroid Disorders" },
+        "reviewedBy": { "@id": "https://dr-ajay-agrawal.netlify.app/#physician" },
+        "primaryImageOfPage": "https://dr-ajay-agrawal.netlify.app/assets/img/services/thyroid-fatigue-checkup.webp",
+        "lastReviewed": "2026-12-24"
+      }
+    ]
   }
   </script>
 

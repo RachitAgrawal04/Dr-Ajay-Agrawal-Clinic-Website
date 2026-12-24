@@ -52,47 +52,63 @@
   <link rel="stylesheet" href="/assets/css/tailwind-all.css?v=20261224" />
   <link rel="stylesheet" href="/assets/css/index.css?v=20261224" />
 
-  <!-- Structured Data: MedicalClinic + Physician reference -->
+  <!-- Structured Data: MedicalClinic + MedicalWebPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "@id": "https://dr-ajay-agrawal.netlify.app/#clinic",
-    "name": "Dr. Ajay Agrawal Clinic",
-    "url": "https://dr-ajay-agrawal.netlify.app/services/general-physician-mathura/",
-    "image": "https://dr-ajay-agrawal.netlify.app/assets/img/home/hero-clinic.webp",
-    "telephone": "+91-9634274830",
-    "medicalSpecialty": ["GeneralPractice", "InternalMedicine"],
-    "priceRange": "₹",
-    "disambiguatingDescription": "MD General Physician and Internal Medicine practice led by Dr. Ajay Agrawal at Main Market, opposite Kela Devi Temple, Aurangabad, Mathura 281006.",
-    "areaServed": [
-      { "@type": "City", "name": "Mathura" },
-      { "@type": "Place", "name": "Krishna Nagar, Mathura" },
-      { "@type": "Place", "name": "Civil Lines, Mathura" },
-      { "@type": "Place", "name": "Dampier Nagar, Mathura" },
-      { "@type": "Place", "name": "Refinery Nagar, Mathura" },
-      { "@type": "Place", "name": "Township, Mathura" },
-      { "@type": "Place", "name": "Aurangabad, Mathura" },
-      { "@type": "City", "name": "Vrindavan" }
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
-      "addressLocality": "Mathura",
-      "addressRegion": "Uttar Pradesh",
-      "postalCode": "281006",
-      "addressCountry": "IN"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": 27.4428, "longitude": 77.7048 },
-    "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs",
-    "founder": { "@id": "https://dr-ajay-agrawal.netlify.app/#physician" },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "14:00", "validFrom": "2026-11-01", "validThrough": "2027-02-28" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "16:00", "closes": "18:00", "validFrom": "2026-11-01", "validThrough": "2027-02-28" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "14:00", "validFrom": "2026-11-01", "validThrough": "2027-02-28" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "14:00", "validFrom": "2027-03-01", "validThrough": "2027-10-31" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "17:00", "closes": "20:00", "validFrom": "2027-03-01", "validThrough": "2027-10-31" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00", "validFrom": "2027-03-01", "validThrough": "2027-10-31" }
+    "@graph": [
+      {
+        "@type": "MedicalClinic",
+        "@id": "https://dr-ajay-agrawal.netlify.app/#clinic",
+        "name": "Dr. Ajay Agrawal Clinic",
+        "url": "https://dr-ajay-agrawal.netlify.app/",
+        "image": "https://dr-ajay-agrawal.netlify.app/assets/img/home/hero-clinic.webp",
+        "telephone": "+91-9634274830",
+        "medicalSpecialty": ["GeneralPractice", "InternalMedicine"],
+        "priceRange": "₹",
+        "disambiguatingDescription": "MD General Physician and Internal Medicine practice led by Dr. Ajay Agrawal at Main Market, opposite Kela Devi Temple, Aurangabad, Mathura 281006.",
+        "areaServed": [
+          { "@type": "City", "name": "Mathura" },
+          { "@type": "Place", "name": "Krishna Nagar, Mathura" },
+          { "@type": "Place", "name": "Civil Lines, Mathura" },
+          { "@type": "Place", "name": "Dampier Nagar, Mathura" },
+          { "@type": "Place", "name": "Refinery Nagar, Mathura" },
+          { "@type": "Place", "name": "Township, Mathura" },
+          { "@type": "Place", "name": "Aurangabad, Mathura" },
+          { "@type": "City", "name": "Vrindavan" }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Main Market, in front of Kela Devi Temple, Aurangabad",
+          "addressLocality": "Mathura",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "281006",
+          "addressCountry": "IN"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 27.4428, "longitude": 77.7048 },
+        "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ09YTLztxczkRP4O_cwlm0Gs",
+        "founder": { "@id": "https://dr-ajay-agrawal.netlify.app/#physician" },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "14:00", "validFrom": "2026-11-01", "validThrough": "2027-02-28" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "16:00", "closes": "18:00", "validFrom": "2026-11-01", "validThrough": "2027-02-28" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "14:00", "validFrom": "2026-11-01", "validThrough": "2027-02-28" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "14:00", "validFrom": "2027-03-01", "validThrough": "2027-10-31" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "17:00", "closes": "20:00", "validFrom": "2027-03-01", "validThrough": "2027-10-31" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00", "validFrom": "2027-03-01", "validThrough": "2027-10-31" }
+        ]
+      },
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://dr-ajay-agrawal.netlify.app/services/general-physician-mathura/#webpage",
+        "url": "https://dr-ajay-agrawal.netlify.app/services/general-physician-mathura/",
+        "name": "Internal Medicine & Health Checkups Mathura | Dr. Ajay Agrawal",
+        "isPartOf": { "@id": "https://dr-ajay-agrawal.netlify.app/#website" },
+        "mainEntity": { "@id": "https://dr-ajay-agrawal.netlify.app/#clinic" },
+        "about": { "@type": "MedicalSpecialty", "name": "Internal Medicine and Preventive Adult Health Checkups" },
+        "reviewedBy": { "@id": "https://dr-ajay-agrawal.netlify.app/#physician" },
+        "primaryImageOfPage": "https://dr-ajay-agrawal.netlify.app/assets/img/services/general-physician-consultation.webp",
+        "lastReviewed": "2026-12-24"
+      }
     ]
   }
   </script>
