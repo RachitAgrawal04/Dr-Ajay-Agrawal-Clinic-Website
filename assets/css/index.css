@@ -13,7 +13,7 @@ iframe {
 }
 
 /* Keep non-fixed blog and 404 headers legible on narrow 320px-390px screens */
-header:not(.fixed) > div.flex {
+header:not(.fixed)>div.flex {
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
 }
@@ -25,7 +25,7 @@ header:not(.fixed) nav {
   gap: 0.5rem 0.875rem;
 }
 
-header:not(.fixed) nav > * {
+header:not(.fixed) nav>* {
   margin-left: 0 !important;
 }
 
@@ -90,13 +90,13 @@ header:not(.fixed) nav > * {
 }
 
 .btn-accent {
-  background: linear-gradient(135deg, #b45309 0%, #9a3412 100%);
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
   transition: all 0.3s ease;
 }
 
 .btn-accent:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px -5px rgba(180, 83, 9, 0.45);
+  box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.5);
 }
 
 .animate-float {
@@ -507,6 +507,8 @@ a.prose-link,
 .prose-link {
   color: #0f766e;
   font-weight: 600;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
 }
 
 a.prose-link:hover,
