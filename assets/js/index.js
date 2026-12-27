@@ -18,7 +18,7 @@ function captureUtmParams() {
       found.landing_page = window.location.pathname;
       sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(found));
     }
-  } catch (err) {}
+  } catch (err) { }
 }
 
 function getUtmContext() {
@@ -48,7 +48,7 @@ function trackClinicEvent(eventName, extraParams) {
       });
     }
     window.gtag('event', eventName, payload);
-  } catch (err) {}
+  } catch (err) { }
 }
 
 function setBackgroundInert(isInert) {
@@ -393,7 +393,7 @@ document.addEventListener('click', function (e) {
       });
       openModal(servicePrefill);
     }
-  } catch (err) {}
+  } catch (err) { }
 })();
 
 document.querySelectorAll('.email-link[data-user][data-domain]').forEach(function (link) {
