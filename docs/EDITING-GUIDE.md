@@ -41,7 +41,7 @@ Practical checklist for safe content, SEO, and UI updates across `index.html`, `
 ## SEO / Deployment Files
 
 - `sitemap.xml`: update `<lastmod>` when pages are meaningfully updated; validate XML before deploy
-- `robots.txt`: keep pointing to `https://dr-ajay-agrawal.netlify.app/sitemap.xml`; do not disallow `/review/` so crawlers can observe its `noindex` meta and header directives (disallow `/review/app.js` and `/docs/` instead)
+- `robots.txt`: keep pointing to `https://dr-ajay-agrawal.netlify.app/sitemap.xml`; disallow `/review/` (alongside `/docs/`, `/blog/TEMPLATE.html`, and `/assets/img/reviews/`) and keep `rel="nofollow"` on the footer `/review/` link
 - `_headers`: maintain `max-age=3600, must-revalidate` on HTML/CSS/JS, `immutable` on images, and `X-Robots-Tag: noindex, nofollow` on `/review/*`
 - `_redirects`: always use forced `301!` for blog extensionless → `.html` redirects (`404!` for non-public docs/scripts)
 - Search Console: submit only `https://dr-ajay-agrawal.netlify.app/sitemap.xml`, not individual blog pages

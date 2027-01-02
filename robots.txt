@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /docs/
 Disallow: /blog/TEMPLATE.html
-Disallow: /review/app.js
+Disallow: /review/
 Disallow: /assets/img/reviews/
 
 # Primary sitemap (includes homepage, services, location, and blog)

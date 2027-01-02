@@ -80,7 +80,7 @@ This repository is a static multi-page medical website with shared CSS/JS module
 
 ## SEO and Deployment Boundaries
 
-- `robots.txt`: Allows public crawling, points to `https://dr-ajay-agrawal.netlify.app/sitemap.xml`, and disallows `/docs/`, `/blog/TEMPLATE.html`, `/review/app.js`, and `/assets/img/reviews/`. `/review/` is intentionally NOT disallowed so crawlers read `<meta name="robots" content="noindex, nofollow">` and HTTP `X-Robots-Tag`.
+- `robots.txt`: Allows public crawling, points to `https://dr-ajay-agrawal.netlify.app/sitemap.xml`, and disallows `/docs/`, `/blog/TEMPLATE.html`, `/review/`, and `/assets/img/reviews/` so crawlers do not crawl `/review/` (paired with `rel="nofollow"` on the footer link, `<meta name="robots" content="noindex, nofollow">`, and HTTP `X-Robots-Tag: noindex, nofollow`).
 - `sitemap.xml`: Lists all 25 canonical public URLs (homepage, 5 service pages, Aurangabad location page, blog index, and 17 blog articles).
 - `_headers`: Serves `Cache-Control: public, max-age=3600, must-revalidate` for HTML/CSS/JS/XML/robots, `max-age=31536000, immutable` for `.webp` and `/assets/img/*`, and `X-Robots-Tag: noindex, nofollow` + `no-cache` on `/review/*`.
 - `_redirects`: Enforces `https://www` → apex `301!`, forced `301!` redirects from extensionless blog URLs to canonical `.html` (required because Netlify Pretty URLs is OFF), legacy favicon consolidation, and `404!` blocks for `/docs/*`, `/Google%20Analytics%20Insights/*`, markdown files, `/*.py`, and `/assets/img/reviews/*`.
